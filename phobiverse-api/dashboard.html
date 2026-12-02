@@ -1,0 +1,3146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhobiVerse</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --line: #e2e8f0;
+  --ok: #10b981;
+  --ok-bg: #ecfdf5;
+  --warn: #f59e0b;
+  --warn-bg: #fffbeb;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 24px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.025em;
+}
+
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  flex: 1 1 200px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.stat-icon {
+  color: var(--accent);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.stat .v {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.stat .l {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+input {
+  width: 100%;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+button.ghost:hover:not(:disabled) {
+  background: rgba(79, 70, 229, 0.05);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+th {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+}
+
+td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+tbody tr.click {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+tbody tr.click:hover {
+  background-color: #f1f5f9;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.tag.normal {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid #a7f3d0;
+}
+
+.tag.panic {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.msg {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  display: none;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.msg.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid #a7f3d0;
+}
+
+canvas {
+  max-height: 300px;
+  width: 100% !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.scroll {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.scroll table {
+  margin-bottom: 0;
+}
+
+.res {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  color: var(--ink);
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.res:hover {
+  border-color: var(--accent);
+  background: #f8fafc;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.chip {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.chip.unlocked {
+  background: #e0e7ff;
+  color: var(--accent);
+  border-color: #c7d2fe;
+}
+
+.chip.mastered {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: #a7f3d0;
+}
+
+.chip.locked {
+  background: #f1f5f9;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.sc {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#auth {
+  max-width: 400px;
+  margin: 60px auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+}
+
+#auth h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+}
+
+#detail {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+</style>
+<style>
+:root {
+  --bg: #f3f6f8;
+  --card: #ffffff;
+  --ink: #172a35;
+  --muted: #6a7d86;
+  --accent: #16796f;
+  --accent-hover: #105f58;
+  --line: #e2e9eb;
+  --ok: #16835d;
+  --ok-bg: #e9f6f0;
+  --warn: #a9680b;
+  --warn-bg: #fff5e3;
+  --danger: #c64d4b;
+  --danger-bg: #fff0ef;
+  --shadow-sm: 0 2px 6px rgb(22 46 58 / 0.04);
+  --shadow: 0 8px 24px rgb(22 46 58 / 0.055);
+  --shadow-lg: 0 18px 48px rgb(22 46 58 / 0.12);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 9% 12%, rgb(110 169 188 / 0.11), transparent 28rem),
+    radial-gradient(ellipse at 92% 8%, rgb(22 121 111 / 0.12), transparent 34rem),
+    radial-gradient(ellipse at 48% 100%, rgb(86 145 160 / 0.08), transparent 42rem),
+    linear-gradient(135deg, #f1f6f7 0%, #edf4f3 54%, #f2f6f5 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+header {
+  min-height: 72px;
+  padding: 14px clamp(18px, 4vw, 56px);
+  background: rgb(255 255 255 / 0.92);
+  border-bottom-color: #e7edef;
+  box-shadow: 0 2px 12px rgb(22 46 58 / 0.035);
+}
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #155e63;
+  font-size: 1.2rem;
+  letter-spacing: -0.045em;
+}
+
+header h1::before {
+  content: "P";
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1d8b7d, #155c67);
+  color: #fff;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  box-shadow: 0 5px 12px rgb(22 121 111 / 0.22);
+}
+
+main {
+  width: min(100% - 32px, 1160px);
+  max-width: 1160px;
+  padding: 36px 0 64px;
+}
+
+.card {
+  margin-bottom: 22px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #e7edef;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+  transform: none;
+}
+
+.card h2 {
+  margin-bottom: 18px;
+  font-size: 1.12rem;
+  letter-spacing: -0.025em;
+}
+
+.card h3 {
+  color: #25414b;
+  letter-spacing: -0.015em;
+}
+
+.row {
+  gap: 18px;
+}
+
+.stat {
+  min-width: 0;
+  padding: 18px;
+  background: #f8faf9;
+  border-color: #e7edef;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+}
+
+.stat:hover {
+  transform: none;
+  border-color: #b7d6d1;
+}
+
+.stat .v {
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+}
+
+.stat .l {
+  font-size: 0.8rem;
+}
+
+label {
+  margin: 14px 0 7px;
+  color: #344b55;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+input, select, textarea, button {
+  border-radius: 11px;
+  font-size: 0.9rem;
+}
+
+input, select, textarea {
+  min-height: 44px;
+  border-color: #dce5e7;
+  background: #fff;
+}
+
+textarea {
+  min-height: 88px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9aa9ae;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #48a398;
+  box-shadow: 0 0 0 4px rgb(22 121 111 / 0.11);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  border-color: #d7e3e5;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%2316796f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  color: #27414b;
+  font-weight: 550;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgb(22 46 58 / 0.035);
+}
+
+select:hover:not(:disabled) {
+  border-color: #9fc4bf;
+  background-color: #fbfefd;
+}
+
+select:focus-visible {
+  outline: none;
+  border-color: #25877b;
+  box-shadow: 0 0 0 4px rgb(22 121 111 / 0.12), 0 4px 14px rgb(22 46 58 / 0.06);
+}
+
+select:disabled {
+  background-color: #f1f5f5;
+  color: #8a9a9e;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+select option {
+  background: #fff;
+  color: #172a35;
+}
+
+button {
+  min-height: 42px;
+  padding: 10px 17px;
+  background: linear-gradient(135deg, #188276, #11695f);
+  box-shadow: 0 4px 10px rgb(18 105 95 / 0.14);
+  font-size: 0.87rem;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #146f66, #0d5a53);
+  box-shadow: 0 7px 16px rgb(18 105 95 / 0.2);
+}
+
+button.ghost {
+  background: #fff;
+  color: #176f67;
+  border: 1px solid #dce8e7;
+  box-shadow: none;
+}
+
+button.ghost:hover:not(:disabled) {
+  background: #f0f8f6;
+  border-color: #b6d7d2;
+}
+
+button.danger-action {
+  width: auto;
+  background: #fff5f4;
+  color: #b43e3b;
+  border: 1px solid #f0c7c4;
+  box-shadow: none;
+}
+
+button.danger-action:hover:not(:disabled) {
+  background: #ffebe9;
+  border-color: #e7aaa5;
+  box-shadow: none;
+}
+
+.stage-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin: 16px 0 20px;
+  padding: 16px;
+  border: 1px solid #e1ecea;
+  border-radius: 14px;
+  background: #f7fbfa;
+}
+
+.stage-controls label {
+  margin-top: 0;
+}
+
+.stage-controls p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.phobia-selection {
+  min-width: 0;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #e1ecea;
+  border-radius: 14px;
+  background: #f7fbfa;
+}
+
+.phobia-selection legend {
+  padding: 0 6px;
+  color: #25414b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.phobia-selection > p {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+}
+
+.phobia-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.phobia-choice {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid #e3ebed;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.phobia-choice input {
+  width: 18px;
+  min-height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.stage-stat {
+  border-top: 3px solid #aebdc0;
+}
+
+.stage-stat.stage-1 { border-top-color: #25877b; }
+.stage-stat.stage-2 { border-top-color: #5478c7; }
+.stage-stat.stage-3 { border-top-color: #a76cb0; }
+
+.chart-filter {
+  width: min(100%, 260px);
+  margin-bottom: 16px;
+}
+
+.therapist-disclosure {
+  padding: 0;
+  overflow: hidden;
+}
+
+.therapist-tabs {
+  position: static;
+  z-index: auto;
+  width: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.therapist-tabs-list {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.therapist-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.therapist-tab {
+  position: relative;
+  min-height: 40px;
+  flex: 0 0 auto;
+  padding: 8px clamp(6px, 0.75vw, 13px) 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #48616a;
+  box-shadow: none;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.therapist-tab:hover:not(:disabled) {
+  transform: none;
+  background: transparent;
+  color: #176f67;
+  box-shadow: none;
+}
+
+.therapist-tab[aria-selected="true"] {
+  background: linear-gradient(to top, rgb(22 121 111 / 0.2), rgb(22 121 111 / 0.07) 45%, transparent 100%);
+  color: #155e63;
+  font-weight: 700;
+}
+
+.therapist-tab[aria-selected="true"]:hover:not(:disabled) {
+  background: linear-gradient(to top, rgb(22 121 111 / 0.2), rgb(22 121 111 / 0.07) 45%, transparent 100%);
+}
+
+.therapist-tab[aria-selected="true"]::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #16796f;
+  content: "";
+}
+
+.therapist-tab:disabled {
+  background: transparent;
+  color: #98a4a8;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.therapist-tab:focus-visible {
+  outline: 3px solid rgb(22 121 111 / 0.3);
+  outline-offset: 2px;
+}
+
+#tPatient,
+#tPatient .therapist-disclosure {
+  scroll-margin-top: 148px;
+}
+
+.therapist-disclosure-content {
+  padding: 22px clamp(18px, 3vw, 30px) 28px;
+}
+
+.therapist-disclosure-description {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+}
+
+.live-preview {
+  border-top: 3px solid #7d9eaa;
+}
+
+.live-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.live-widget {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3ebed;
+  border-radius: 14px;
+  background: #fbfcfc;
+}
+
+.live-widget h3 {
+  margin: 0 0 12px;
+  color: #25414b;
+  font-size: 0.96rem;
+}
+
+.live-widget p:last-child {
+  margin-bottom: 0;
+}
+
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid #e7d9b8;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: #87641c;
+  font-size: 0.77rem;
+  font-weight: 650;
+}
+
+.live-status::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d29a2e;
+  content: "";
+}
+
+.live-status.is-connected {
+  border-color: #b6dfcf;
+  background: #edf9f3;
+  color: #26734f;
+}
+
+.live-status.is-connected::before {
+  background: #309665;
+}
+
+.live-mirror-placeholder {
+  display: grid;
+  min-height: 210px;
+  place-items: center;
+  padding: 20px;
+  border: 1px dashed #82949b;
+  border-radius: 12px;
+  background: #1c3038;
+  color: #e7eff0;
+  text-align: center;
+}
+
+.live-mirror-placeholder strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+#pvDashboard {
+  display: block;
+  width: 100%;
+  min-height: 900px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.live-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vr-setting-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.vr-setting-group {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #e3ebed;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.vr-setting-group legend {
+  padding: 0 6px;
+  color: #25414b;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.vr-setting-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vr-setting-option {
+  min-width: 0;
+  margin-top: 0;
+}
+
+.vr-setting-option select {
+  margin-top: 6px;
+}
+
+.environment-save-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.environment-save-row p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.live-preview button:disabled,
+.live-preview input:disabled,
+.live-preview select:disabled,
+.live-preview textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.live-feature-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-feature-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #edf1f2;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+button:focus-visible {
+  outline: 3px solid rgb(22 121 111 / 0.3);
+  outline-offset: 2px;
+}
+
+#btnLogout {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+#auth {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: clamp(32px, 7vh, 78px) auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#auth h2 {
+  margin-bottom: 24px;
+  color: #174e54;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+#auth .auth-story {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 570px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 38px;
+  overflow: hidden;
+  padding: clamp(34px, 5vw, 62px);
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: 26px;
+  background: linear-gradient(150deg, #397f91 0%, #246579 48%, #194d60 100%);
+  color: #f7f4e9;
+  box-shadow: 0 24px 58px rgb(24 73 91 / 0.16);
+}
+
+#auth .auth-story::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -175px;
+  width: 430px;
+  height: 430px;
+  transform: translateY(-50%) rotate(-24deg);
+  border: 1px solid rgb(218 240 240 / 0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 38px rgb(218 240 240 / 0.045), 0 0 0 82px rgb(218 240 240 / 0.035);
+  content: "";
+  pointer-events: none;
+}
+
+.auth-story-kicker,
+.auth-form-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.auth-story-kicker {
+  color: #e6ca8b;
+}
+
+.auth-story-copy,
+.auth-story-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-story-copy {
+  text-align: center;
+}
+
+#auth .auth-story h2 {
+  max-width: 12ch;
+  margin: 18px auto 16px;
+  color: #fffdf5;
+  font-family: 'Lora', Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  text-align: center;
+}
+
+.auth-story-copy > p:last-child {
+  max-width: 42ch;
+  margin: 0 auto;
+  color: rgb(247 244 233 / 0.78);
+  font-size: 0.9rem;
+}
+
+.auth-story-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(247 244 233 / 0.78);
+  font-size: 0.78rem;
+  letter-spacing: 0.035em;
+}
+
+.auth-story-foot::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #e6ca8b;
+  box-shadow: 0 0 0 4px rgb(230 202 139 / 0.13);
+  content: "";
+}
+
+#auth .auth-form {
+  display: flex;
+  min-height: 570px;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 5vw, 62px);
+  border: 1px solid #e0e9eb;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 24px 58px rgb(32 69 77 / 0.08);
+}
+
+.auth-form-kicker {
+  margin-bottom: 10px;
+  color: #9a7941;
+}
+
+#auth .auth-form h2 {
+  margin: 0 0 8px;
+  color: #173d40;
+  font-size: 2rem;
+  text-align: left;
+}
+
+.auth-form-intro {
+  margin: 0 0 28px;
+  color: #70817c;
+  font-size: 0.9rem;
+}
+
+#auth .auth-form label {
+  display: block;
+}
+
+#auth .auth-form input {
+  width: 100%;
+}
+
+.password-field {
+  position: relative;
+}
+
+#auth .password-field input {
+  padding-right: 54px;
+}
+
+.password-reveal {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  place-items: center;
+  padding: 7px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #617b80;
+  box-shadow: none;
+  touch-action: none;
+}
+
+.password-reveal:hover:not(:disabled) {
+  transform: translateY(-50%);
+  background: #eef5f5;
+  color: #155e63;
+  box-shadow: none;
+}
+
+.password-reveal:focus-visible {
+  outline: 3px solid rgb(22 121 111 / 0.3);
+  outline-offset: 2px;
+}
+
+.password-reveal svg {
+  width: 21px;
+  height: 21px;
+}
+
+.password-reveal .eye-closed,
+.password-reveal[aria-pressed="true"] .eye-open {
+  display: none;
+}
+
+.password-reveal[aria-pressed="true"] .eye-closed {
+  display: block;
+}
+
+#btnLogin {
+  min-height: 48px;
+  font-size: 0.95rem;
+}
+
+.auth-mode-switch {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.auth-mode-switch button {
+  min-height: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: #176f67;
+  box-shadow: none;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.auth-mode-switch button:hover:not(:disabled) {
+  transform: none;
+  background: transparent;
+  color: #105f58;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+#tdash > .card:first-child {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 36px);
+  border: 0;
+  background: linear-gradient(120deg, #164c5a 0%, #176f68 58%, #208579 100%);
+  box-shadow: 0 16px 36px rgb(18 83 83 / 0.17);
+}
+
+#tdash > .card:first-child::after {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -40px;
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgb(255 255 255 / 0.035), 0 0 0 70px rgb(255 255 255 / 0.025);
+  pointer-events: none;
+}
+
+#tdash > .card:first-child h2,
+#tdash > .card:first-child .muted {
+  color: #fff;
+}
+
+#tdash > .card:first-child > .row,
+#tdash > .card:first-child #tq,
+#tdash > .card:first-child #tResults {
+  position: relative;
+  z-index: 1;
+}
+
+#tdash > .card:first-child #tq {
+  min-height: 48px;
+  border-color: rgb(255 255 255 / 0.48);
+  box-shadow: 0 5px 18px rgb(10 46 51 / 0.12);
+}
+
+#tdash > .card:first-child .ghost {
+  width: 46px !important;
+  height: 46px !important;
+  border-color: rgb(255 255 255 / 0.45);
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-size: 1.65rem !important;
+}
+
+#tdash > .card:first-child .ghost:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.22);
+  border-color: rgb(255 255 255 / 0.75);
+}
+
+.res {
+  min-height: 54px;
+  margin-top: 9px;
+  padding: 13px 16px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 4px 12px rgb(8 42 48 / 0.1);
+}
+
+.res:hover {
+  border-color: #b7d8d2;
+  background: #f5fbf9;
+  transform: translateY(-1px);
+}
+
+.res span:first-child {
+  font-weight: 650;
+}
+
+.res .muted {
+  color: #71848a !important;
+}
+
+#patientForm {
+  border-top: 3px solid #2b9486;
+}
+
+.tag {
+  padding: 4px 10px;
+}
+
+.tag.normal {
+  color: #147852;
+}
+
+.tag.panic {
+  color: #b54343;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 9px;
+}
+
+.chip.unlocked {
+  background: #e8f4f2;
+  color: #176f67;
+  border-color: #c8e3de;
+}
+
+.chip.mastered {
+  background: #e9f6f0;
+  color: #16835d;
+  border-color: #c8e8d8;
+}
+
+.chip.locked {
+  background: #f2f5f5;
+  border-color: #e2e9eb;
+}
+
+.sc {
+  border-top-color: #e8eeee;
+}
+
+.scroll {
+  border-color: #e5ebed;
+  border-radius: 13px;
+}
+
+table {
+  font-size: 0.85rem;
+}
+
+th {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e3eaec;
+  background: #f7f9f9;
+  color: #718189;
+  font-size: 0.7rem;
+  letter-spacing: 0.065em;
+}
+
+td {
+  padding: 13px 15px;
+  border-bottom-color: #edf1f2;
+}
+
+tbody tr.click:hover {
+  background: #f3f8f7;
+}
+
+.msg {
+  padding: 13px 16px;
+  border-radius: 12px;
+}
+
+.empty-state {
+  padding: 28px 18px;
+}
+
+canvas {
+  max-height: 320px;
+}
+
+section {
+  animation: fadeIn 0.28s ease-out;
+}
+
+@media (max-width: 820px) {
+  header {
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .therapist-tabs {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 0;
+  }
+
+  .therapist-tabs-list {
+    justify-content: flex-start;
+  }
+
+  header h1 {
+    font-size: 1.05rem;
+  }
+
+  header h1::before {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  main {
+    width: min(100% - 22px, 1160px);
+    padding-top: 22px;
+  }
+
+  #auth {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    min-height: 0;
+    margin: 22px auto 34px;
+  }
+
+  #auth .auth-story {
+    min-height: 280px;
+    gap: 28px;
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  #auth .auth-story h2 {
+    max-width: 13ch;
+    font-size: 2.45rem;
+  }
+
+  #auth .auth-story::after {
+    top: 60%;
+    right: -225px;
+    width: 340px;
+    height: 340px;
+  }
+
+  #auth .auth-form {
+    min-height: 0;
+    padding: 30px 28px 34px;
+    border-radius: 22px;
+  }
+
+  .card {
+    margin-bottom: 15px;
+    border-radius: 15px;
+  }
+
+  .row {
+    gap: 12px;
+  }
+
+  .stage-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .live-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vr-setting-groups,
+  .vr-setting-options {
+    grid-template-columns: 1fr;
+  }
+
+  .therapist-disclosure-content {
+    padding: 18px 16px 22px;
+  }
+
+  .stage-controls button,
+  #btnDeletePatient {
+    width: 100%;
+  }
+
+  .stat {
+    flex-basis: 100%;
+  }
+
+  #tdash > .card:first-child .row {
+    align-items: flex-start !important;
+  }
+
+  #tWho {
+    overflow-wrap: anywhere;
+  }
+
+  th, td {
+    padding: 11px 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">PhobiVerse</h1>
+  <nav id="therapistTabs" class="therapist-tabs" aria-label="Menu pasien">
+    <div class="therapist-tabs-list" role="tablist" aria-label="Bagian dashboard pasien">
+      <button id="tabLivePanel" class="therapist-tab" type="button" role="tab" aria-controls="livePanel" aria-selected="false" tabindex="-1" disabled>Live VR</button>
+      <button id="tabTherapyEntryPanel" class="therapist-tab" type="button" role="tab" aria-controls="therapyEntryPanel" aria-selected="false" tabindex="-1" disabled>Catat sesi</button>
+      <button id="tabSudsTrendPanel" class="therapist-tab" type="button" role="tab" aria-controls="sudsTrendPanel" aria-selected="false" tabindex="-1" disabled>Tren SUDS</button>
+      <button id="tabVrStatsPanel" class="therapist-tab" type="button" role="tab" aria-controls="vrStatsPanel" aria-selected="false" tabindex="-1" disabled>Statistik VR</button>
+      <button id="tabTherapyHistoryPanel" class="therapist-tab" type="button" role="tab" aria-controls="therapyHistoryPanel" aria-selected="false" tabindex="-1" disabled>Riwayat terapi</button>
+      <button id="tabLevelProgressPanel" class="therapist-tab" type="button" role="tab" aria-controls="levelProgressPanel" aria-selected="false" tabindex="-1" disabled>Progres level</button>
+      <button id="tabVrHistoryPanel" class="therapist-tab" type="button" role="tab" aria-controls="vrHistoryPanel" aria-selected="false" tabindex="-1" disabled>Riwayat VR</button>
+    </div>
+  </nav>
+  <button id="btnLogout" class="ghost hidden">Keluar</button>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="auth" class="card">
+    <div class="auth-story">
+      <p class="auth-story-kicker">PhobiVerse · Ruang terapi digital</p>
+      <div class="auth-story-copy">
+        <h2>Setiap langkah punya arti.</h2>
+        <p>Catat sesi, pantau respons, dan pahami perkembangan pasien dengan lebih jelas.</p>
+      </div>
+      <div class="auth-story-foot">Pendampingan bertahap · berbasis catatan sesi</div>
+    </div>
+    <div id="authForm" class="auth-form">
+      <p class="auth-form-kicker" id="authKicker">Akses terapis</p>
+      <h2 id="authTitle">Selamat datang</h2>
+      <p class="auth-form-intro" id="authIntro">Masuk untuk membuka ringkasan pasien dan sesi.</p>
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" maxlength="50" placeholder="Username terapis">
+      <label for="password">Kata sandi</label>
+      <div class="password-field">
+        <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi">
+        <button id="passwordReveal" class="password-reveal" type="button" aria-label="Tahan untuk melihat kata sandi" aria-pressed="false" title="Tahan untuk melihat kata sandi">
+          <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+          <svg class="eye-closed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"></path><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6.3 0 9.5 6 9.5 6a15.7 15.7 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.2 6 9.5 6c1.2 0 2.3-.2 3.2-.6"></path></svg>
+        </button>
+      </div>
+      <p style="margin-top: 24px;"><button id="btnLogin" style="width: 100%;">Masuk</button></p>
+      <div id="authMsg" class="msg"></div>
+      <p class="auth-mode-switch"><span id="authSwitchPrompt">Belum punya akun?</span> <button id="btnAuthToggle" type="button">Daftar</button></p>
+    </div>
+  </section>
+
+  <!-- Dashboard pasien -->
+  <section id="dash" class="hidden">
+    <div class="card">
+      <div class="row" style="align-items:center;justify-content:space-between;">
+        <h2 style="margin:0;">Halo, <span id="who" style="color: var(--accent);"></span> 👋</h2>
+        <div>
+          <label for="scenario" style="display:inline;margin-right:6px;margin-bottom:0;">Skenario</label>
+          <select id="scenario" style="width: auto; min-width: 200px;">
+            <option value="">Semua Skenario</option>
+            <option value="thalassophobia">Talassofobia (Laut dalam)</option>
+            <option value="ophidiophobia">Ophidiofobia (Ular)</option>
+            <option value="entomophobia">Entomofobia (Serangga)</option>
+            <option value="akrofobia">Akrofobia (Ketinggian)</option>
+            <option value="hemophobia">Hemofobia (Darah dan prosedur medis)</option>
+            <option value="claustrophobia">Klaustrofobia (Ruang sempit)</option>
+            <option value="araknofobia">Araknofobia (riwayat lama)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="stat">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <div class="v" id="sTotal">-</div>
+          <div class="l">Sesi selesai</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <div class="v" id="sMastered">-</div>
+          <div class="l">Level dikuasai</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <div class="v" id="sPeak">-</div>
+          <div class="l">Peak arousal terakhir</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+          </div>
+          <div class="v" id="sTrend">-</div>
+          <div class="l">Perubahan peak</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Peak arousal tiap sesi</h2>
+      <p class="muted" style="margin-top:-8px;margin-bottom:16px;font-size:.88rem;">Peak yang makin turun dari sesi ke sesi menandakan desensitisasi berjalan. Bandingkan sesi di level yang sama untuk hasil yang adil.</p>
+      <canvas id="chartPeak"></canvas>
+      <p id="peakEmpty" class="muted hidden empty-state">Belum ada data arousal yang tercatat.</p>
+    </div>
+
+    <div class="card">
+      <h2>Riwayat sesi <span class="muted" style="font-weight:normal;font-size:.85rem;">(klik baris untuk detail)</span></h2>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Mulai</th><th>Skenario</th><th>Level</th><th>Durasi</th><th>Peak</th><th>Berakhir</th><th>Dikuasai</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="rowsEmpty" class="muted hidden empty-state">Belum ada sesi yang tercatat.</p>
+    </div>
+
+    <div class="card hidden" id="detail">
+      <h2>Detail sesi <span id="dId" style="color: var(--accent);"></span></h2>
+      <div class="row">
+        <div class="stat">
+          <div class="v" id="dPeak" style="font-size: 1.5rem;">-</div>
+          <div class="l">Peak arousal</div>
+        </div>
+        <div class="stat">
+          <div class="v" id="dRecovery" style="font-size: 1.5rem;">-</div>
+          <div class="l">Waktu kembali tenang</div>
+        </div>
+        <div class="stat">
+          <div class="v" id="dTrigger" style="font-size: 1rem; font-weight: 600;">-</div>
+          <div class="l">Pemicu lonjakan terbesar</div>
+        </div>
+        <div class="stat">
+          <div class="v" id="dEnd" style="font-size: 1rem; font-weight: 600;">-</div>
+          <div class="l">Cara berakhir</div>
+        </div>
+      </div>
+      <canvas id="chartCurve" style="margin-top:24px;"></canvas>
+      <p id="curveEmpty" class="muted hidden empty-state">Sesi ini tidak memiliki data kurva arousal.</p>
+      <div id="eventsBox" class="hidden" style="margin-top: 24px;">
+        <h2 style="font-size: 1rem;">Event</h2>
+        <ul id="events" style="margin:0;padding-left:18px;color: var(--muted); font-size: 0.9rem;"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard terapis -->
+  <section id="tdash" class="hidden">
+    <div class="card">
+      <div class="row" style="align-items:center;justify-content:space-between;">
+        <h2 style="margin:0;">Halo, <span id="tWho" style="color: var(--accent);"></span> <span class="muted" style="font-weight:normal;font-size: 0.9rem;">(Terapis)</span></h2>
+        <button id="btnAddPatient" type="button" class="ghost" aria-label="Tambah pasien" title="Tambah pasien" style="width:44px;height:44px;padding:0;font-size:1.6rem;line-height:1;">+</button>
+      </div>
+      <input id="tq" placeholder="Cari pasien di daftar..." style="margin-top: 16px;">
+      <div id="tResults" style="margin-top: 12px;"></div>
+    </div>
+
+    <div id="patientForm" class="card hidden">
+      <h2>Tambah pasien</h2>
+      <label for="newPatientName">Nama lengkap</label>
+      <input id="newPatientName" autocomplete="name" required>
+      <fieldset class="phobia-selection">
+        <legend>Fobia yang dimiliki pasien</legend>
+        <p class="muted">Pilih satu atau beberapa fobia agar progres level sesuai dengan kebutuhan pasien.</p>
+        <div class="phobia-choice-grid">
+          <label class="phobia-choice"><input class="new-patient-phobia" type="checkbox" value="thalassophobia">Talassofobia (laut dalam)</label>
+          <label class="phobia-choice"><input class="new-patient-phobia" type="checkbox" value="ophidiophobia">Ophidiofobia (ular)</label>
+          <label class="phobia-choice"><input class="new-patient-phobia" type="checkbox" value="entomophobia">Entomofobia (serangga)</label>
+          <label class="phobia-choice"><input class="new-patient-phobia" type="checkbox" value="akrofobia">Akrofobia (ketinggian)</label>
+          <label class="phobia-choice"><input class="new-patient-phobia" type="checkbox" value="hemophobia">Hemofobia (darah dan prosedur medis)</label>
+          <label class="phobia-choice"><input class="new-patient-phobia" type="checkbox" value="claustrophobia">Klaustrofobia (ruang sempit)</label>
+        </div>
+      </fieldset>
+      <h3 style="margin:24px 0 0;font-size:1rem;">Q&amp;A gejala</h3>
+      <label for="newSymptoms">Gejala utama yang disampaikan pasien</label>
+      <textarea id="newSymptoms" rows="3" required></textarea>
+      <label for="newOnset">Sejak kapan gejala dirasakan?</label>
+      <textarea id="newOnset" rows="2"></textarea>
+      <label for="newTriggers">Situasi atau pemicu yang disebutkan</label>
+      <textarea id="newTriggers" rows="2"></textarea>
+      <label for="newImpact">Dampak terhadap kegiatan sehari-hari</label>
+      <textarea id="newImpact" rows="2"></textarea>
+      <label for="newIntakeNotes">Catatan tambahan Q&amp;A</label>
+      <textarea id="newIntakeNotes" rows="3"></textarea>
+      <div class="row" style="margin-top:20px;">
+        <button id="btnSavePatient" type="button">Simpan pasien</button>
+        <button id="btnCancelPatient" type="button" class="ghost">Batal</button>
+      </div>
+    </div>
+
+    <div id="tPatient" class="hidden">
+      <div class="card">
+        <div class="row patient-heading" style="align-items:center;justify-content:space-between;">
+          <h2 id="tName" style="margin-bottom: 4px;"></h2>
+          <button id="btnDeletePatient" type="button" class="danger-action">Hapus pasien permanen</button>
+        </div>
+        <div class="muted" id="tMeta" style="font-size: 0.9rem;"></div>
+        <fieldset class="phobia-selection">
+          <legend>Fobia yang dimiliki pasien</legend>
+          <p class="muted">Centang fobia yang sesuai dan simpan perubahan. Progres level lain tidak akan ditampilkan.</p>
+          <div id="patientPhobiaFields" class="phobia-choice-grid">
+            <label class="phobia-choice"><input type="checkbox" value="thalassophobia">Talassofobia (laut dalam)</label>
+            <label class="phobia-choice"><input type="checkbox" value="ophidiophobia">Ophidiofobia (ular)</label>
+            <label class="phobia-choice"><input type="checkbox" value="entomophobia">Entomofobia (serangga)</label>
+            <label class="phobia-choice"><input type="checkbox" value="akrofobia">Akrofobia (ketinggian)</label>
+            <label class="phobia-choice"><input type="checkbox" value="hemophobia">Hemofobia (darah dan prosedur medis)</label>
+            <label class="phobia-choice"><input type="checkbox" value="claustrophobia">Klaustrofobia (ruang sempit)</label>
+          </div>
+          <div class="row" style="align-items:center;margin-top:12px;">
+            <button id="btnSavePatientPhobias" type="button" class="ghost">Simpan fobia</button>
+            <span id="patientPhobiaStatus" class="muted" role="status" aria-live="polite"></span>
+          </div>
+        </fieldset>
+        <div id="tIntake" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);"></div>
+      </div>
+
+      <section id="livePanel" class="card therapist-disclosure live-preview hidden" role="tabpanel" aria-labelledby="tabLivePanel">
+        <div class="therapist-disclosure-content">
+        <div id="liveStatus" class="live-status" role="status" aria-live="polite" style="width:max-content;margin:0 0 12px auto;">VR belum terhubung</div>
+        <p class="muted" style="margin:12px 0 18px;font-size:.88rem;">
+          Hubungkan dashboard VR yang berjalan di PC yang tersambung ke Quest. Kontrol live tersedia di dashboard tertanam; preset website di bawah tersimpan terpisah dan tidak otomatis disinkronkan.
+        </p>
+
+        <div class="live-preview-grid">
+          <section class="live-widget" aria-labelledby="environmentSettingsTitle" style="grid-column:1 / -1;">
+            <h3 id="environmentSettingsTitle">Pengaturan lingkungan VR</h3>
+            <p class="muted" style="font-size:.84rem;">Kontrol mengikuti daftar fitur untuk 6 fobia dan 3 level masing-masing. Nilai awal berasal dari spesifikasi; preset ini hanya tersimpan di website.</p>
+            <label for="liveScenario">Fobia / skenario</label>
+            <select id="liveScenario">
+              <option value="global">Pengaturan umum headset</option>
+              <option value="thalassophobia">Talassofobia (Laut dalam)</option>
+              <option value="ophidiophobia">Ophidiofobia (Ular)</option>
+              <option value="entomophobia">Entomofobia (Serangga)</option>
+              <option value="akrofobia">Akrofobia (Ketinggian)</option>
+              <option value="hemophobia">Hemofobia (Darah dan prosedur medis)</option>
+              <option value="claustrophobia">Klaustrofobia (Ruang sempit)</option>
+            </select>
+
+            <div id="liveLevelWrap">
+              <label for="liveLevel">Level skenario</label>
+              <select id="liveLevel">
+                <option value="1">Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+              </select>
+              <p id="liveLevelDescription" class="muted" style="font-size:.84rem;"></p>
+            </div>
+            <div id="vrSettingFields" class="vr-setting-groups" aria-live="polite"></div>
+            <div class="environment-save-row">
+              <button id="btnSaveVrPreset" type="button" disabled>Simpan preset</button>
+              <p id="vrPresetStatus" class="muted" role="status" aria-live="polite">Pilih pasien untuk memuat preset.</p>
+            </div>
+          </section>
+
+          <section class="live-widget" aria-labelledby="headsetStatusTitle">
+            <h3 id="headsetStatusTitle">Status headset</h3>
+            <ul class="live-feature-list">
+              <li><span>Koneksi</span><strong id="headsetConnectionStatus">Belum terhubung</strong></li>
+              <li><span>Perangkat</span><strong id="headsetDevice">—</strong></li>
+              <li><span>Aplikasi</span><strong id="headsetApp">—</strong></li>
+              <li><span>FPS</span><strong id="headsetFps">—</strong></li>
+              <li><span>Baterai</span><strong id="headsetBattery">—</strong></li>
+              <li><span>Versi aplikasi</span><strong id="headsetVersion">—</strong></li>
+              <li><span>Aktivitas terakhir</span><strong id="headsetLastEvent">—</strong></li>
+            </ul>
+          </section>
+
+          <section class="live-widget" aria-labelledby="vrDashboardTitle" style="grid-column:1 / -1;">
+            <h3 id="vrDashboardTitle">Dashboard headset</h3>
+            <p class="muted" style="font-size:.84rem;">Jalankan <code>boom.cmd</code> di PC yang tersambung ke Quest. Pilih port yang ditampilkan dashboard VR, lalu masukkan kode pairing 6 digit di dalamnya. Izinkan akses jaringan lokal dan mikrofon jika diminta.</p>
+            <div class="live-control-group" style="align-items:end;">
+              <div style="min-width:150px;flex:0 0 150px;">
+                <label for="pvDashboardPort">Port dashboard VR</label>
+                <select id="pvDashboardPort">
+                  <option value="6767">6767</option>
+                  <option value="6768">6768</option>
+                  <option value="6769">6769</option>
+                  <option value="6770">6770</option>
+                </select>
+              </div>
+              <button id="btnConnectVR" type="button">Hubungkan dashboard VR</button>
+              <button id="btnDisconnectVR" type="button" class="ghost" disabled>Putuskan</button>
+            </div>
+            <p id="pvDashboardStatus" class="muted" role="status" aria-live="polite">Dashboard VR belum dimuat.</p>
+            <iframe id="pvDashboard" class="hidden" src="about:blank" title="Dashboard kontrol headset PhobiaVerse" allow="microphone; fullscreen"></iframe>
+          </section>
+
+          <section class="live-widget" aria-labelledby="vrSessionImportTitle">
+            <h3 id="vrSessionImportTitle">Hasil sesi VR</h3>
+            <p class="muted" style="font-size:.84rem;">Hasil level yang selesai akan mengisi formulir sesi terapi untuk ditinjau. Data tidak disimpan otomatis; terapis tetap memeriksa skor dan mencentang persetujuan pasien.</p>
+            <p id="vrSessionStatus" class="muted" role="status" aria-live="polite">Belum ada hasil sesi VR yang diterima.</p>
+          </section>
+        </div>
+        </div>
+      </section>
+
+      <section id="therapyEntryPanel" class="card therapist-disclosure hidden" role="tabpanel" aria-labelledby="tabTherapyEntryPanel">
+        <div class="therapist-disclosure-content">
+        <div class="stage-controls">
+          <div>
+            <label for="therapyStage">Tahap terapi aktif</label>
+            <select id="therapyStage">
+              <option value="1">Tahap 1</option>
+              <option value="2">Tahap 2</option>
+              <option value="3">Tahap 3</option>
+            </select>
+          </div>
+          <button id="btnSaveStage" type="button" class="ghost" disabled>Simpan tahap</button>
+          <p class="muted">Tahap terapi terpisah dari Level VR. Anda dapat memilih tahap sebelumnya; catatan terapi dan sesi VR berikutnya akan masuk ke tahap yang aktif.</p>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;">
+          <input id="usesVr" type="checkbox" style="width:auto;">
+          Menggunakan VR pada sesi ini
+        </label>
+        <label id="vrConsentLabel" class="hidden" style="display:flex;align-items:center;gap:10px;">
+          <input id="vrConsent" type="checkbox" style="width:auto;">
+          Pasien telah menyetujui penggunaan VR dan berbagi data
+        </label>
+        <h3 style="margin:20px 0 0;font-size:1rem;">SUDS terapis (skala 0–100)</h3>
+        <div class="row">
+          <div class="stat">
+            <label for="sudsPre">Sebelum sesi</label>
+            <input id="sudsPre" type="number" min="0" max="100" step="1" placeholder="0–100">
+          </div>
+          <div class="stat">
+            <label for="sudsPeak">Puncak / saat sesi</label>
+            <input id="sudsPeak" type="number" min="0" max="100" step="1" placeholder="0–100">
+          </div>
+          <div class="stat">
+            <label for="sudsPost">Sesudah sesi</label>
+            <input id="sudsPost" type="number" min="0" max="100" step="1" placeholder="0–100">
+          </div>
+        </div>
+        <label for="therapyNotes">Catatan sesi (opsional)</label>
+        <textarea id="therapyNotes" rows="3"></textarea>
+        <button id="btnSaveSession" type="button" style="margin-top:16px;">Simpan sesi</button>
+        </div>
+      </section>
+
+      <section id="sudsTrendPanel" class="card therapist-disclosure hidden" role="tabpanel" aria-labelledby="tabSudsTrendPanel">
+        <div class="therapist-disclosure-content">
+        <p class="muted" style="margin-top:-8px;margin-bottom:16px;font-size:.88rem;">Bandingkan skor SUDS 0–100 sebelum, puncak/saat, dan sesudah sesi. Pilih tahap untuk melihat tren terpisah.</p>
+        <label for="therapistSudsStage">Tampilkan tahap</label>
+        <select id="therapistSudsStage" class="chart-filter">
+          <option value="all">Semua tahap</option>
+          <option value="1">Tahap 1</option>
+          <option value="2">Tahap 2</option>
+          <option value="3">Tahap 3</option>
+          <option value="unassigned">Data lama (belum dikelompokkan)</option>
+        </select>
+        <div id="sudsStageStats" class="row"></div>
+        <canvas id="therapistSudsChart"></canvas>
+        <p id="therapistSudsEmpty" class="muted hidden empty-state">Belum ada nilai SUDS yang dicatat.</p>
+        </div>
+      </section>
+
+      <section id="vrStatsPanel" class="card therapist-disclosure hidden" role="tabpanel" aria-labelledby="tabVrStatsPanel">
+        <div class="therapist-disclosure-content">
+        <p class="muted" style="margin-top:-8px;margin-bottom:16px;font-size:.88rem;">Data sesi VR dikelompokkan menurut tahap terapi saat sesi dimulai.</p>
+        <label for="therapistVrStage">Tampilkan tahap</label>
+        <select id="therapistVrStage" class="chart-filter">
+          <option value="all">Semua tahap</option>
+          <option value="1">Tahap 1</option>
+          <option value="2">Tahap 2</option>
+          <option value="3">Tahap 3</option>
+          <option value="unassigned">Data lama (belum dikelompokkan)</option>
+        </select>
+        <div id="vrStageStats" class="row"></div>
+        <canvas id="therapistPeakChart"></canvas>
+        <p id="therapistPeakEmpty" class="muted hidden empty-state">Belum ada data statistik VR yang dibagikan.</p>
+        </div>
+      </section>
+
+      <section id="therapyHistoryPanel" class="card therapist-disclosure hidden" role="tabpanel" aria-labelledby="tabTherapyHistoryPanel">
+        <div class="therapist-disclosure-content">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Tahap terapi</th><th>VR</th><th>Consent</th><th>SUDS sebelum (0–100)</th><th>SUDS puncak (0–100)</th><th>SUDS sesudah (0–100)</th><th>Catatan</th></tr></thead>
+            <tbody id="therapyRows"></tbody>
+          </table>
+        </div>
+        <p id="therapyRowsEmpty" class="muted hidden empty-state">Belum ada sesi terapi.</p>
+        </div>
+      </section>
+
+      <section id="levelProgressPanel" class="card therapist-disclosure hidden" role="tabpanel" aria-labelledby="tabLevelProgressPanel">
+        <div class="therapist-disclosure-content">
+        <div id="tProgress"></div>
+        <p id="tProgressEmpty" class="muted hidden empty-state">Belum ada progres level untuk fobia yang dipilih.</p>
+        </div>
+      </section>
+
+      <section id="vrHistoryPanel" class="card therapist-disclosure hidden" role="tabpanel" aria-labelledby="tabVrHistoryPanel">
+        <div class="therapist-disclosure-content">
+        <p class="muted therapist-disclosure-description">Menampilkan sesi VR pasien yang sudah selesai dan dibagikan kepada terapis. Sesi baru tercatat setelah aplikasi VR mengirim data sesi; catatan manual ada di Riwayat sesi terapi.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Mulai</th><th>Tahap terapi</th><th>Skenario</th><th>Level VR</th><th>Durasi</th><th>Peak</th><th>Pulih (dtk)</th><th>Pemicu</th><th>Berakhir</th><th>Dikuasai</th>
+            </tr></thead>
+            <tbody id="tRows"></tbody>
+          </table>
+        </div>
+        <p id="tRowsEmpty" class="muted hidden empty-state">Belum ada sesi yang tercatat.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div id="msg" class="msg"></div>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let token = sessionStorage.getItem('token');
+  let role  = sessionStorage.getItem('role');
+  let authMode = 'login';
+  let peakChart = null, curveChart = null, therapistPeakChart = null, therapistSudsChart = null;
+  let currentId = null, timer = null, currentTherapyStage = 1, currentPatientData = null, vrPresetRequest = 0;
+  let vrFeatureCatalogPromise = null;
+
+  const TRIGGER = { jarak_dekat: 'Pemicu terlalu dekat', terlihat_jelas: 'Pemicu terlihat jelas', durasi_paparan: 'Lama paparan' };
+  const PHOBIA  = {
+    thalassophobia: 'Talassofobia (Laut dalam)',
+    ophidiophobia: 'Ophidiofobia (Ular)',
+    entomophobia: 'Entomofobia (Serangga)',
+    akrofobia: 'Akrofobia (Ketinggian)',
+    hemophobia: 'Hemofobia (Darah dan prosedur medis)',
+    claustrophobia: 'Klaustrofobia (Ruang sempit)',
+    araknofobia: 'Araknofobia (riwayat lama)'
+  };
+  const VR_PHOBIA_LABELS = {
+    Thalassophobia: PHOBIA.thalassophobia,
+    Ophidiophobia: PHOBIA.ophidiophobia,
+    Entomophobia: PHOBIA.entomophobia,
+    Acrophobia: PHOBIA.akrofobia,
+    Hemophobia: PHOBIA.hemophobia,
+    Claustrophobia: PHOBIA.claustrophobia
+  };
+  const VR_FRAME_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1):67(?:67|68|69|70)$/;
+  const seenVrSessionIds = new Set();
+  const STATUS  = { locked: 'Terkunci', unlocked: 'Terbuka', mastered: 'Dikuasai' };
+  const num = v => (v === null || v === undefined || v === '') ? null : Number(v);
+  const therapyStageLabel = stage => stage === null || stage === undefined || stage === ''
+    ? 'Belum dikelompokkan' : 'Tahap ' + Number(stage);
+
+  function matchesTherapyStage(item, selected) {
+    if (selected === 'all') return true;
+    if (selected === 'unassigned') return item.therapy_stage === null || item.therapy_stage === undefined;
+    return Number(item.therapy_stage) === Number(selected);
+  }
+
+  function activateTherapistTab(panelId, scroll = true) {
+    const panel = $(panelId);
+    if (!panel) return;
+
+    document.querySelectorAll('#tPatient .therapist-disclosure').forEach(section => {
+      section.classList.toggle('hidden', section.id !== panelId);
+    });
+    document.querySelectorAll('#therapistTabs [role="tab"]').forEach(tab => {
+      const selected = tab.getAttribute('aria-controls') === panelId;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+
+    requestAnimationFrame(() => {
+      panel.querySelectorAll('canvas').forEach(canvas => {
+        const chart = Chart.getChart(canvas);
+        if (chart) chart.resize();
+      });
+    });
+
+    if (scroll) {
+      panel.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  }
+
+  function setTherapistTabsEnabled(enabled) {
+    document.querySelectorAll('#therapistTabs [role="tab"]').forEach(tab => {
+      tab.disabled = !enabled;
+      if (!enabled) {
+        tab.setAttribute('aria-selected', 'false');
+        tab.tabIndex = -1;
+      }
+    });
+  }
+
+  function show(section) {
+    $('auth').classList.toggle('hidden', section !== 'auth');
+    $('tdash').classList.toggle('hidden', section !== 'tdash');
+    $('btnLogout').classList.toggle('hidden', section === 'auth');
+    if (section === 'auth') {
+      currentId = null;
+      currentPatientData = null;
+      $('tPatient').classList.add('hidden');
+    }
+    setTherapistTabsEnabled(false);
+    $('title').textContent = 'PhobiVerse';
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const signingUp = mode === 'signup';
+    $('authKicker').textContent = signingUp ? 'Pendaftaran terapis' : 'Akses terapis';
+    $('authTitle').textContent = signingUp ? 'Buat akun' : 'Selamat datang';
+    $('authIntro').textContent = signingUp
+      ? 'Gunakan username dan kata sandi minimal 8 karakter.'
+      : 'Masuk untuk membuka ringkasan pasien dan sesi.';
+    $('password').autocomplete = signingUp ? 'new-password' : 'current-password';
+    $('password').value = '';
+    setPasswordVisible(false);
+    $('btnLogin').textContent = signingUp ? 'Daftar' : 'Masuk';
+    $('authSwitchPrompt').textContent = signingUp ? 'Sudah punya akun?' : 'Belum punya akun?';
+    $('btnAuthToggle').textContent = signingUp ? 'Masuk' : 'Daftar';
+    msg('', $('authMsg'));
+    animateAuthForm();
+  }
+
+  function animateAuthForm() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const form = $('authForm');
+    form.getAnimations().forEach(animation => animation.cancel());
+    form.animate(
+      [
+        { opacity: 0, transform: 'translateY(24px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ],
+      { duration: 1200, easing: 'ease-in-out' }
+    );
+  }
+
+  function setPasswordVisible(visible) {
+    $('password').type = visible ? 'text' : 'password';
+    $('passwordReveal').setAttribute('aria-pressed', String(visible));
+    $('passwordReveal').setAttribute(
+      'aria-label',
+      visible ? 'Lepas untuk menyembunyikan kata sandi' : 'Tahan untuk melihat kata sandi'
+    );
+  }
+  
+  function msg(text, el = $('msg'), ok = false) {
+    el.textContent = text || '';
+    el.classList.toggle('ok', ok);
+    el.style.display = text ? 'block' : 'none';
+  }
+  
+  async function api(url, body) {
+    const opt = { headers: {} };
+    if (token) opt.headers['Authorization'] = 'Bearer ' + token;
+    if (body) {
+      opt.method = 'POST';
+      opt.headers['Content-Type'] = 'application/json';
+      opt.body = JSON.stringify(body);
+    }
+    const res = await fetch(url, opt);
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) {
+      if (!res.ok) throw new Error('Error ' + res.status);
+      throw new Error('Respons server tidak valid (HTTP ' + res.status + '). Periksa endpoint PHP.');
+    }
+    if (!data || typeof data !== 'object') {
+      throw new Error('Respons server tidak valid (HTTP ' + res.status + ').');
+    }
+    if (!res.ok) { const e = new Error(data.error || ('Error ' + res.status)); e.status = res.status; throw e; }
+    return data;
+  }
+  
+  const fmtDur = s => { s = num(s); if (s === null) return '-'; return s >= 60 ? Math.floor(s / 60) + ' mnt ' + (s % 60) + ' dtk' : s + ' dtk'; };
+  const fmtDate = t => t ? t.replace('T', ' ').slice(0, 16) : '-';
+  const fmtSuds = v => num(v) === null ? '-' : num(v).toFixed(0);
+
+  function logout(reason) {
+    sessionStorage.clear(); token = null; role = null; currentId = null;
+    setAuthMode('login');
+    msg('');
+    show('auth');
+    if (reason) msg(reason, $('authMsg'));
+  }
+  
+  function handleErr(e) {
+    if (e.status === 401) return logout('Sesi berakhir: ' + e.message);
+    msg(e.message);
+  }
+
+  function loadVrFeatureCatalog() {
+    if (!vrFeatureCatalogPromise) {
+      vrFeatureCatalogPromise = fetch('vr_features.json')
+        .then(async response => {
+          if (!response.ok) throw new Error('Katalog fitur VR gagal dimuat (HTTP ' + response.status + ').');
+          const catalog = await response.json();
+          if (!Array.isArray(catalog.phobias) || !Array.isArray(catalog.globalSettings)) {
+            throw new Error('Struktur katalog fitur VR tidak valid.');
+          }
+          return catalog;
+        })
+        .catch(error => {
+          vrFeatureCatalogPromise = null;
+          throw error;
+        });
+    }
+    return vrFeatureCatalogPromise;
+  }
+
+  function findVrPhobia(catalog, scenario) {
+    const featureId = scenario === 'akrofobia' ? 'acrophobia' : scenario;
+    return catalog.phobias.find(phobia => phobia.id === featureId);
+  }
+
+  function populateVrLevels(catalog, scenario, selectedLevel) {
+    const levelWrap = $('liveLevelWrap');
+    const levelSelect = $('liveLevel');
+    const phobia = scenario === 'global' ? null : findVrPhobia(catalog, scenario);
+    levelWrap.classList.toggle('hidden', scenario === 'global');
+    $('liveLevelDescription').textContent = '';
+    levelSelect.innerHTML = '';
+    if (!phobia) return;
+
+    phobia.levels.forEach(level => {
+      const option = document.createElement('option');
+      option.value = String(level.level);
+      option.textContent = 'Level ' + level.level + ' — ' + level.title +
+        (level.mixedReality ? ' (Mixed reality)' : '');
+      levelSelect.appendChild(option);
+    });
+    levelSelect.value = phobia.levels.some(level => String(level.level) === String(selectedLevel))
+      ? String(selectedLevel) : String(phobia.levels[0].level);
+  }
+
+  function renderVrSettings(groups, settings) {
+    const container = $('vrSettingFields');
+    container.innerHTML = '';
+    let index = 0;
+    groups.forEach(group => {
+      const fieldset = document.createElement('fieldset');
+      fieldset.className = 'vr-setting-group';
+      const legend = document.createElement('legend');
+      legend.textContent = group.title;
+      fieldset.appendChild(legend);
+
+      const optionsGrid = document.createElement('div');
+      optionsGrid.className = 'vr-setting-options';
+      group.options.forEach(setting => {
+        const key = group.group + '.' + setting.key;
+        const label = document.createElement('label');
+        const controlId = 'vrSetting' + index++;
+        label.className = 'vr-setting-option';
+        label.htmlFor = controlId;
+        label.appendChild(document.createTextNode(setting.label));
+
+        const select = document.createElement('select');
+        select.id = controlId;
+        select.dataset.settingKey = key;
+        setting.values.forEach(value => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+        select.value = settings[key];
+        label.appendChild(select);
+        optionsGrid.appendChild(label);
+      });
+      fieldset.appendChild(optionsGrid);
+      container.appendChild(fieldset);
+    });
+  }
+
+  async function loadVrPreset(scenario) {
+    if (!currentId) return;
+    const patientId = String(currentId);
+    const requestId = ++vrPresetRequest;
+    const saveButton = $('btnSaveVrPreset');
+    saveButton.disabled = true;
+    $('vrPresetStatus').textContent = 'Memuat preset...';
+
+    try {
+      const catalog = await loadVrFeatureCatalog();
+      if (requestId !== vrPresetRequest || patientId !== String(currentId) || scenario !== $('liveScenario').value) return;
+      const selectedLevel = scenario === 'global' ? 0 : Number($('liveLevel').value) || 1;
+      populateVrLevels(catalog, scenario, selectedLevel);
+      const level = scenario === 'global' ? 0 : Number($('liveLevel').value);
+      const phobia = scenario === 'global' ? null : findVrPhobia(catalog, scenario);
+      const levelDefinition = phobia && phobia.levels.find(item => Number(item.level) === level);
+      const groups = scenario === 'global' ? catalog.globalSettings : (levelDefinition ? levelDefinition.settings : []);
+      if (!groups.length) throw new Error('Setting untuk skenario atau level ini tidak ditemukan di katalog.');
+
+      const r = await api(
+        'therapist_vr_level_settings.php?patient_id=' + encodeURIComponent(patientId) +
+        '&scenario=' + encodeURIComponent(scenario) +
+        '&level=' + encodeURIComponent(level)
+      );
+      if (requestId !== vrPresetRequest || patientId !== String(currentId) || scenario !== $('liveScenario').value ||
+          level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
+      renderVrSettings(groups, r.settings);
+      $('liveLevelDescription').textContent = levelDefinition
+        ? levelDefinition.title + (levelDefinition.mixedReality ? ' · Mixed reality' : '')
+        : 'Pengaturan umum headset';
+      $('vrPresetStatus').textContent = r.saved
+        ? 'Preset tersimpan. Perubahan belum dikirim ke headset.'
+        : 'Default dari spesifikasi ditampilkan. Preset belum tersimpan.';
+      saveButton.disabled = false;
+    } catch (e) {
+      if (requestId !== vrPresetRequest || patientId !== String(currentId)) return;
+      $('vrSettingFields').innerHTML = '';
+      $('vrPresetStatus').textContent = 'Preset gagal dimuat.';
+      handleErr(e);
+    }
+  }
+
+  async function saveVrPreset() {
+    if (!currentId) return;
+    const patientId = String(currentId);
+    const scenario = $('liveScenario').value;
+    const level = scenario === 'global' ? 0 : Number($('liveLevel').value);
+    const settings = {};
+    $('vrSettingFields').querySelectorAll('select[data-setting-key]').forEach(control => {
+      settings[control.dataset.settingKey] = control.value;
+    });
+    if (!Object.keys(settings).length) {
+      msg('Tidak ada pengaturan yang bisa disimpan.', $('msg'));
+      return;
+    }
+    const payload = {
+      patient_id: Number(patientId),
+      scenario: scenario,
+      level: level,
+      settings: settings
+    };
+
+    const saveButton = $('btnSaveVrPreset');
+    saveButton.disabled = true;
+    $('vrPresetStatus').textContent = 'Menyimpan preset...';
+    try {
+      await api('therapist_vr_level_settings.php', payload);
+      if (patientId !== String(currentId) || scenario !== $('liveScenario').value ||
+          level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
+      $('vrPresetStatus').textContent = 'Preset tersimpan. Belum dikirim ke headset.';
+      const name = scenario === 'global' ? 'pengaturan umum headset' : PHOBIA[scenario] + ' level ' + level;
+      msg('Preset ' + name + ' berhasil disimpan; headset belum terhubung.', $('msg'), true);
+    } catch (e) {
+      if (patientId !== String(currentId) || scenario !== $('liveScenario').value ||
+          level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
+      $('vrPresetStatus').textContent = 'Preset gagal disimpan.';
+      handleErr(e);
+    } finally {
+      if (patientId === String(currentId) && scenario === $('liveScenario').value &&
+          level === (scenario === 'global' ? 0 : Number($('liveLevel').value))) {
+        saveButton.disabled = false;
+      }
+    }
+  }
+
+  function setVrConnectionStatus(data) {
+    const connected = data && data.connected === true;
+    $('headsetConnectionStatus').textContent = connected ? 'Terhubung' : 'Terputus';
+    $('headsetDevice').textContent = connected && typeof data.device === 'string' ? data.device : '—';
+    $('headsetApp').textContent = connected && typeof data.app === 'string' ? data.app : '—';
+    $('headsetVersion').textContent = connected && typeof data.version === 'string' ? data.version : '—';
+    if (!connected) {
+      $('headsetFps').textContent = '—';
+      $('headsetBattery').textContent = '—';
+    }
+    $('liveStatus').classList.toggle('is-connected', connected);
+    $('liveStatus').textContent = connected ? 'VR terhubung' : 'VR terputus';
+    $('pvDashboardStatus').textContent = connected
+      ? 'Headset terhubung. Kontrol sesi tersedia di dashboard VR.'
+      : 'Dashboard terbuka, tetapi headset belum terhubung. Periksa Quest dan kode pairing.';
+  }
+
+  function updateVrStatusEvent(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'status') {
+      const fps = num(data.fps);
+      const battery = num(data.battery);
+      $('headsetFps').textContent = fps !== null && Number.isFinite(fps) ? Math.round(fps) + ' FPS' : '—';
+      $('headsetBattery').textContent = battery !== null && battery >= 0 && battery <= 1
+        ? Math.round(battery * 100) + '%' : '—';
+      $('headsetLastEvent').textContent = 'Status headset diperbarui';
+    } else if (typeof data.type === 'string') {
+      $('headsetLastEvent').textContent = data.type;
+    }
+  }
+
+  function importVrSession(session) {
+    if (!session || typeof session.id !== 'string' || !session.id.trim()) return;
+    if (!currentId) {
+      $('vrSessionStatus').textContent = 'Hasil VR diterima, tetapi belum ada pasien yang dipilih. Pilih pasien sebelum sesi VR berikutnya.';
+      return;
+    }
+    if (seenVrSessionIds.has(session.id)) return;
+    seenVrSessionIds.add(session.id);
+
+    const phobia = VR_PHOBIA_LABELS[session.phobia] || session.phobia || 'Fobia tidak diketahui';
+    const level = Number(session.level);
+    const duration = num(session.durationS);
+    const reasonLabels = {
+      remote: 'terapis',
+      patient: 'pasien',
+      emergency: 'darurat',
+      switch: 'pergantian level'
+    };
+    const reason = reasonLabels[session.reason] || session.reason || 'tidak diketahui';
+    const lines = [
+      phobia + (Number.isInteger(level) ? ' level ' + level : '') +
+        (session.mixedReality ? ' (MR)' : '') +
+        (duration !== null && Number.isFinite(duration) ? ', ' + Math.round(duration / 60) + ' menit' : '') +
+        ', diakhiri: ' + reason
+    ];
+    if (session.endedAt) lines.push('Waktu selesai: ' + fmtDate(session.endedAt));
+    if (session.emergencies) lines.push('Keluar darurat: ' + session.emergencies);
+
+    [
+      ['suds_pre', 'sudsPre', 'SUDS sebelum'],
+      ['suds_peak', 'sudsPeak', 'SUDS puncak'],
+      ['suds_post', 'sudsPost', 'SUDS sesudah']
+    ].forEach(([key, field, label]) => {
+      const value = session[key];
+      if (value === null || value === undefined) return;
+      const score = typeof value === 'number' ? value : Number(value);
+      if (Number.isInteger(score) && score >= 0 && score <= 100) {
+        $(field).value = String(score);
+        lines.push(label + ': ' + score);
+      } else {
+        lines.push(label + ' perlu diperiksa (nilai dari VR: ' + String(value) + ')');
+      }
+    });
+
+    if (Array.isArray(session.ratings)) {
+      session.ratings.forEach(rating => {
+        if (!rating || rating.suds === null || rating.suds === undefined) return;
+        const by = typeof rating.by === 'string' ? ' (' + rating.by + ')' : '';
+        const question = typeof rating.question === 'string' ? ': ' + rating.question : '';
+        lines.push('Rating VR: ' + String(rating.suds) + '/100' + by + question);
+      });
+    }
+    if (Array.isArray(session.notes)) {
+      session.notes.forEach(note => {
+        if (note && typeof note.text === 'string' && note.text.trim()) lines.push('- ' + note.text.trim());
+      });
+    }
+
+    $('usesVr').checked = true;
+    $('usesVr').dispatchEvent(new Event('change', { bubbles: true }));
+    $('therapyNotes').value = ($('therapyNotes').value ? $('therapyNotes').value + '\n' : '') + lines.join('\n');
+    activateTherapistTab('therapyEntryPanel', false);
+    $('vrSessionStatus').textContent = 'Hasil VR ' + session.id +
+      ' diisi untuk pasien terpilih. Periksa formulir, pastikan persetujuan pasien, lalu simpan sesi secara manual.';
+  }
+
+  function handleVrMessage(event) {
+    const frame = $('pvDashboard');
+    if (!frame || event.source !== frame.contentWindow || !VR_FRAME_ORIGIN.test(event.origin)) return;
+    const message = event.data;
+    if (!message || message.source !== 'phobiaverse' || !message.data || typeof message.data !== 'object') return;
+
+    if (message.kind === 'connection') {
+      setVrConnectionStatus(message.data);
+    } else if (message.kind === 'event') {
+      updateVrStatusEvent(message.data);
+    } else if (message.kind === 'session' && !message.replay) {
+      importVrSession(message.data);
+    }
+  }
+
+  function loadVrDashboard() {
+    const frame = $('pvDashboard');
+    const port = $('pvDashboardPort').value;
+    const url = new URL('http://localhost:' + port + '/');
+    url.searchParams.set('embed', window.location.origin);
+    frame.classList.remove('hidden');
+    frame.src = url.toString();
+    $('btnDisconnectVR').disabled = false;
+    $('liveStatus').classList.remove('is-connected');
+    $('liveStatus').textContent = 'Memuat dashboard VR';
+    $('headsetConnectionStatus').textContent = 'Menunggu headset';
+    $('pvDashboardStatus').textContent = 'Memuat dashboard lokal di port ' + port + '...';
+  }
+
+  function disconnectVrDashboard() {
+    if (!confirm('Putuskan koneksi dashboard VR? Pastikan sesi aktif sudah dihentikan atau pasien sudah keluar dengan aman.')) return;
+    $('pvDashboard').src = 'about:blank';
+    $('pvDashboard').classList.add('hidden');
+    $('btnDisconnectVR').disabled = true;
+    $('headsetConnectionStatus').textContent = 'Belum terhubung';
+    $('headsetDevice').textContent = '—';
+    $('headsetApp').textContent = '—';
+    $('headsetFps').textContent = '—';
+    $('headsetBattery').textContent = '—';
+    $('headsetVersion').textContent = '—';
+    $('headsetLastEvent').textContent = '—';
+    $('liveStatus').classList.remove('is-connected');
+    $('liveStatus').textContent = 'VR belum terhubung';
+    $('pvDashboardStatus').textContent = 'Dashboard VR diputuskan.';
+  }
+
+  // ---- Autentikasi terapis ----
+  $('btnAuthToggle').onclick = () => setAuthMode(authMode === 'login' ? 'signup' : 'login');
+  $('passwordReveal').addEventListener('pointerdown', event => {
+    event.preventDefault();
+    setPasswordVisible(true);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(eventName => {
+    $('passwordReveal').addEventListener(eventName, () => setPasswordVisible(false));
+  });
+  $('passwordReveal').addEventListener('keydown', event => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      setPasswordVisible(true);
+    }
+  });
+  $('passwordReveal').addEventListener('keyup', event => {
+    if (event.key === ' ' || event.key === 'Enter') setPasswordVisible(false);
+  });
+  window.addEventListener('blur', () => setPasswordVisible(false));
+  document.querySelectorAll('#therapistTabs [role="tab"]').forEach(tab => {
+    tab.addEventListener('click', () => activateTherapistTab(tab.getAttribute('aria-controls')));
+    tab.addEventListener('keydown', event => {
+      const tabs = Array.from(document.querySelectorAll('#therapistTabs [role="tab"]'));
+      const index = tabs.indexOf(tab);
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activateTherapistTab(tabs[nextIndex].getAttribute('aria-controls'));
+    });
+  });
+  $('btnLogin').onclick = async () => {
+    msg('', $('authMsg'));
+    try {
+      const endpoint = authMode === 'signup' ? 'therapist_register.php' : 'therapist_login.php';
+      const d = await api(endpoint, {
+        username: $('username').value.trim(),
+        password: $('password').value
+      });
+      token = d.token; role = 'terapis';
+      sessionStorage.setItem('token', token);
+      sessionStorage.setItem('role', role);
+      sessionStorage.setItem('name', d.full_name);
+      $('password').value = '';
+      setPasswordVisible(false);
+      await openApp();
+    } catch (e) { msg(e.message, $('authMsg')); }
+  };
+  $('btnLogout').onclick = () => logout();
+  $('liveScenario').onchange = () => loadVrPreset($('liveScenario').value);
+  $('liveLevel').onchange = () => loadVrPreset($('liveScenario').value);
+  $('btnSaveVrPreset').onclick = saveVrPreset;
+  $('btnConnectVR').onclick = loadVrDashboard;
+  $('btnDisconnectVR').onclick = disconnectVrDashboard;
+  $('pvDashboard').addEventListener('load', () => {
+    if ($('pvDashboard').getAttribute('src') === 'about:blank') return;
+    $('pvDashboardStatus').textContent = 'Dashboard VR dimuat. Masukkan kode pairing 6 digit dari headset.';
+  });
+  window.addEventListener('message', handleVrMessage);
+  $('therapyStage').onchange = () => {
+    $('btnSaveStage').disabled = Number($('therapyStage').value) === currentTherapyStage;
+  };
+  $('btnSaveStage').onclick = async () => {
+    if (!currentId) return;
+    const stage = Number($('therapyStage').value);
+    const btn = $('btnSaveStage');
+    btn.disabled = true;
+    try {
+      await api('therapist_set_stage.php', { patient_id: currentId, therapy_stage: stage });
+      currentTherapyStage = stage;
+      msg('Tahap terapi aktif diubah ke Tahap ' + stage + '. Catatan terapi dan sesi VR berikutnya akan memakai tahap ini.', $('msg'), true);
+    } catch (e) {
+      btn.disabled = false;
+      handleErr(e);
+    }
+  };
+  $('btnDeletePatient').onclick = async () => {
+    if (!currentId) return;
+    const patientName = $('tName').textContent;
+    const confirmed = confirm(
+      'Hapus permanen pasien "' + patientName + '" beserta seluruh data terapi, consent, progres, riwayat VR/SUDS, dan tautan ke semua terapis? Tindakan ini tidak dapat dibatalkan.'
+    );
+    if (!confirmed) return;
+
+    const btn = $('btnDeletePatient');
+    btn.disabled = true;
+    try {
+      await api('therapist_delete_patient.php', { patient_id: currentId });
+      currentId = null;
+      currentPatientData = null;
+      $('tPatient').classList.add('hidden');
+      setTherapistTabsEnabled(false);
+      await search();
+      msg('Pasien dan seluruh data terkait berhasil dihapus.', $('msg'), true);
+    } catch (e) {
+      btn.disabled = false;
+      handleErr(e);
+    }
+  };
+  $('therapistSudsStage').onchange = () => {
+    if (currentPatientData) renderTherapistSudsChart(currentPatientData.therapy_sessions || []);
+  };
+  $('therapistVrStage').onchange = () => {
+    if (currentPatientData) renderTherapistVrChart(currentPatientData.sessions || []);
+  };
+
+  async function openApp() {
+    if (role !== 'terapis') throw new Error('Dashboard ini hanya untuk terapis.');
+    const name = sessionStorage.getItem('name') || '';
+    $('tWho').textContent = name;
+    show('tdash');
+    await search();
+  }
+
+  // =================== PASIEN ===================
+  $('scenario').onchange = () => loadHistory();
+
+  async function loadHistory() {
+    msg(''); $('detail').classList.add('hidden');
+    const sc = $('scenario').value;
+    try {
+      const r = await api('history.php' + (sc ? '?scenario=' + encodeURIComponent(sc) : ''));
+      renderHistory(r.sessions || []);
+    } catch (e) { handleErr(e); }
+  }
+
+  function renderHistory(sessions) {
+    const chrono = [...sessions].reverse();
+
+    $('sTotal').textContent = sessions.length;
+    $('sMastered').textContent = sessions.filter(s => Number(s.level_mastered) === 1).length;
+    const withPeak = chrono.filter(s => num(s.peak_arousal) !== null);
+    if (withPeak.length) {
+      const last = num(withPeak[withPeak.length - 1].peak_arousal);
+      $('sPeak').textContent = last.toFixed(2);
+      if (withPeak.length >= 2) {
+        const diff = last - num(withPeak[0].peak_arousal);
+        $('sTrend').textContent = (diff > 0 ? '+' : '') + diff.toFixed(2);
+        $('sTrend').style.color = diff <= 0 ? 'var(--ok)' : 'var(--danger)';
+      } else { $('sTrend').textContent = '-'; $('sTrend').style.color = 'var(--muted)'; }
+    } else {
+      $('sPeak').textContent = '-'; $('sTrend').textContent = '-';
+    }
+
+    if (peakChart) { peakChart.destroy(); peakChart = null; }
+    $('peakEmpty').classList.toggle('hidden', withPeak.length > 0);
+    $('chartPeak').classList.toggle('hidden', withPeak.length === 0);
+    if (withPeak.length) {
+      peakChart = new Chart($('chartPeak'), {
+        type: 'line',
+        data: {
+          labels: withPeak.map(s => '#' + s.session_id),
+          datasets: [{
+            label: 'Peak arousal',
+            data: withPeak.map(s => num(s.peak_arousal)),
+            borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.1)',
+            tension: 0.4, fill: true, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2
+          }]
+        },
+        options: {
+          scales: { 
+            y: { min: 0, max: 1, title: { display: true, text: 'Arousal (0-1)' }, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b' } },
+            x: { grid: { display: false }, ticks: { color: '#64748b' } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { 
+              backgroundColor: '#0f172a', titleColor: '#f8fafc', bodyColor: '#f8fafc', padding: 10, cornerRadius: 8,
+              callbacks: {
+                afterLabel: ctx => {
+                  const s = withPeak[ctx.dataIndex];
+                  return 'Level ' + s.level + ' (' + s.scenario + ')';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    const tbody = $('rows'); tbody.innerHTML = '';
+    $('rowsEmpty').classList.toggle('hidden', sessions.length > 0);
+    sessions.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.className = 'click';
+      [
+        s.session_id, fmtDate(s.started_at), PHOBIA[s.scenario] || s.scenario, s.level, fmtDur(s.duration_seconds),
+        num(s.peak_arousal) === null ? '-' : num(s.peak_arousal).toFixed(2)
+      ].forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+
+      const tdEnd = document.createElement('td');
+      const tag = document.createElement('span');
+      tag.className = 'tag ' + (s.ended_by === 'panic' ? 'panic' : 'normal');
+      tag.textContent = s.ended_by === 'panic' ? 'Tombol panic' : 'Selesai normal';
+      tdEnd.appendChild(tag); tr.appendChild(tdEnd);
+
+      const tdM = document.createElement('td');
+      tdM.textContent = Number(s.level_mastered) === 1 ? 'Ya' : '-';
+      tdM.style.fontWeight = '600';
+      tdM.style.color = Number(s.level_mastered) === 1 ? 'var(--ok)' : 'var(--muted)';
+      tr.appendChild(tdM);
+
+      tr.onclick = () => openDetail(s.session_id);
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function openDetail(id) {
+    msg('');
+    try {
+      const r = await api('session_summary.php?session_id=' + id);
+      const s = r.session;
+      $('dId').textContent = '#' + s.session_id;
+      $('dPeak').textContent = num(s.peak_arousal) === null ? '-' : num(s.peak_arousal).toFixed(2);
+      $('dRecovery').textContent = num(s.recovery_seconds) === null ? 'Belum kembali tenang' : s.recovery_seconds + ' dtk';
+      $('dTrigger').textContent = TRIGGER[s.top_trigger] || '-';
+      $('dEnd').textContent = s.ended_by === 'panic' ? 'Tombol panic ditekan' : 'Selesai normal';
+
+      const curve = r.arousal_curve || [];
+      if (curveChart) { curveChart.destroy(); curveChart = null; }
+      $('curveEmpty').classList.toggle('hidden', curve.length > 0);
+      $('chartCurve').classList.toggle('hidden', curve.length === 0);
+      if (curve.length) {
+        curveChart = new Chart($('chartCurve'), {
+          type: 'line',
+          data: {
+            labels: curve.map(p => (Number(p.t_offset_ms) / 1000).toFixed(1) + ' dtk'),
+            datasets: [{
+              label: 'Arousal', data: curve.map(p => Number(p.arousal)),
+              borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)', 
+              tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#fff', pointBorderWidth: 2
+            }]
+          },
+          options: { 
+            scales: { 
+              y: { min: 0, max: 1, title: { display: true, text: 'Arousal (0-1)' }, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b' } },
+              x: { grid: { display: false }, ticks: { color: '#64748b' } }
+            }, 
+            plugins: { 
+              legend: { display: false },
+              tooltip: { backgroundColor: '#0f172a', titleColor: '#f8fafc', bodyColor: '#f8fafc', padding: 10, cornerRadius: 8 }
+            } 
+          }
+        });
+      }
+
+      const ul = $('events'); ul.innerHTML = '';
+      const evs = r.events || [];
+      $('eventsBox').classList.toggle('hidden', evs.length === 0);
+      evs.forEach(e => {
+        const li = document.createElement('li');
+        li.style.marginBottom = '6px';
+        li.textContent = fmtDate(e.occurred_at) + ' - ' + e.event_type;
+        ul.appendChild(li);
+      });
+
+      $('detail').classList.remove('hidden');
+      $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { handleErr(e); }
+  }
+
+  // =================== TERAPIS ===================
+  $('tq').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 300); };
+  $('btnAddPatient').onclick = () => {
+    const form = $('patientForm');
+    const opening = form.classList.contains('hidden');
+    form.classList.toggle('hidden');
+    if (opening) $('newPatientName').focus();
+  };
+  $('btnCancelPatient').onclick = () => {
+    $('patientForm').classList.add('hidden');
+    $('newPatientName').value = '';
+    document.querySelectorAll('.new-patient-phobia').forEach(input => { input.checked = false; });
+    $('newSymptoms').value = '';
+    $('newOnset').value = '';
+    $('newTriggers').value = '';
+    $('newImpact').value = '';
+    $('newIntakeNotes').value = '';
+  };
+  $('btnSavePatient').onclick = async () => {
+    msg('');
+    const phobias = Array.from(document.querySelectorAll('.new-patient-phobia:checked'), input => input.value);
+    if (!phobias.length) {
+      handleErr(new Error('Pilih minimal satu fobia pasien.'));
+      return;
+    }
+    try {
+      const r = await api('therapist_add_patient.php', {
+        full_name: $('newPatientName').value.trim(),
+        phobias: phobias,
+        symptoms: $('newSymptoms').value.trim(),
+        onset: $('newOnset').value.trim(),
+        triggers: $('newTriggers').value.trim(),
+        impact: $('newImpact').value.trim(),
+        intake_notes: $('newIntakeNotes').value.trim()
+      });
+      $('btnCancelPatient').click();
+      $('tq').value = '';
+      await search();
+      await loadPatient(r.patient_id);
+      msg('Pasien berhasil ditambahkan.', $('msg'), true);
+    } catch (e) { handleErr(e); }
+  };
+  $('btnSavePatientPhobias').onclick = async () => {
+    if (!currentId) return;
+    msg('');
+    const button = $('btnSavePatientPhobias');
+    const phobias = Array.from(
+      document.querySelectorAll('#patientPhobiaFields input:checked'),
+      input => input.value
+    );
+    const selectedTab = document.querySelector('#therapistTabs [role="tab"][aria-selected="true"]');
+    button.disabled = true;
+    try {
+      await api('therapist_set_phobias.php', { patient_id: currentId, phobias: phobias });
+      if (currentPatientData) {
+        currentPatientData.phobias = phobias;
+        renderPatientProgress(currentPatientData.progress || [], phobias);
+      }
+      $('patientPhobiaStatus').textContent = phobias.length
+        ? 'Pilihan fobia tersimpan.'
+        : 'Pilihan fobia dikosongkan.';
+      if (selectedTab) activateTherapistTab(selectedTab.getAttribute('aria-controls'), false);
+      msg('Fobia pasien berhasil diperbarui.', $('msg'), true);
+    } catch (e) {
+      handleErr(e);
+    } finally {
+      button.disabled = false;
+    }
+  };
+  $('usesVr').onchange = () => {
+    const showConsent = $('usesVr').checked;
+    $('vrConsentLabel').classList.toggle('hidden', !showConsent);
+    $('vrConsent').checked = false;
+  };
+  $('btnSaveSession').onclick = async () => {
+    if (!currentId) return;
+    msg('');
+    try {
+      await api('therapist_record_session.php', {
+        patient_id: currentId,
+        uses_vr: $('usesVr').checked,
+        vr_consent: $('vrConsent').checked,
+        suds_pre: $('sudsPre').value === '' ? null : Number($('sudsPre').value),
+        suds_peak: $('sudsPeak').value === '' ? null : Number($('sudsPeak').value),
+        suds_post: $('sudsPost').value === '' ? null : Number($('sudsPost').value),
+        notes: $('therapyNotes').value.trim()
+      });
+      $('usesVr').checked = false;
+      $('vrConsent').checked = false;
+      $('vrConsentLabel').classList.add('hidden');
+      $('sudsPre').value = '';
+      $('sudsPeak').value = '';
+      $('sudsPost').value = '';
+      $('therapyNotes').value = '';
+      await loadPatient(currentId);
+      msg('Sesi terapi berhasil dicatat.', $('msg'), true);
+    } catch (e) { handleErr(e); }
+  };
+
+  async function search() {
+    const q = $('tq').value.trim();
+    const box = $('tResults'); box.innerHTML = '';
+    try {
+      const query = q ? '?q=' + encodeURIComponent(q) : '';
+      const r = await api('therapist_search.php' + query);
+      if (!Array.isArray(r.patients)) throw new Error('Data daftar pasien dari server tidak valid.');
+      if (!r.patients.length) {
+        box.innerHTML = '<p class="muted empty-state">' + (q ? 'Tidak ditemukan.' : 'Belum ada pasien di daftar. Gunakan tombol + untuk menambahkan.') + '</p>';
+        return;
+      }
+      r.patients.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'res';
+        const a = document.createElement('span'); a.textContent = p.full_name;
+        const c = document.createElement('span'); c.className = 'muted'; c.style.fontSize = '0.85rem';
+        c.textContent = 'Terdaftar ' + fmtDate(p.created_at);
+        b.append(a, c);
+        b.onclick = () => loadPatient(p.id);
+        box.appendChild(b);
+      });
+    } catch (e) { handleErr(e); }
+  }
+
+  async function loadPatient(id) {
+    msg('');
+    try {
+      const r = await api('therapist_patient.php?patient_id=' + id);
+      currentId = id;
+      renderPatient(r);
+      await loadVrPreset($('liveScenario').value);
+    } catch (e) {
+      currentId = null;
+      currentPatientData = null;
+      $('tPatient').classList.add('hidden');
+      setTherapistTabsEnabled(false);
+      handleErr(e);
+    }
+  }
+
+  function makeStageStat(stage, count, detail) {
+    const card = document.createElement('div');
+    card.className = 'stat stage-stat stage-' + stage;
+    const title = document.createElement('div');
+    title.className = 'v';
+    title.textContent = 'Tahap ' + stage;
+    const countLabel = document.createElement('div');
+    countLabel.className = 'l';
+    countLabel.textContent = count + ' catatan';
+    const detailLabel = document.createElement('div');
+    detailLabel.className = 'l';
+    detailLabel.textContent = detail;
+    card.append(title, countLabel, detailLabel);
+    return card;
+  }
+
+  function average(values) {
+    const valid = values.map(num).filter(value => value !== null);
+    return valid.length ? valid.reduce((total, value) => total + value, 0) / valid.length : null;
+  }
+
+  function formatAverage(value) {
+    return value === null ? '-' : value.toFixed(2);
+  }
+
+  function formatSudsAverage(value) {
+    return value === null ? '-' : value.toFixed(1);
+  }
+
+  function renderSudsStageStats(sessions) {
+    const box = $('sudsStageStats');
+    box.innerHTML = '';
+    [1, 2, 3].forEach(stage => {
+      const rows = sessions.filter(s => Number(s.therapy_stage) === stage &&
+        [s.suds_pre, s.suds_peak, s.suds_post].some(value => num(value) !== null));
+      const before = average(rows.map(s => s.suds_pre));
+      const after = average(rows.map(s => s.suds_post));
+      box.appendChild(makeStageStat(stage, rows.length,
+        'Rata-rata sebelum → sesudah: ' + formatSudsAverage(before) + ' → ' + formatSudsAverage(after)));
+    });
+  }
+
+  function renderVrStageStats(sessions) {
+    const box = $('vrStageStats');
+    box.innerHTML = '';
+    [1, 2, 3].forEach(stage => {
+      const rows = sessions.filter(s => Number(s.therapy_stage) === stage && num(s.peak_arousal) !== null);
+      const peak = average(rows.map(s => s.peak_arousal));
+      const recovery = average(rows.map(s => s.recovery_seconds));
+      box.appendChild(makeStageStat(stage, rows.length,
+        'Rata-rata peak: ' + formatAverage(peak) + ' · pulih: ' +
+        (recovery === null ? '-' : Math.round(recovery) + ' dtk')));
+    });
+  }
+
+  function renderTherapistSudsChart(sessions) {
+    const selected = $('therapistSudsStage').value;
+    const rows = [...sessions].reverse().filter(s => matchesTherapyStage(s, selected) &&
+      [s.suds_pre, s.suds_peak, s.suds_post].some(value => num(value) !== null));
+    if (therapistSudsChart) { therapistSudsChart.destroy(); therapistSudsChart = null; }
+    $('therapistSudsEmpty').classList.toggle('hidden', rows.length > 0);
+    $('therapistSudsChart').classList.toggle('hidden', rows.length === 0);
+    if (!rows.length) {
+      $('therapistSudsEmpty').textContent = selected === 'all'
+        ? 'Belum ada nilai SUDS yang dicatat.'
+        : 'Belum ada nilai SUDS untuk ' + (selected === 'unassigned' ? 'data lama yang belum dikelompokkan.' : 'Tahap ' + selected + '.');
+      return;
+    }
+
+    therapistSudsChart = new Chart($('therapistSudsChart'), {
+      type: 'line',
+      data: {
+        labels: rows.map(s => selected === 'all'
+          ? fmtDate(s.session_at) + ' · ' + therapyStageLabel(s.therapy_stage)
+          : fmtDate(s.session_at)),
+        datasets: [
+          {
+            label: 'Sebelum',
+            data: rows.map(s => num(s.suds_pre)),
+            borderColor: '#5478c7',
+            backgroundColor: '#5478c7',
+            tension: 0.3,
+            spanGaps: false
+          },
+          {
+            label: 'Puncak / saat',
+            data: rows.map(s => num(s.suds_peak)),
+            borderColor: '#c64d4b',
+            backgroundColor: '#c64d4b',
+            tension: 0.3,
+            spanGaps: false
+          },
+          {
+            label: 'Sesudah',
+            data: rows.map(s => num(s.suds_post)),
+            borderColor: '#16835d',
+            backgroundColor: '#16835d',
+            tension: 0.3,
+            spanGaps: false
+          }
+        ]
+      },
+      options: {
+        scales: {
+          y: { min: 0, max: 100, title: { display: true, text: 'SUDS (0–100)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  function renderTherapistVrChart(sessions) {
+    const selected = $('therapistVrStage').value;
+    const rows = [...sessions].reverse().filter(s =>
+      matchesTherapyStage(s, selected) && num(s.peak_arousal) !== null
+    );
+    if (therapistPeakChart) { therapistPeakChart.destroy(); therapistPeakChart = null; }
+    $('therapistPeakEmpty').classList.toggle('hidden', rows.length > 0);
+    $('therapistPeakChart').classList.toggle('hidden', rows.length === 0);
+    if (!rows.length) {
+      $('therapistPeakEmpty').textContent = selected === 'all'
+        ? 'Belum ada data statistik VR yang dibagikan.'
+        : 'Belum ada data VR untuk ' + (selected === 'unassigned' ? 'sesi lama yang belum dikelompokkan.' : 'Tahap ' + selected + '.');
+      return;
+    }
+
+    therapistPeakChart = new Chart($('therapistPeakChart'), {
+      type: 'line',
+      data: {
+        labels: rows.map(s => '#' + s.session_id),
+        datasets: [{
+          label: 'Peak arousal',
+          data: rows.map(s => num(s.peak_arousal)),
+          borderColor: '#25877b',
+          backgroundColor: 'rgba(37, 135, 123, 0.12)',
+          tension: 0.35,
+          fill: true,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        scales: {
+          y: { min: 0, max: 1, title: { display: true, text: 'Arousal (0–1)' } },
+          x: { grid: { display: false } }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              afterLabel: context => {
+                const session = rows[context.dataIndex];
+                return [
+                  'Tahap terapi: ' + therapyStageLabel(session.therapy_stage),
+                  'Skenario: ' + (PHOBIA[session.scenario] || session.scenario),
+                  'Level VR: ' + session.level
+                ];
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderPatient(r) {
+    currentPatientData = r;
+    const selectedPhobias = new Set(Array.isArray(r.phobias) ? r.phobias : []);
+    currentTherapyStage = Number(r.patient.therapy_stage) || 1;
+    $('therapyStage').value = String(currentTherapyStage);
+    $('btnSaveStage').disabled = true;
+    $('tName').textContent = r.patient.full_name;
+    const intake = r.intake || {};
+    $('tMeta').textContent = 'Klien sejak ' + fmtDate(intake.created_at) + ' | Consent VR: ' +
+      (r.consent && Number(r.consent.share_with_therapist) === 1 ? fmtDate(r.consent.consented_at) : 'belum diberikan');
+    document.querySelectorAll('#patientPhobiaFields input').forEach(input => {
+      input.checked = selectedPhobias.has(input.value);
+    });
+    $('patientPhobiaStatus').textContent = '';
+
+    const intakeBox = $('tIntake');
+    intakeBox.innerHTML = '';
+    [
+      ['Gejala utama', intake.symptoms],
+      ['Sejak kapan', intake.onset],
+      ['Pemicu', intake.symptom_triggers],
+      ['Dampak sehari-hari', intake.impact],
+      ['Catatan Q&A', intake.intake_notes]
+    ].forEach(([label, value]) => {
+      const p = document.createElement('p');
+      p.style.margin = '8px 0';
+      const strong = document.createElement('b');
+      strong.textContent = label + ': ';
+      p.appendChild(strong);
+      p.appendChild(document.createTextNode(value || '-'));
+      intakeBox.appendChild(p);
+    });
+
+    const therapySessions = r.therapy_sessions || [];
+    const vrSessions = r.sessions || [];
+    renderSudsStageStats(therapySessions);
+    renderVrStageStats(vrSessions);
+    renderTherapistSudsChart(therapySessions);
+    renderTherapistVrChart(vrSessions);
+
+    renderPatientProgress(r.progress || [], Array.from(selectedPhobias));
+
+    const therapyRows = $('therapyRows');
+    therapyRows.innerHTML = '';
+    $('therapyRowsEmpty').classList.toggle('hidden', therapySessions.length > 0);
+    therapySessions.forEach(s => {
+      const tr = document.createElement('tr');
+      [
+        fmtDate(s.session_at),
+        therapyStageLabel(s.therapy_stage),
+        Number(s.uses_vr) === 1 ? 'Ya' : 'Tidak',
+        Number(s.vr_consent) === 1 ? 'Disetujui' : '-',
+        fmtSuds(s.suds_pre),
+        fmtSuds(s.suds_peak),
+        fmtSuds(s.suds_post),
+        s.notes || '-'
+      ].forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      therapyRows.appendChild(tr);
+    });
+
+    const tbody = $('tRows'); tbody.innerHTML = '';
+    $('tRowsEmpty').classList.toggle('hidden', r.sessions.length > 0);
+    r.sessions.forEach(s => {
+      const tr = document.createElement('tr');
+      [
+        s.session_id, fmtDate(s.started_at), therapyStageLabel(s.therapy_stage),
+        PHOBIA[s.scenario] || s.scenario, s.level,
+        fmtDur(s.duration_seconds),
+        s.peak_arousal == null ? '-' : Number(s.peak_arousal).toFixed(2),
+        s.recovery_seconds == null ? '-' : s.recovery_seconds,
+        TRIGGER[s.top_trigger] || '-',
+        s.ended_by === 'panic' ? 'Tombol panic' : 'Selesai normal',
+        Number(s.level_mastered) === 1 ? 'Ya' : '-'
+      ].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+
+    $('tPatient').classList.remove('hidden');
+    setTherapistTabsEnabled(true);
+    activateTherapistTab('therapyEntryPanel', false);
+    $('tPatient').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderPatientProgress(progress, selectedPhobias) {
+    const selected = new Set(selectedPhobias);
+    const by = {};
+    progress.filter(item => selected.has(item.scenario))
+      .forEach(item => (by[item.scenario] = by[item.scenario] || []).push(item));
+    const box = $('tProgress');
+    box.innerHTML = '';
+    Object.keys(by).forEach(code => {
+      const wrap = document.createElement('div'); wrap.className = 'sc';
+      const left = document.createElement('div');
+      const title = document.createElement('b'); title.textContent = PHOBIA[code] || code; title.style.display = 'block'; title.style.marginBottom = '8px';
+      const chips = document.createElement('div'); chips.className = 'chips';
+      by[code].forEach(level => {
+        const chip = document.createElement('span');
+        chip.className = 'chip ' + level.status;
+        chip.textContent = 'Level ' + level.level + ': ' + STATUS[level.status];
+        chips.appendChild(chip);
+      });
+      left.append(title, chips);
+
+      const button = document.createElement('button');
+      button.textContent = 'Buka level berikutnya';
+      button.className = 'ghost';
+      button.style.width = 'auto';
+      button.style.padding = '8px 16px';
+      button.style.fontSize = '0.85rem';
+      button.disabled = !by[code].some(level => level.status === 'locked');
+      button.onclick = () => advance(code, button);
+      wrap.append(left, button);
+      box.appendChild(wrap);
+    });
+    $('tProgressEmpty').classList.toggle('hidden', Object.keys(by).length > 0);
+    $('tProgressEmpty').textContent = selected.size
+      ? 'Belum ada data progres level yang dibagikan untuk fobia yang dipilih.'
+      : 'Fobia pasien belum ditentukan. Pilih fobia di bagian data pasien di atas.';
+  }
+
+  async function advance(code, btn) {
+    if (!confirm('Buka level berikutnya untuk skenario ini?')) return;
+    btn.disabled = true;
+    try {
+      const r = await api('therapist_advance.php', { patient_id: currentId, scenario: code });
+      msg('Level ' + r.level + ' (' + (PHOBIA[code] || code) + ') berhasil dibuka.', $('msg'), true);
+      await loadPatient(currentId);
+    } catch (e) { btn.disabled = false; handleErr(e); }
+  }
+
+  // ---- Saat halaman dibuka ----
+  (async () => {
+    if (token && role === 'terapis') {
+      try { await openApp(); } catch (e) { handleErr(e); }
+      return;
+    }
+    logout();
+  })();
+</script>
+</body>
+</html>

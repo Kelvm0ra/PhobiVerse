@@ -1,0 +1,3699 @@
+{
+  "phobias": [
+    {
+      "id": "thalassophobia",
+      "name": "Thalassophobia",
+      "fear": "Deep water and the ocean",
+      "emoji": "🌊",
+      "levels": [
+        {
+          "level": 1,
+          "title": "Beach",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Thalassophobia.L1",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "depth",
+                  "label": "Water depth",
+                  "values": [
+                    "Ankle",
+                    "Knee",
+                    "Waist"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Knee"
+                },
+                {
+                  "key": "clarity",
+                  "label": "Water",
+                  "values": [
+                    "Clear",
+                    "Cloudy",
+                    "Murky"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "waves",
+                  "label": "Sea state",
+                  "values": [
+                    "Flat calm",
+                    "Gentle waves",
+                    "Choppy"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Flat calm"
+                },
+                {
+                  "key": "time",
+                  "label": "Light",
+                  "values": [
+                    "Bright sun",
+                    "Day",
+                    "Sunset",
+                    "Dusk"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Day"
+                },
+                {
+                  "key": "ambience",
+                  "label": "Beach sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Thalassophobia.L1.Weather",
+              "title": "Weather and life",
+              "options": [
+                {
+                  "key": "weather",
+                  "label": "Weather",
+                  "values": [
+                    "Clear",
+                    "Partly cloudy",
+                    "Overcast",
+                    "Light rain",
+                    "Heavy rain",
+                    "Storm",
+                    "Sea fog"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "season",
+                  "label": "Season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                },
+                {
+                  "key": "lightning",
+                  "label": "Lightning (storm)",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "thunder",
+                  "label": "Thunder",
+                  "values": [
+                    "Off",
+                    "Distant",
+                    "Close"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Distant"
+                },
+                {
+                  "key": "life",
+                  "label": "Ambient life",
+                  "values": [
+                    "Off",
+                    "Few",
+                    "Normal",
+                    "Busy"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "nature",
+                  "label": "Nature sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "gulls",
+                  "label": "Gulls",
+                  "values": [
+                    "Off",
+                    "Overhead",
+                    "Landing nearby"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Overhead"
+                },
+                {
+                  "key": "people",
+                  "label": "People",
+                  "values": [
+                    "Off",
+                    "Distant",
+                    "Nearby"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Distant"
+                },
+                {
+                  "key": "fish",
+                  "label": "Fish",
+                  "values": [
+                    "Off",
+                    "Small fish in shallows"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Open ocean",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Thalassophobia.L2",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "focus",
+                  "label": "Focus",
+                  "values": [
+                    "General",
+                    "Dark water",
+                    "Depth",
+                    "Creatures below",
+                    "Waves",
+                    "Far from shore",
+                    "Small craft"
+                  ],
+                  "default": 0,
+                  "defaultValue": "General"
+                },
+                {
+                  "key": "craft",
+                  "label": "Standing on",
+                  "values": [
+                    "Large boat",
+                    "Small boat",
+                    "Raft",
+                    "Platform"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Small boat"
+                },
+                {
+                  "key": "shore",
+                  "label": "Shore",
+                  "values": [
+                    "Near",
+                    "Far",
+                    "None"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Near"
+                },
+                {
+                  "key": "dark",
+                  "label": "Water",
+                  "values": [
+                    "Clear blue",
+                    "Deep blue",
+                    "Black"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Deep blue"
+                },
+                {
+                  "key": "waves",
+                  "label": "Waves",
+                  "values": [
+                    "Calm",
+                    "Swell",
+                    "Rough"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Swell"
+                },
+                {
+                  "key": "depth",
+                  "label": "See-through depth",
+                  "values": [
+                    "Bottom 5 m",
+                    "Bottom 30 m",
+                    "Bottomless"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Bottom 30 m"
+                },
+                {
+                  "key": "creature",
+                  "label": "Below you",
+                  "values": [
+                    "Nothing",
+                    "Fish school",
+                    "Large shape"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Nothing"
+                },
+                {
+                  "key": "fog",
+                  "label": "Haze",
+                  "values": [
+                    "Off",
+                    "Light",
+                    "Thick"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Light"
+                },
+                {
+                  "key": "sound",
+                  "label": "Sea sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Thalassophobia.L2.Weather",
+              "title": "Weather and life",
+              "options": [
+                {
+                  "key": "weather",
+                  "label": "Weather",
+                  "values": [
+                    "Clear",
+                    "Partly cloudy",
+                    "Overcast",
+                    "Light rain",
+                    "Heavy rain",
+                    "Storm",
+                    "Sea fog"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "season",
+                  "label": "Season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                },
+                {
+                  "key": "lightning",
+                  "label": "Lightning (storm)",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "thunder",
+                  "label": "Thunder",
+                  "values": [
+                    "Off",
+                    "Distant",
+                    "Close"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Distant"
+                },
+                {
+                  "key": "life",
+                  "label": "Ambient life",
+                  "values": [
+                    "Off",
+                    "Few",
+                    "Normal",
+                    "Busy"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "nature",
+                  "label": "Nature sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "weatherMovesStimulus",
+                  "label": "Weather moves stimulus",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "gulls",
+                  "label": "Gulls",
+                  "values": [
+                    "Off",
+                    "Overhead"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Overhead"
+                },
+                {
+                  "key": "fish",
+                  "label": "Jumping fish",
+                  "values": [
+                    "Off",
+                    "Distant (>40 m)",
+                    "Near (15 m)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "boats",
+                  "label": "Boats",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "title": "Flood in your room",
+          "mixedReality": true,
+          "settings": [
+            {
+              "group": "Boom.Thalassophobia.L3",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "level",
+                  "label": "Water level",
+                  "values": [
+                    "None",
+                    "Ankle",
+                    "Knee",
+                    "Waist",
+                    "Chest"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Knee"
+                },
+                {
+                  "key": "rise",
+                  "label": "Rise speed",
+                  "values": [
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "colour",
+                  "label": "Water",
+                  "values": [
+                    "Clear",
+                    "Murky",
+                    "Dark"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Murky"
+                },
+                {
+                  "key": "waves",
+                  "label": "Waves",
+                  "values": [
+                    "Still",
+                    "Gentle",
+                    "Rough"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Gentle"
+                },
+                {
+                  "key": "hole",
+                  "label": "Deep hole",
+                  "values": [
+                    "Off",
+                    "Small",
+                    "Large"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "holeDist",
+                  "label": "Hole distance",
+                  "values": [
+                    "2 m",
+                    "1.2 m",
+                    "0.6 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "2 m"
+                },
+                {
+                  "key": "creature",
+                  "label": "Shape below",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "sound",
+                  "label": "Water sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ophidiophobia",
+      "name": "Ophidiophobia",
+      "fear": "Snakes",
+      "emoji": "🐍",
+      "levels": [
+        {
+          "level": 1,
+          "title": "Terrarium",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Ophidiophobia.L1",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "distance",
+                  "label": "Distance",
+                  "values": [
+                    "1 m",
+                    "1.5 m",
+                    "2 m",
+                    "2.9 m",
+                    "4 m"
+                  ],
+                  "default": 3,
+                  "defaultValue": "2.9 m"
+                },
+                {
+                  "key": "size",
+                  "label": "Snake size",
+                  "values": [
+                    "Small (0.5x)",
+                    "0.7x",
+                    "Normal",
+                    "Large (1.3x)"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "lid",
+                  "label": "Terrarium lid",
+                  "values": [
+                    "Closed",
+                    "Open"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Closed"
+                },
+                {
+                  "key": "movement",
+                  "label": "Movement",
+                  "values": [
+                    "Still",
+                    "Tongue flicks",
+                    "Watches you",
+                    "Explores"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Still"
+                },
+                {
+                  "key": "activity",
+                  "label": "Activity (exploring)",
+                  "values": [
+                    "Calm",
+                    "Normal",
+                    "Active"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "posture",
+                  "label": "Posture",
+                  "values": [
+                    "Coiled asleep",
+                    "Half in hide",
+                    "Basking"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Coiled asleep"
+                },
+                {
+                  "key": "glass",
+                  "label": "Glass",
+                  "values": [
+                    "Frosted",
+                    "Clear"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "skin",
+                  "label": "Snake look",
+                  "values": [
+                    "Brown (default)",
+                    "Corn snake",
+                    "Ball python",
+                    "Garter snake"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Brown (default)"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Ophidiophobia.L1.Window",
+              "title": "Window view",
+              "options": [
+                {
+                  "key": "windowWeather",
+                  "label": "Window weather",
+                  "values": [
+                    "Clear",
+                    "Overcast",
+                    "Rain",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "windowSeason",
+                  "label": "Window season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Snake on the table",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Ophidiophobia.L2",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "focus",
+                  "label": "Focus",
+                  "values": [
+                    "General",
+                    "Tongue & head close-up",
+                    "Sudden movement",
+                    "Size",
+                    "Coming toward me",
+                    "Hissing",
+                    "Being held"
+                  ],
+                  "default": 0,
+                  "defaultValue": "General"
+                },
+                {
+                  "key": "activity",
+                  "label": "Activity",
+                  "values": [
+                    "Calm",
+                    "Normal",
+                    "Active"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "explore",
+                  "label": "Explores",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "reaction",
+                  "label": "Reaction to hands",
+                  "values": [
+                    "Shy",
+                    "Curious",
+                    "Friendly"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Curious"
+                },
+                {
+                  "key": "temperament",
+                  "label": "Temperament",
+                  "values": [
+                    "Calm",
+                    "Curious",
+                    "Defensive"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Curious"
+                },
+                {
+                  "key": "approach",
+                  "label": "Comes toward you",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "distance",
+                  "label": "Stops this close",
+                  "values": [
+                    "30 cm",
+                    "50 cm",
+                    "80 cm",
+                    "1.2 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "50 cm"
+                },
+                {
+                  "key": "speed",
+                  "label": "Speed",
+                  "values": [
+                    "Very slow",
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "hiss",
+                  "label": "Hisses",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "hand",
+                  "label": "Climbs onto hand (Friendly)",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "pet",
+                  "label": "Can be petted",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "play",
+                  "label": "Plays with you",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "tableDistance",
+                  "label": "Table distance",
+                  "values": [
+                    "0.8 m",
+                    "1 m",
+                    "1.4 m",
+                    "2 m",
+                    "3 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "0.8 m"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "tongue",
+                  "label": "Tongue flicks",
+                  "values": [
+                    "Rare",
+                    "Normal",
+                    "Often"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Ophidiophobia.L2.Window",
+              "title": "Window view",
+              "options": [
+                {
+                  "key": "windowWeather",
+                  "label": "Window weather",
+                  "values": [
+                    "Clear",
+                    "Overcast",
+                    "Rain",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "windowSeason",
+                  "label": "Window season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "title": "Snake on your real desk",
+          "mixedReality": true,
+          "settings": [
+            {
+              "group": "Boom.Ophidiophobia.L3",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "activity",
+                  "label": "Activity",
+                  "values": [
+                    "Calm",
+                    "Normal",
+                    "Active"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "explore",
+                  "label": "Explores",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "reaction",
+                  "label": "Reaction to hands",
+                  "values": [
+                    "Shy",
+                    "Curious",
+                    "Friendly"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Curious"
+                },
+                {
+                  "key": "temperament",
+                  "label": "Temperament",
+                  "values": [
+                    "Calm",
+                    "Curious",
+                    "Defensive"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Curious"
+                },
+                {
+                  "key": "approach",
+                  "label": "Comes toward you",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "distance",
+                  "label": "Stops this close",
+                  "values": [
+                    "30 cm",
+                    "50 cm",
+                    "80 cm",
+                    "1.2 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "50 cm"
+                },
+                {
+                  "key": "speed",
+                  "label": "Speed",
+                  "values": [
+                    "Very slow",
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "hiss",
+                  "label": "Hisses",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "hand",
+                  "label": "Climbs onto hand (Friendly)",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "pet",
+                  "label": "Can be petted",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "play",
+                  "label": "Plays with you",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entomophobia",
+      "name": "Entomophobia",
+      "fear": "Insects",
+      "emoji": "🦗",
+      "levels": [
+        {
+          "level": 1,
+          "title": "One insect",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Entomophobia.L1",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "species",
+                  "label": "Insect",
+                  "values": [
+                    "Ant",
+                    "Honeybee",
+                    "Monarch Butterfly",
+                    "Centipede",
+                    "Mosquito",
+                    "Cockchafer Beetle",
+                    "Caterpillar",
+                    "Earwig",
+                    "Dragonfly",
+                    "Cricket",
+                    "Woodlouse",
+                    "Ground Beetle",
+                    "Flea",
+                    "Firefly",
+                    "Housefly",
+                    "Grasshopper",
+                    "Hercules Beetle",
+                    "Leaf Insect",
+                    "Wasp",
+                    "Termite Soldier",
+                    "Red Scarab Beetle",
+                    "Ladybug",
+                    "Antlion Larva",
+                    "Praying Mantis",
+                    "Hawk Moth",
+                    "Stag Beetle",
+                    "Cockroach",
+                    "Scorpion",
+                    "Snail",
+                    "Mite"
+                  ],
+                  "default": 26,
+                  "defaultValue": "Cockroach"
+                },
+                {
+                  "key": "presentation",
+                  "label": "Shown as",
+                  "values": [
+                    "Picture on the wall",
+                    "Specimen in resin",
+                    "Live in a closed jar",
+                    "Live on the table"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Live in a closed jar"
+                },
+                {
+                  "key": "surface",
+                  "label": "Stands on",
+                  "values": [
+                    "Table",
+                    "Windowsill",
+                    "Book"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Table"
+                },
+                {
+                  "key": "count",
+                  "label": "How many",
+                  "values": [
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "default": 0,
+                  "defaultValue": "1"
+                },
+                {
+                  "key": "size",
+                  "label": "Size",
+                  "values": [
+                    "Tiny (0.5x)",
+                    "Small (0.75x)",
+                    "Real size",
+                    "1.5x",
+                    "2x",
+                    "3x"
+                  ],
+                  "default": 3,
+                  "defaultValue": "1.5x"
+                },
+                {
+                  "key": "motion",
+                  "label": "Movement",
+                  "values": [
+                    "Still",
+                    "Minimal",
+                    "Slow crawl",
+                    "Crawling"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Minimal"
+                },
+                {
+                  "key": "speed",
+                  "label": "Speed",
+                  "values": [
+                    "Very slow",
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "sound",
+                  "label": "Sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "distance",
+                  "label": "Distance",
+                  "values": [
+                    "1 m",
+                    "1.5 m",
+                    "2 m",
+                    "2.5 m",
+                    "3 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "1.5 m"
+                },
+                {
+                  "key": "flying",
+                  "label": "Flying",
+                  "values": [
+                    "Off",
+                    "Short hops",
+                    "Free"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Short hops"
+                },
+                {
+                  "key": "container",
+                  "label": "Enclosure",
+                  "values": [
+                    "Closed glass",
+                    "Open (no lid)",
+                    "No glass"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Closed glass"
+                },
+                {
+                  "key": "containerSize",
+                  "label": "Enclosure size",
+                  "values": [
+                    "Small",
+                    "Medium",
+                    "Large"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Medium"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Entomophobia.L1.Window",
+              "title": "Window view",
+              "options": [
+                {
+                  "key": "windowWeather",
+                  "label": "Window weather",
+                  "values": [
+                    "Clear",
+                    "Overcast",
+                    "Rain",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "windowSeason",
+                  "label": "Window season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Several insects",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Entomophobia.L2",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "focus",
+                  "label": "Focus",
+                  "values": [
+                    "General",
+                    "Species",
+                    "Flying",
+                    "Swarm",
+                    "Crawling close",
+                    "Buzzing",
+                    "Landing near hand"
+                  ],
+                  "default": 0,
+                  "defaultValue": "General"
+                },
+                {
+                  "key": "species",
+                  "label": "Insect",
+                  "values": [
+                    "Ant",
+                    "Honeybee",
+                    "Monarch Butterfly",
+                    "Centipede",
+                    "Mosquito",
+                    "Cockchafer Beetle",
+                    "Caterpillar",
+                    "Earwig",
+                    "Dragonfly",
+                    "Cricket",
+                    "Woodlouse",
+                    "Ground Beetle",
+                    "Flea",
+                    "Firefly",
+                    "Housefly",
+                    "Grasshopper",
+                    "Hercules Beetle",
+                    "Leaf Insect",
+                    "Wasp",
+                    "Termite Soldier",
+                    "Red Scarab Beetle",
+                    "Ladybug",
+                    "Antlion Larva",
+                    "Praying Mantis",
+                    "Hawk Moth",
+                    "Stag Beetle",
+                    "Cockroach",
+                    "Scorpion",
+                    "Snail",
+                    "Mite"
+                  ],
+                  "default": 26,
+                  "defaultValue": "Cockroach"
+                },
+                {
+                  "key": "count",
+                  "label": "How many",
+                  "values": [
+                    "2",
+                    "4",
+                    "6",
+                    "8",
+                    "12",
+                    "16"
+                  ],
+                  "default": 1,
+                  "defaultValue": "4"
+                },
+                {
+                  "key": "size",
+                  "label": "Size",
+                  "values": [
+                    "Tiny (0.5x)",
+                    "Small (0.75x)",
+                    "Real size",
+                    "1.5x",
+                    "2x",
+                    "3x"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Real size"
+                },
+                {
+                  "key": "speed",
+                  "label": "Speed",
+                  "values": [
+                    "Very slow",
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "motion",
+                  "label": "Movement",
+                  "values": [
+                    "Still",
+                    "Minimal",
+                    "Slow crawl",
+                    "Crawling"
+                  ],
+                  "default": 3,
+                  "defaultValue": "Crawling"
+                },
+                {
+                  "key": "flying",
+                  "label": "Flying",
+                  "values": [
+                    "Crawl only",
+                    "Crawl and fly"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Crawl and fly"
+                },
+                {
+                  "key": "sound",
+                  "label": "Sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Entomophobia.L2.Weather",
+              "title": "Weather and life",
+              "options": [
+                {
+                  "key": "weather",
+                  "label": "Weather",
+                  "values": [
+                    "Clear",
+                    "Partly cloudy",
+                    "Overcast",
+                    "Light rain",
+                    "Heavy rain",
+                    "Storm",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "season",
+                  "label": "Season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                },
+                {
+                  "key": "lightning",
+                  "label": "Lightning (storm)",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "thunder",
+                  "label": "Thunder",
+                  "values": [
+                    "Off",
+                    "Distant",
+                    "Close"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Distant"
+                },
+                {
+                  "key": "life",
+                  "label": "Ambient life",
+                  "values": [
+                    "Off",
+                    "Few",
+                    "Normal",
+                    "Busy"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "nature",
+                  "label": "Nature sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "weatherMovesStimulus",
+                  "label": "Weather moves stimulus",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "songbirds",
+                  "label": "Songbirds",
+                  "values": [
+                    "Off",
+                    "Sounds only",
+                    "Sounds + birds"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Sounds + birds"
+                },
+                {
+                  "key": "butterflies",
+                  "label": "Butterflies",
+                  "values": [
+                    "Off",
+                    "Few"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "neighbours",
+                  "label": "Neighbours",
+                  "values": [
+                    "Off",
+                    "Distant voices"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "title": "Insects in your room",
+          "mixedReality": true,
+          "settings": [
+            {
+              "group": "Boom.Entomophobia.L3",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "species",
+                  "label": "Insect",
+                  "values": [
+                    "Ant",
+                    "Honeybee",
+                    "Monarch Butterfly",
+                    "Centipede",
+                    "Mosquito",
+                    "Cockchafer Beetle",
+                    "Caterpillar",
+                    "Earwig",
+                    "Dragonfly",
+                    "Cricket",
+                    "Woodlouse",
+                    "Ground Beetle",
+                    "Flea",
+                    "Firefly",
+                    "Housefly",
+                    "Grasshopper",
+                    "Hercules Beetle",
+                    "Leaf Insect",
+                    "Wasp",
+                    "Termite Soldier",
+                    "Red Scarab Beetle",
+                    "Ladybug",
+                    "Antlion Larva",
+                    "Praying Mantis",
+                    "Hawk Moth",
+                    "Stag Beetle",
+                    "Cockroach",
+                    "Scorpion",
+                    "Snail",
+                    "Mite"
+                  ],
+                  "default": 26,
+                  "defaultValue": "Cockroach"
+                },
+                {
+                  "key": "count",
+                  "label": "How many",
+                  "values": [
+                    "2",
+                    "4",
+                    "6",
+                    "8",
+                    "12",
+                    "16"
+                  ],
+                  "default": 2,
+                  "defaultValue": "6"
+                },
+                {
+                  "key": "size",
+                  "label": "Size",
+                  "values": [
+                    "Tiny (0.5x)",
+                    "Small (0.75x)",
+                    "Real size",
+                    "1.5x",
+                    "2x",
+                    "3x"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Real size"
+                },
+                {
+                  "key": "speed",
+                  "label": "Speed",
+                  "values": [
+                    "Very slow",
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "flying",
+                  "label": "Flying",
+                  "values": [
+                    "Crawl only",
+                    "Crawl and fly"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Crawl and fly"
+                },
+                {
+                  "key": "feet",
+                  "label": "Near your feet",
+                  "values": [
+                    "Keep 1 m away",
+                    "50 cm",
+                    "Close (20 cm)"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Close (20 cm)"
+                },
+                {
+                  "key": "hands",
+                  "label": "Near your hands",
+                  "values": [
+                    "Keep clear",
+                    "Hover near hands"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Hover near hands"
+                },
+                {
+                  "key": "sound",
+                  "label": "Sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acrophobia",
+      "name": "Acrophobia",
+      "fear": "Heights",
+      "emoji": "🏙️",
+      "levels": [
+        {
+          "level": 1,
+          "title": "Four high places",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Acrophobia.L1",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "place",
+                  "label": "Place",
+                  "values": [
+                    "Bridge (10-60 m)",
+                    "Rooftop terrace (3 storeys)",
+                    "Apartment balcony",
+                    "Cliff-top lookout"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Bridge (10-60 m)"
+                },
+                {
+                  "key": "floor",
+                  "label": "Balcony floor",
+                  "values": [
+                    "Floor 3 (7 m)",
+                    "Floor 5 (13 m)",
+                    "Floor 8 (22 m)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Floor 3 (7 m)"
+                },
+                {
+                  "key": "height",
+                  "label": "Bridge height",
+                  "values": [
+                    "10 m",
+                    "30 m",
+                    "60 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "10 m"
+                },
+                {
+                  "key": "width",
+                  "label": "Deck width",
+                  "values": [
+                    "3 m",
+                    "1.5 m",
+                    "0.8 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "3 m"
+                },
+                {
+                  "key": "railing",
+                  "label": "Railing",
+                  "values": [
+                    "Full",
+                    "Low",
+                    "Cable only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Full"
+                },
+                {
+                  "key": "mist",
+                  "label": "Mist below",
+                  "values": [
+                    "Thick",
+                    "Thin",
+                    "Clear"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Thick"
+                },
+                {
+                  "key": "sway",
+                  "label": "Bridge sway",
+                  "values": [
+                    "Off",
+                    "Slight",
+                    "Noticeable"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "wind",
+                  "label": "Wind sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Acrophobia.L1.Weather",
+              "title": "Weather and life",
+              "options": [
+                {
+                  "key": "weather",
+                  "label": "Weather",
+                  "values": [
+                    "Clear",
+                    "Partly cloudy",
+                    "Overcast",
+                    "Light rain",
+                    "Heavy rain",
+                    "Storm",
+                    "Valley fog",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "season",
+                  "label": "Season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                },
+                {
+                  "key": "lightning",
+                  "label": "Lightning (storm)",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "thunder",
+                  "label": "Thunder",
+                  "values": [
+                    "Off",
+                    "Distant",
+                    "Close"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Distant"
+                },
+                {
+                  "key": "life",
+                  "label": "Ambient life",
+                  "values": [
+                    "Off",
+                    "Few",
+                    "Normal",
+                    "Busy"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "nature",
+                  "label": "Nature sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "weatherMovesStimulus",
+                  "label": "Weather moves stimulus",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "birds",
+                  "label": "Birds",
+                  "values": [
+                    "Off",
+                    "Above",
+                    "Also below"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Above"
+                },
+                {
+                  "key": "hikers",
+                  "label": "Hikers",
+                  "values": [
+                    "Off",
+                    "Far side"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Supertall tower",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Acrophobia.L2.Tower",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "focus",
+                  "label": "Focus",
+                  "values": [
+                    "General",
+                    "Looking down",
+                    "Glass floor",
+                    "Wind & sway",
+                    "Open edge (skywalk)",
+                    "Lift ride"
+                  ],
+                  "default": 0,
+                  "defaultValue": "General"
+                },
+                {
+                  "key": "start",
+                  "label": "Start at",
+                  "values": [
+                    "Lobby (ride up)",
+                    "Deck (skip ride)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Lobby (ride up)"
+                },
+                {
+                  "key": "height2",
+                  "label": "Deck height",
+                  "values": [
+                    "Floor 3 (11 m)",
+                    "Floor 15 (56 m)",
+                    "Floor 40 (150 m)",
+                    "Floor 80 (300 m)",
+                    "Floor 124 (465 m)",
+                    "Floor 148 (555 m)"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Floor 15 (56 m)"
+                },
+                {
+                  "key": "lift2",
+                  "label": "Lift",
+                  "values": [
+                    "Closed car + floor counter",
+                    "Glass panoramic car"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Glass panoramic car"
+                },
+                {
+                  "key": "liftsound",
+                  "label": "Lift sounds",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Full"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "deck",
+                  "label": "Deck",
+                  "values": [
+                    "Indoor lounge behind tall glass",
+                    "Outdoor terrace (1.2 m glass railing)",
+                    "Glass-floor box over the edge",
+                    "Open glass skywalk on the ledge"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Indoor lounge behind tall glass"
+                },
+                {
+                  "key": "approach",
+                  "label": "Closest to edge",
+                  "values": [
+                    "Back (3 m)",
+                    "Near (1.5 m)",
+                    "At the edge (0.5 m or on the glass)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Back (3 m)"
+                },
+                {
+                  "key": "moving",
+                  "label": "Moving between spots",
+                  "values": [
+                    "Glide",
+                    "Glide + vignette",
+                    "Fade"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Glide"
+                },
+                {
+                  "key": "haze",
+                  "label": "Haze",
+                  "values": [
+                    "Clear",
+                    "Hazy",
+                    "Low clouds at 380 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Hazy"
+                },
+                {
+                  "key": "wind",
+                  "label": "Wind",
+                  "values": [
+                    "Off",
+                    "Light",
+                    "Strong"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Light"
+                },
+                {
+                  "key": "time",
+                  "label": "Time of day",
+                  "values": [
+                    "Day",
+                    "Sunset",
+                    "Night"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Day"
+                },
+                {
+                  "key": "traffic",
+                  "label": "Traffic",
+                  "values": [
+                    "Off",
+                    "Light",
+                    "Busy"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Light"
+                },
+                {
+                  "key": "sway",
+                  "label": "Building sway",
+                  "values": [
+                    "Off",
+                    "Slight"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Acrophobia.L2.Weather",
+              "title": "Weather and life",
+              "options": [
+                {
+                  "key": "weather",
+                  "label": "Weather",
+                  "values": [
+                    "Clear",
+                    "Partly cloudy",
+                    "Overcast",
+                    "Light rain",
+                    "Heavy rain",
+                    "Storm",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "season",
+                  "label": "Season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                },
+                {
+                  "key": "lightning",
+                  "label": "Lightning (storm)",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "thunder",
+                  "label": "Thunder",
+                  "values": [
+                    "Off",
+                    "Distant",
+                    "Close"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Distant"
+                },
+                {
+                  "key": "life",
+                  "label": "Ambient life",
+                  "values": [
+                    "Off",
+                    "Few",
+                    "Normal",
+                    "Busy"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "nature",
+                  "label": "Nature sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "weatherMovesStimulus",
+                  "label": "Weather moves stimulus",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "pigeons",
+                  "label": "Pigeons",
+                  "values": [
+                    "Off",
+                    "On ledges",
+                    "Flying past"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On ledges"
+                },
+                {
+                  "key": "plaza",
+                  "label": "Plaza people",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "sirens",
+                  "label": "Rare sirens",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "title": "Smart glass floor",
+          "mixedReality": true,
+          "settings": [
+            {
+              "group": "Boom.Acrophobia.L3",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "floor",
+                  "label": "Floor",
+                  "values": [
+                    "Hole",
+                    "Glass floor"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Glass floor"
+                },
+                {
+                  "key": "glass",
+                  "label": "Glass",
+                  "values": [
+                    "Dark",
+                    "Smoky",
+                    "Clear"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Dark"
+                },
+                {
+                  "key": "clearing",
+                  "label": "Glass change",
+                  "values": [
+                    "Fast (2 s)",
+                    "Slow (8 s)",
+                    "Very slow (30 s)"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Slow (8 s)"
+                },
+                {
+                  "key": "size",
+                  "label": "Hole size",
+                  "values": [
+                    "1 m",
+                    "2 m",
+                    "3 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "2 m"
+                },
+                {
+                  "key": "distance",
+                  "label": "Distance from feet",
+                  "values": [
+                    "2 m",
+                    "1 m",
+                    "0.5 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "2 m"
+                },
+                {
+                  "key": "depth",
+                  "label": "Depth",
+                  "values": [
+                    "10 m",
+                    "50 m",
+                    "300 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "50 m"
+                },
+                {
+                  "key": "plank",
+                  "label": "Plank across",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "crumble",
+                  "label": "Opening",
+                  "values": [
+                    "Instant",
+                    "Crumble"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Instant"
+                },
+                {
+                  "key": "wind",
+                  "label": "Wind sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hemophobia",
+      "name": "Hemophobia",
+      "fear": "Blood and medical procedures",
+      "emoji": "💉",
+      "levels": [
+        {
+          "level": 1,
+          "title": "Clinic",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Hemophobia.L1",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "distance",
+                  "label": "Distance to cart",
+                  "values": [
+                    "3 m",
+                    "2 m",
+                    "1.2 m",
+                    "0.6 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "2 m"
+                },
+                {
+                  "key": "items",
+                  "label": "Items on the cart",
+                  "values": [
+                    "Bandages only",
+                    "+ Sealed syringe",
+                    "+ Empty tubes",
+                    "+ Blood-stained gauze"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Bandages only"
+                },
+                {
+                  "key": "sounds",
+                  "label": "Clinic sounds",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L1.Window",
+              "title": "Window view",
+              "options": [
+                {
+                  "key": "windowWeather",
+                  "label": "Window weather",
+                  "values": [
+                    "Clear",
+                    "Overcast",
+                    "Rain",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "windowSeason",
+                  "label": "Window season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Skills lab",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Hemophobia.L2",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "focus",
+                  "label": "Focus",
+                  "values": [
+                    "General",
+                    "Needle insertion",
+                    "Blood in tubes",
+                    "One item at a time (viewer room)",
+                    "Donation hall"
+                  ],
+                  "default": 0,
+                  "defaultValue": "General"
+                },
+                {
+                  "key": "mode",
+                  "label": "Room / mode",
+                  "values": [
+                    "Skills lab",
+                    "Viewer room (one item at a time)",
+                    "Donation hall"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Skills lab"
+                },
+                {
+                  "key": "station",
+                  "label": "Station",
+                  "values": [
+                    "Blood draw"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Blood draw"
+                },
+                {
+                  "key": "examMode",
+                  "label": "Mode",
+                  "values": [
+                    "Watch a demo",
+                    "Practice",
+                    "Exam"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Practice"
+                },
+                {
+                  "key": "blood",
+                  "label": "Blood",
+                  "values": [
+                    "None",
+                    "Colour only",
+                    "Realistic"
+                  ],
+                  "default": 0,
+                  "defaultValue": "None"
+                },
+                {
+                  "key": "bleed",
+                  "label": "Bleeding after the needle",
+                  "values": [
+                    "Minimal",
+                    "Small",
+                    "Moderate"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Minimal"
+                },
+                {
+                  "key": "colour",
+                  "label": "Blood colour",
+                  "values": [
+                    "Dark",
+                    "Fresh"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Dark"
+                },
+                {
+                  "key": "assist",
+                  "label": "Assist",
+                  "values": [
+                    "Full",
+                    "Light",
+                    "Off (realistic)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Full"
+                },
+                {
+                  "key": "hints",
+                  "label": "Hints",
+                  "values": [
+                    "Off",
+                    "On request",
+                    "Always"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Always"
+                },
+                {
+                  "key": "timer",
+                  "label": "Timer",
+                  "values": [
+                    "Hidden",
+                    "Count up"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Hidden"
+                },
+                {
+                  "key": "tension",
+                  "label": "Applied-tension prompts",
+                  "values": [
+                    "Off",
+                    "Every 3 min",
+                    "Every 5 min"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "cover",
+                  "label": "Cover the trainer",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "hand",
+                  "label": "Dominant hand",
+                  "values": [
+                    "Right",
+                    "Left"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Right"
+                },
+                {
+                  "key": "chime",
+                  "label": "Step chime",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "sound",
+                  "label": "Clinic sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L2.Viewer",
+              "title": "Viewer room / donation hall",
+              "options": [
+                {
+                  "key": "room",
+                  "label": "Room",
+                  "values": [
+                    "Viewer room",
+                    "Donation hall"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Viewer room"
+                },
+                {
+                  "key": "start",
+                  "label": "Start at",
+                  "values": [
+                    "1 Bandage",
+                    "2 Cotton swab",
+                    "3 Plaster",
+                    "4 Gauze",
+                    "5 Syringe capped",
+                    "6 Syringe uncapped",
+                    "7 Blood tube",
+                    "8 Filled syringe",
+                    "9 Tube rack",
+                    "10 Blood bag",
+                    "11 Needle in arm",
+                    "12 Small cut"
+                  ],
+                  "default": 0,
+                  "defaultValue": "1 Bandage"
+                },
+                {
+                  "key": "items",
+                  "label": "Items shown",
+                  "values": [
+                    "All",
+                    "No needles",
+                    "Needles only",
+                    "No blood"
+                  ],
+                  "default": 0,
+                  "defaultValue": "All"
+                },
+                {
+                  "key": "distance",
+                  "label": "Display distance",
+                  "values": [
+                    "3 m",
+                    "2 m",
+                    "1.2 m",
+                    "0.8 m",
+                    "0.5 m"
+                  ],
+                  "default": 2,
+                  "defaultValue": "1.2 m"
+                },
+                {
+                  "key": "height",
+                  "label": "Display height",
+                  "values": [
+                    "Low",
+                    "Table",
+                    "Eye level"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Table"
+                },
+                {
+                  "key": "spin",
+                  "label": "Turntable",
+                  "values": [
+                    "Off",
+                    "Slow",
+                    "Normal"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Slow"
+                },
+                {
+                  "key": "auto",
+                  "label": "Auto next",
+                  "values": [
+                    "Off",
+                    "20 s",
+                    "40 s",
+                    "60 s"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "reveal",
+                  "label": "Reveal",
+                  "values": [
+                    "Instant",
+                    "Gentle",
+                    "Slow"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Gentle"
+                },
+                {
+                  "key": "amount",
+                  "label": "Blood amount",
+                  "values": [
+                    "Minimal",
+                    "Moderate",
+                    "Full"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Moderate"
+                },
+                {
+                  "key": "procedure",
+                  "label": "Arm model",
+                  "values": [
+                    "Needle stays in",
+                    "Full draw loop",
+                    "Keep drawing"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Needle stays in"
+                },
+                {
+                  "key": "colour",
+                  "label": "Blood colour",
+                  "values": [
+                    "Dark",
+                    "Fresh"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Dark"
+                },
+                {
+                  "key": "label",
+                  "label": "Name card",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "sound",
+                  "label": "Clinic sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "title": "At your real table",
+          "mixedReality": true,
+          "settings": [
+            {
+              "group": "Boom.Hemophobia.L3",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "mode",
+                  "label": "Activity",
+                  "values": [
+                    "Instruments",
+                    "Arm blood draw",
+                    "Both"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Instruments"
+                },
+                {
+                  "key": "instruments",
+                  "label": "Instruments on the table",
+                  "values": [
+                    "No sharps",
+                    "+ Tubes and bag",
+                    "All"
+                  ],
+                  "default": 2,
+                  "defaultValue": "All"
+                },
+                {
+                  "key": "arm",
+                  "label": "Arm",
+                  "values": [
+                    "Left",
+                    "Right"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Left"
+                },
+                {
+                  "key": "tourniquet",
+                  "label": "Arm: tourniquet",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "needle",
+                  "label": "Arm: needle",
+                  "values": [
+                    "Off",
+                    "In the arm"
+                  ],
+                  "default": 1,
+                  "defaultValue": "In the arm"
+                },
+                {
+                  "key": "fill",
+                  "label": "Arm: tube fill",
+                  "values": [
+                    "Off",
+                    "Slow",
+                    "Fast"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Slow"
+                },
+                {
+                  "key": "wound",
+                  "label": "Arm: wound bleeding",
+                  "values": [
+                    "Off",
+                    "Drops",
+                    "Streak"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Drops"
+                },
+                {
+                  "key": "drip",
+                  "label": "Arm: drips on real surfaces",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "iv",
+                  "label": "IV blood bag",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "occlude",
+                  "label": "Real hands cover held items",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "return",
+                  "label": "Dropped items go back to the tray",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "colour",
+                  "label": "Blood colour",
+                  "values": [
+                    "Dark",
+                    "Fresh"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Dark"
+                },
+                {
+                  "key": "sounds",
+                  "label": "Sounds",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.Syringe",
+              "title": "Tool: Syringe",
+              "options": [
+                {
+                  "key": "contents",
+                  "label": "Contents",
+                  "values": [
+                    "Empty",
+                    "Water",
+                    "Blood"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Blood"
+                },
+                {
+                  "key": "control",
+                  "label": "Plunger",
+                  "values": [
+                    "Trigger / pinch",
+                    "Auto"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Trigger / pinch"
+                },
+                {
+                  "key": "amount",
+                  "label": "Amount",
+                  "values": [
+                    "Quarter",
+                    "Half",
+                    "Full"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Full"
+                },
+                {
+                  "key": "needle",
+                  "label": "Needle",
+                  "values": [
+                    "Capped",
+                    "Uncapped"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Uncapped"
+                },
+                {
+                  "key": "drip",
+                  "label": "Drip",
+                  "values": [
+                    "Off",
+                    "On push"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On push"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.Tourniquet",
+              "title": "Tool: Tourniquet",
+              "options": [
+                {
+                  "key": "snap",
+                  "label": "Snap",
+                  "values": [
+                    "Off",
+                    "Snap to my forearm"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Snap to my forearm"
+                },
+                {
+                  "key": "tightness",
+                  "label": "Tightness",
+                  "values": [
+                    "Loose",
+                    "Normal",
+                    "Tight"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "veins",
+                  "label": "Veins",
+                  "values": [
+                    "Off",
+                    "On when tight"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On when tight"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.TubeHolder",
+              "title": "Tool: Tube holder and tubes",
+              "options": [
+                {
+                  "key": "fillWhen",
+                  "label": "Tube fills",
+                  "values": [
+                    "Needle in pad or arm",
+                    "Always"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Needle in pad or arm"
+                },
+                {
+                  "key": "speed",
+                  "label": "Fill speed",
+                  "values": [
+                    "Slow 12 s",
+                    "Normal 6 s",
+                    "Fast 3 s"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal 6 s"
+                },
+                {
+                  "key": "tubes",
+                  "label": "Tubes",
+                  "values": [
+                    "1",
+                    "3",
+                    "5"
+                  ],
+                  "default": 2,
+                  "defaultValue": "5"
+                },
+                {
+                  "key": "needle",
+                  "label": "Needle",
+                  "values": [
+                    "Capped",
+                    "Uncapped"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Uncapped"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.Lancet",
+              "title": "Tool: Lancet",
+              "options": [
+                {
+                  "key": "size",
+                  "label": "Drop size",
+                  "values": [
+                    "Tiny",
+                    "Small",
+                    "Large"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Small"
+                },
+                {
+                  "key": "target",
+                  "label": "Target",
+                  "values": [
+                    "Fingertip or pad",
+                    "Pad only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Fingertip or pad"
+                },
+                {
+                  "key": "drip",
+                  "label": "Drip",
+                  "values": [
+                    "Off",
+                    "After 5 s"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "sound",
+                  "label": "Click sound",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.BloodBag",
+              "title": "Tool: Blood bag",
+              "options": [
+                {
+                  "key": "fill",
+                  "label": "Fill",
+                  "values": [
+                    "25%",
+                    "50%",
+                    "Full"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Full"
+                },
+                {
+                  "key": "port",
+                  "label": "Port",
+                  "values": [
+                    "Closed",
+                    "Open"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Closed"
+                },
+                {
+                  "key": "squeeze",
+                  "label": "Squeeze",
+                  "values": [
+                    "Soft",
+                    "Firm"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Firm"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.Gauze",
+              "title": "Tool: Gauze",
+              "options": [
+                {
+                  "key": "absorb",
+                  "label": "Absorbs",
+                  "values": [
+                    "Slow",
+                    "Normal",
+                    "Fast"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "start",
+                  "label": "Starts",
+                  "values": [
+                    "Clean",
+                    "Lightly stained"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clean"
+                },
+                {
+                  "key": "wipe",
+                  "label": "Wipe",
+                  "values": [
+                    "Off",
+                    "Wipes drops away"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Wipes drops away"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.Scalpel",
+              "title": "Tool: Scalpel",
+              "options": [
+                {
+                  "key": "guard",
+                  "label": "Blade",
+                  "values": [
+                    "Covered",
+                    "Bare"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Bare"
+                },
+                {
+                  "key": "blood",
+                  "label": "Cut blood",
+                  "values": [
+                    "None",
+                    "Thin line",
+                    "Beading"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Thin line"
+                },
+                {
+                  "key": "depth",
+                  "label": "Cuts at",
+                  "values": [
+                    "Light touch 1 mm",
+                    "Pressure 4 mm"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Light touch 1 mm"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Hemophobia.L3.Bandage",
+              "title": "Tool: Bandage",
+              "options": [
+                {
+                  "key": "spot",
+                  "label": "Spot",
+                  "values": [
+                    "Clean",
+                    "Small spot",
+                    "Soaked through"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Small spot"
+                },
+                {
+                  "key": "snap",
+                  "label": "Sticks",
+                  "values": [
+                    "Off",
+                    "Sticks to arm or pad"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Sticks to arm or pad"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claustrophobia",
+      "name": "Claustrophobia",
+      "fear": "Confined spaces",
+      "emoji": "🚪",
+      "levels": [
+        {
+          "level": 1,
+          "title": "Small room",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Claustrophobia.L1",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "door",
+                  "label": "Door",
+                  "values": [
+                    "Wide open",
+                    "Half open",
+                    "Closed"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Wide open"
+                },
+                {
+                  "key": "window",
+                  "label": "Window",
+                  "values": [
+                    "Garden view",
+                    "Bricked up"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Garden view"
+                },
+                {
+                  "key": "size",
+                  "label": "Room size",
+                  "values": [
+                    "Normal (2.8 m)",
+                    "Smaller (1.9 m)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Normal (2.8 m)"
+                },
+                {
+                  "key": "light",
+                  "label": "Lighting",
+                  "values": [
+                    "Dark",
+                    "Dim",
+                    "Normal",
+                    "Bright"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "ambience",
+                  "label": "Room sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "passers",
+                  "label": "Corridor passers",
+                  "values": [
+                    "Off",
+                    "Now and then",
+                    "Often"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                }
+              ]
+            },
+            {
+              "group": "Boom.Claustrophobia.L1.Window",
+              "title": "Window view",
+              "options": [
+                {
+                  "key": "windowWeather",
+                  "label": "Window weather",
+                  "values": [
+                    "Clear",
+                    "Overcast",
+                    "Rain",
+                    "Snow"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Clear"
+                },
+                {
+                  "key": "windowSeason",
+                  "label": "Window season",
+                  "values": [
+                    "Spring",
+                    "Summer",
+                    "Autumn",
+                    "Winter"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Summer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Elevator and tunnels",
+          "mixedReality": false,
+          "settings": [
+            {
+              "group": "Boom.Claustrophobia.L2",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "focus",
+                  "label": "Focus",
+                  "values": [
+                    "General",
+                    "Small room (elevator only)",
+                    "Low ceiling (duct 1.3 m)",
+                    "Darkness (flashlight)",
+                    "Closed door",
+                    "Stall (10 s)",
+                    "Narrow tunnel (0.9 m)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "General"
+                },
+                {
+                  "key": "route",
+                  "label": "Route",
+                  "values": [
+                    "Elevator only",
+                    "Tunnel + elevator",
+                    "Tunnel + duct + elevator"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Elevator only"
+                },
+                {
+                  "key": "stall",
+                  "label": "Elevator stall",
+                  "values": [
+                    "Off",
+                    "10 s",
+                    "30 s",
+                    "60 s"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "width",
+                  "label": "Tunnel width",
+                  "values": [
+                    "2 m",
+                    "1.2 m",
+                    "0.9 m"
+                  ],
+                  "default": 1,
+                  "defaultValue": "1.2 m"
+                },
+                {
+                  "key": "duct",
+                  "label": "Duct ceiling",
+                  "values": [
+                    "1.8 m",
+                    "1.3 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "1.8 m"
+                },
+                {
+                  "key": "lights2",
+                  "label": "Lighting",
+                  "values": [
+                    "Bright",
+                    "Normal",
+                    "Dim",
+                    "Flickering",
+                    "Flashlight only"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "door",
+                  "label": "Door closes behind you",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "hum",
+                  "label": "Ventilation hum",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "drips",
+                  "label": "Dripping water",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "clutter",
+                  "label": "Debris and pipes",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "title": "Your room closes in",
+          "mixedReality": true,
+          "settings": [
+            {
+              "group": "Boom.Claustrophobia.L3",
+              "title": "Level settings",
+              "options": [
+                {
+                  "key": "size",
+                  "label": "Final space",
+                  "values": [
+                    "2 m square",
+                    "1.5 m square",
+                    "1 m square"
+                  ],
+                  "default": 1,
+                  "defaultValue": "1.5 m square"
+                },
+                {
+                  "key": "move",
+                  "label": "Walls move",
+                  "values": [
+                    "Off",
+                    "Slow",
+                    "Normal"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "ceiling",
+                  "label": "Ceiling lowers",
+                  "values": [
+                    "Off",
+                    "To 2 m",
+                    "To 1.7 m"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walls",
+                  "label": "Walls",
+                  "values": [
+                    "Concrete",
+                    "Metal",
+                    "Wood"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Concrete"
+                },
+                {
+                  "key": "dim",
+                  "label": "Light dims",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "sound",
+                  "label": "Grinding sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalSettings": [
+    {
+      "group": "Boom.Hands",
+      "title": "Hands and movement",
+      "options": [
+        {
+          "key": "hands",
+          "label": "Hands",
+          "values": [
+            "Controllers (no hands drawn)",
+            "Virtual hands",
+            "Real hands (passthrough)"
+          ],
+          "default": 1,
+          "defaultValue": "Virtual hands"
+        },
+        {
+          "key": "window",
+          "label": "Real-hand window",
+          "values": [
+            "Tight",
+            "Normal",
+            "Loose"
+          ],
+          "default": 1,
+          "defaultValue": "Normal"
+        },
+        {
+          "key": "controller",
+          "label": "Controller model",
+          "values": [
+            "Show",
+            "Hide when hands shown"
+          ],
+          "default": 0,
+          "defaultValue": "Show"
+        },
+        {
+          "key": "walkSpeed",
+          "label": "Walk speed",
+          "values": [
+            "1.0 m/s",
+            "1.5 m/s",
+            "2.0 m/s",
+            "2.5 m/s"
+          ],
+          "default": 1,
+          "defaultValue": "1.5 m/s"
+        },
+        {
+          "key": "run2",
+          "label": "Run (stick click)",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 0,
+          "defaultValue": "Off"
+        },
+        {
+          "key": "runSpeed",
+          "label": "Run speed",
+          "values": [
+            "3 m/s",
+            "3.5 m/s",
+            "4 m/s",
+            "5 m/s"
+          ],
+          "default": 1,
+          "defaultValue": "3.5 m/s"
+        },
+        {
+          "key": "steer3",
+          "label": "Look to steer",
+          "values": [
+            "Off",
+            "While moving",
+            "Always"
+          ],
+          "default": 2,
+          "defaultValue": "Always"
+        },
+        {
+          "key": "handWalk2",
+          "label": "Hand walking",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 0,
+          "defaultValue": "Off"
+        },
+        {
+          "key": "moveVignette2",
+          "label": "Move vignette",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 1,
+          "defaultValue": "On"
+        }
+      ]
+    },
+    {
+      "group": "Boom.Guided",
+      "title": "Guided mode",
+      "options": [
+        {
+          "key": "announce",
+          "label": "Announce moves",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 1,
+          "defaultValue": "On"
+        },
+        {
+          "key": "patientControls",
+          "label": "Patient's level panels",
+          "values": [
+            "Shown",
+            "Hidden"
+          ],
+          "default": 0,
+          "defaultValue": "Shown"
+        },
+        {
+          "key": "handRays",
+          "label": "Hand rays while guided",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 0,
+          "defaultValue": "Off"
+        }
+      ]
+    }
+  ]
+}
