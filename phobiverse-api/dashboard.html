@@ -1530,7 +1530,7 @@ section {
 <body>
 <header>
   <h1 id="title">PhobiVerse</h1>
-  <nav id="therapistTabs" class="therapist-tabs" aria-label="Menu pasien">
+  <nav id="therapistTabs" class="therapist-tabs hidden" aria-label="Menu pasien">
     <div class="therapist-tabs-list" role="tablist" aria-label="Bagian dashboard pasien">
       <button id="tabLivePanel" class="therapist-tab" type="button" role="tab" aria-controls="livePanel" aria-selected="false" tabindex="-1" disabled>Live VR</button>
       <button id="tabTherapyEntryPanel" class="therapist-tab" type="button" role="tab" aria-controls="therapyEntryPanel" aria-selected="false" tabindex="-1" disabled>Catat sesi</button>
@@ -2025,6 +2025,7 @@ section {
   function show(section) {
     $('auth').classList.toggle('hidden', section !== 'auth');
     $('tdash').classList.toggle('hidden', section !== 'tdash');
+    $('therapistTabs').classList.toggle('hidden', section === 'auth');
     $('btnLogout').classList.toggle('hidden', section === 'auth');
     if (section === 'auth') {
       currentId = null;
