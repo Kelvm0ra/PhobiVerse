@@ -2081,6 +2081,10 @@ section {
     el.classList.toggle('ok', ok);
     el.style.display = text ? 'block' : 'none';
   }
+
+  const apiBaseUrl = location.hostname.endsWith('.vercel.app')
+    ? 'https://phobiverse-api.freedev.app/'
+    : '';
   
   async function api(url, body) {
     const opt = { headers: {} };
@@ -2090,7 +2094,8 @@ section {
       opt.headers['Content-Type'] = 'application/json';
       opt.body = JSON.stringify(body);
     }
-    const res = await fetch(url, opt);
+    const endpoint = apiBaseUrl ? new URL(url, apiBaseUrl).toString() : url;
+    const res = await fetch(endpoint, opt);
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); }
