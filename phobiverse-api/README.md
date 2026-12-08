@@ -38,6 +38,15 @@ Dashboard memuat Chart.js dan font dari CDN, sehingga koneksi internet diperluka
 
 7. Daftar atau masuk sebagai terapis. Pilih pasien untuk mengaktifkan menu dashboard pasien.
 
+## Deploy frontend ke Vercel
+
+1. Hubungkan repositori GitHub ke Vercel.
+2. Pada pengaturan proyek Vercel, atur **Root Directory** ke `phobiverse-api`.
+3. Gunakan preset **Other** untuk menyajikan file statis. `index.html` akan mengarahkan root domain ke `dashboard.html`.
+4. Endpoint PHP dan koneksi MySQL **tidak berjalan sebagai backend dengan deploy statis ini**. Host file PHP dan database pada layanan yang mendukung PHP/MySQL, lalu arahkan frontend ke URL API tersebut dan izinkan origin Vercel melalui konfigurasi CORS di backend.
+
+Tanpa backend PHP yang ter-host dan konfigurasi URL API/CORS, halaman dashboard dapat terbuka tetapi login dan fitur yang memanggil API tidak akan berfungsi.
+
 ### Integrasi dashboard VR
 
 Jalankan aplikasi dashboard VR pada komputer yang sama, lalu hubungkan dari tab **Live VR**. Dashboard web menyediakan pilihan port lokal `6767`–`6770`; port yang dipilih harus sesuai dengan port yang digunakan aplikasi VR.
