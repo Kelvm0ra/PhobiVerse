@@ -904,7 +904,7 @@ button.danger-action:hover:not(:disabled) {
 #pvDashboard {
   display: block;
   width: 100%;
-  min-height: 900px;
+  min-height: 640px;
   margin-top: 12px;
   border: 0;
   border-radius: 12px;
@@ -938,6 +938,27 @@ button.danger-action:hover:not(:disabled) {
   color: #25414b;
   font-size: 0.88rem;
   font-weight: 700;
+}
+
+.vr-advanced {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.vr-advanced > summary {
+  cursor: pointer;
+  padding: 10px 2px;
+  color: #25414b;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.vr-advanced[open] > summary {
+  margin-bottom: 8px;
+}
+
+.vr-advanced .vr-setting-group + .vr-setting-group {
+  margin-top: 12px;
 }
 
 .vr-setting-options {
@@ -1752,13 +1773,13 @@ section {
         <div class="therapist-disclosure-content">
         <div id="liveStatus" class="live-status" role="status" aria-live="polite" style="width:max-content;margin:0 0 12px auto;">VR belum terhubung</div>
         <p class="muted" style="margin:12px 0 18px;font-size:.88rem;">
-          Hubungkan dashboard VR yang berjalan di PC yang tersambung ke Quest. Kontrol live tersedia di dashboard tertanam; preset website di bawah tersimpan terpisah dan tidak otomatis disinkronkan.
+          Hubungkan dashboard VR yang berjalan di PC yang tersambung ke Quest. Bingkai di bawah menampilkan cermin headset; semua pengaturan lingkungan diatur dari bagian Pengaturan lingkungan VR dan langsung diterapkan di headset.
         </p>
 
         <div class="live-preview-grid">
           <section class="live-widget" aria-labelledby="environmentSettingsTitle" style="grid-column:1 / -1;">
             <h3 id="environmentSettingsTitle">Pengaturan lingkungan VR</h3>
-            <p class="muted" style="font-size:.84rem;">Kontrol mengikuti daftar fitur untuk 6 fobia dan 3 level masing-masing. Nilai awal berasal dari spesifikasi; preset ini hanya tersimpan di website.</p>
+            <p class="muted" style="font-size:.84rem;">Kontrol mengikuti daftar fitur untuk 6 fobia dan 3 level masing-masing. Nilai awal berasal dari spesifikasi. Perubahan langsung diterapkan di headset yang terhubung; Simpan preset menyimpannya untuk pasien ini.</p>
             <label for="liveScenario">Fobia / skenario</label>
             <select id="liveScenario">
               <option value="global">Pengaturan umum headset</option>
@@ -1801,22 +1822,21 @@ section {
 
           <section class="live-widget" aria-labelledby="vrDashboardTitle" style="grid-column:1 / -1;">
             <h3 id="vrDashboardTitle">Dashboard headset</h3>
-            <p class="muted" style="font-size:.84rem;">Jalankan <code>boom.cmd</code> di PC yang tersambung ke Quest. Pilih port yang ditampilkan dashboard VR, lalu masukkan kode pairing 6 digit di dalamnya. Izinkan akses jaringan lokal dan mikrofon jika diminta.</p>
-            <div class="live-control-group" style="align-items:end;">
-              <div style="min-width:150px;flex:0 0 150px;">
-                <label for="pvDashboardPort">Port dashboard VR</label>
-                <select id="pvDashboardPort">
-                  <option value="6767">6767</option>
-                  <option value="6768">6768</option>
-                  <option value="6769">6769</option>
-                  <option value="6770">6770</option>
-                </select>
-              </div>
-              <button id="btnConnectVR" type="button">Hubungkan dashboard VR</button>
+            <p class="muted" style="font-size:.84rem;">Dashboard terhubung otomatis ke headset lewat PC ini. Gunakan Chrome, Edge, atau Firefox (Safari memblokir akses lokal). Izinkan akses jaringan lokal dan mikrofon saat browser bertanya (sekali saja).</p>
+            <div id="vrEmergencyBanner" class="hidden" role="alert" style="background:#b3261e;color:#fff;border-radius:8px;padding:12px 14px;margin:0 0 12px;gap:12px;align-items:center;justify-content:space-between;">
+              <strong id="vrEmergencyText">Darurat dari headset</strong>
+              <button id="btnDismissEmergency" type="button" class="ghost" style="color:#fff;border-color:#fff;">Tutup</button>
+            </div>
+            <div class="live-control-group">
               <button id="btnDisconnectVR" type="button" class="ghost" disabled>Putuskan</button>
             </div>
-            <p id="pvDashboardStatus" class="muted" role="status" aria-live="polite">Dashboard VR belum dimuat.</p>
-            <iframe id="pvDashboard" class="hidden" src="about:blank" title="Dashboard kontrol headset PhobiaVerse" allow="microphone; fullscreen"></iframe>
+            <p id="pvDashboardStatus" class="muted" role="status" aria-live="polite">Mencari headset...</p>
+            <p id="pvCompatNote" class="muted hidden" style="font-size:.84rem;">Versi aplikasi berbeda, beberapa opsi mungkin ditolak.</p>
+            <details id="pvWhy" style="font-size:.84rem;">
+              <summary>Kenapa?</summary>
+              <p id="pvWhyText" class="muted"></p>
+            </details>
+            <iframe id="pvDashboard" class="hidden" src="about:blank" title="Dashboard kontrol headset PhobiaVerse" allow="microphone; fullscreen; local-network-access; local-network; loopback-network"></iframe>
           </section>
 
           <section class="live-widget" aria-labelledby="vrSessionImportTitle">
@@ -1971,7 +1991,10 @@ section {
     Hemophobia: PHOBIA.hemophobia,
     Claustrophobia: PHOBIA.claustrophobia
   };
-  const VR_FRAME_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1):67(?:67|68|69|70)$/;
+  let vrFrameOrigin = '';   // asal bingkai = port hasil deteksi
+  const VR_FRAME_ORIGIN = { test: origin => vrFrameOrigin !== '' && origin === vrFrameOrigin };
+  const MIN_APP_PROTOCOL = 1;
+  const SITE_VERSION = 1;   // versi dashboard ini; aplikasi VR menolak yang lebih lama dari minSite miliknya
   const seenVrSessionIds = new Set();
   const STATUS  = { locked: 'Terkunci', unlocked: 'Terbuka', mastered: 'Dikuasai' };
   const num = v => (v === null || v === undefined || v === '') ? null : Number(v);
@@ -2028,6 +2051,7 @@ section {
     $('therapistTabs').classList.toggle('hidden', section === 'auth');
     $('btnLogout').classList.toggle('hidden', section === 'auth');
     if (section === 'auth') {
+      vrProfileEnd();
       currentId = null;
       currentPatientData = null;
       $('tPatient').classList.add('hidden');
@@ -2115,7 +2139,16 @@ section {
   const fmtSuds = v => num(v) === null ? '-' : num(v).toFixed(0);
 
   function logout(reason) {
-    sessionStorage.clear(); token = null; role = null; currentId = null;
+    if (!vrProfileFor) vrProfileRestore();   // setelah muat ulang: tetap kirim profile.end untuk pasien yang masih aktif di headset
+    sessionStorage.clear();
+    // PC bersama tidak boleh menyimpan kunci headset: hapus semua kunci pairing saat keluar
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('pv.headsetKey.') === 0) localStorage.removeItem(k);
+      }
+    } catch (e) {} token = null; role = null; currentId = null;
+    clearTimeout(vrProbeTimer); vrProbeTimer = 0;
     setAuthMode('login');
     msg('');
     show('auth');
@@ -2171,43 +2204,67 @@ section {
       ? String(selectedLevel) : String(phobia.levels[0].level);
   }
 
-  function renderVrSettings(groups, settings) {
+  // Opsi utama tampil langsung (urutan dari game: yang terpenting lebih dulu); sisanya masuk "Pengaturan lanjutan".
+  function renderVrSettings(groups, settings, mainLimit) {
     const container = $('vrSettingFields');
     container.innerHTML = '';
-    let index = 0;
-    groups.forEach(group => {
+    const advanced = document.createElement('details');
+    advanced.className = 'vr-advanced';
+    const summary = document.createElement('summary');
+    advanced.appendChild(summary);
+    let index = 0, shown = 0, hidden = 0;
+
+    const newFieldset = title => {
       const fieldset = document.createElement('fieldset');
       fieldset.className = 'vr-setting-group';
       const legend = document.createElement('legend');
-      legend.textContent = group.title;
+      legend.textContent = title;
       fieldset.appendChild(legend);
+      const grid = document.createElement('div');
+      grid.className = 'vr-setting-options';
+      fieldset.appendChild(grid);
+      return { fieldset, grid };
+    };
 
-      const optionsGrid = document.createElement('div');
-      optionsGrid.className = 'vr-setting-options';
-      group.options.forEach(setting => {
-        const key = group.group + '.' + setting.key;
-        const label = document.createElement('label');
-        const controlId = 'vrSetting' + index++;
-        label.className = 'vr-setting-option';
-        label.htmlFor = controlId;
-        label.appendChild(document.createTextNode(setting.label));
+    const addField = (grid, group, setting) => {
+      const key = group.group + '.' + setting.key;
+      const label = document.createElement('label');
+      const controlId = 'vrSetting' + index++;
+      label.className = 'vr-setting-option';
+      label.htmlFor = controlId;
+      label.appendChild(document.createTextNode(setting.label));
 
-        const select = document.createElement('select');
-        select.id = controlId;
-        select.dataset.settingKey = key;
-        setting.values.forEach(value => {
-          const option = document.createElement('option');
-          option.value = value;
-          option.textContent = value;
-          select.appendChild(option);
-        });
-        select.value = settings[key];
-        label.appendChild(select);
-        optionsGrid.appendChild(label);
+      const select = document.createElement('select');
+      select.id = controlId;
+      select.dataset.settingKey = key;
+      select.dataset.group = group.group;   // dikirim apa adanya ke headset (settings.set)
+      select.dataset.key = setting.key;
+      setting.values.forEach(value => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
       });
-      fieldset.appendChild(optionsGrid);
-      container.appendChild(fieldset);
+      select.value = settings[key];
+      select.addEventListener('change', () => liveApplyVrSetting(select));
+      label.appendChild(select);
+      grid.appendChild(label);
+    };
+
+    groups.forEach(group => {
+      const main = newFieldset(group.title);
+      const extra = newFieldset(group.title);
+      group.options.forEach(setting => {
+        if (shown < mainLimit) { addField(main.grid, group, setting); shown++; }
+        else { addField(extra.grid, group, setting); hidden++; }
+      });
+      if (main.grid.children.length) container.appendChild(main.fieldset);
+      if (extra.grid.children.length) advanced.appendChild(extra.fieldset);
     });
+    if (hidden) {
+      summary.textContent = 'Pengaturan lanjutan (' + hidden + ')';
+      container.appendChild(advanced);
+    }
   }
 
   async function loadVrPreset(scenario) {
@@ -2236,14 +2293,16 @@ section {
       );
       if (requestId !== vrPresetRequest || patientId !== String(currentId) || scenario !== $('liveScenario').value ||
           level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
-      renderVrSettings(groups, r.settings);
+      renderVrSettings(groups, r.settings, scenario === 'global' ? 4 : 6);
       $('liveLevelDescription').textContent = levelDefinition
         ? levelDefinition.title + (levelDefinition.mixedReality ? ' · Mixed reality' : '')
         : 'Pengaturan umum headset';
       $('vrPresetStatus').textContent = r.saved
-        ? 'Preset tersimpan. Perubahan belum dikirim ke headset.'
+        ? 'Preset tersimpan. Perubahan langsung diterapkan di headset yang terhubung.'
         : 'Default dari spesifikasi ditampilkan. Preset belum tersimpan.';
       saveButton.disabled = false;
+      vrPresetShown = { key: scenario + '|' + level, saved: !!r.saved };
+      vrProfileSync();
     } catch (e) {
       if (requestId !== vrPresetRequest || patientId !== String(currentId)) return;
       $('vrSettingFields').innerHTML = '';
@@ -2279,9 +2338,23 @@ section {
       await api('therapist_vr_level_settings.php', payload);
       if (patientId !== String(currentId) || scenario !== $('liveScenario').value ||
           level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
-      $('vrPresetStatus').textContent = 'Preset tersimpan. Belum dikirim ke headset.';
+      $('vrPresetStatus').textContent = 'Preset tersimpan. Mengirim ke headset...';
       const name = scenario === 'global' ? 'pengaturan umum headset' : PHOBIA[scenario] + ' level ' + level;
-      msg('Preset ' + name + ' berhasil disimpan; headset belum terhubung.', $('msg'), true);
+      await vrProfileBegin();
+      vrProfilePushed.add(scenario + '|' + level);
+      const push = await pushVrItems([...$('vrSettingFields').querySelectorAll('select[data-group]')].map(vrControlItem));
+      if (patientId !== String(currentId) || scenario !== $('liveScenario').value ||
+          level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
+      if (!push.sent) {
+        $('vrPresetStatus').textContent = 'Preset tersimpan. Headset belum terhubung, jadi belum dikirim.';
+        msg('Preset ' + name + ' berhasil disimpan; headset belum terhubung.', $('msg'), true);
+      } else if (push.failed.length) {
+        $('vrPresetStatus').textContent = 'Preset tersimpan. ' + vrRejectedText(push);
+        msg('Preset ' + name + ' berhasil disimpan; sebagian opsi ditolak headset.', $('msg'), true);
+      } else {
+        $('vrPresetStatus').textContent = 'Preset tersimpan dan dikirim ke headset (' + push.ok + ' opsi).';
+        msg('Preset ' + name + ' berhasil disimpan dan dikirim ke headset.', $('msg'), true);
+      }
     } catch (e) {
       if (patientId !== String(currentId) || scenario !== $('liveScenario').value ||
           level !== (scenario === 'global' ? 0 : Number($('liveLevel').value))) return;
@@ -2295,8 +2368,171 @@ section {
     }
   }
 
+  // ---- Kirim pengaturan ke headset lewat dashboard VR yang sudah terhubung (postMessage ke iframe) ----
+  // Kode pairing cukup diketik sekali di dalam bingkai cermin. Bingkai hanya menerima settings.set dari website ini.
+  const VR_HEADSET_PHOBIA = {
+    thalassophobia: 'Thalassophobia', ophidiophobia: 'Ophidiophobia', entomophobia: 'Entomophobia',
+    akrofobia: 'Acrophobia', hemophobia: 'Hemophobia', claustrophobia: 'Claustrophobia'
+  };
+  let vrHeadsetOnline = false;
+  let vrPushSeq = 0;
+  let vrPushChain = Promise.resolve();
+  const vrPushWaiters = new Map();
+
+  function vrControlItem(control) {
+    const scenario = $('liveScenario').value;
+    const item = { group: control.dataset.group, key: control.dataset.key, value: control.value };
+    if (scenario !== 'global') { item.phobia = VR_HEADSET_PHOBIA[scenario]; item.level = Number($('liveLevel').value); }
+    return item;
+  }
+
+  // -> { sent: false } bila headset belum terhubung, selain itu { sent: true, ok, failed: [{ key, error }] }
+  function pushVrItems(items) {
+    const frame = $('pvDashboard');
+    const src = frame.getAttribute('src');
+    if (!vrHeadsetOnline || !src || src === 'about:blank' || !frame.contentWindow) return Promise.resolve({ sent: false });
+    const run = () => new Promise(resolve => {
+      const requestId = 'p' + (++vrPushSeq);
+      const timer = setTimeout(() => {
+        vrPushWaiters.delete(requestId);
+        resolve({ sent: true, ok: 0, failed: [{ key: '*', error: 'timeout' }] });
+      }, 30000);
+      vrPushWaiters.set(requestId, result => {
+        clearTimeout(timer);
+        vrPushWaiters.delete(requestId);
+        resolve({ sent: true, ok: result.ok || 0, failed: Array.isArray(result.failed) ? result.failed : [] });
+      });
+      frame.contentWindow.postMessage({ source: 'phobiaverse-site', kind: 'settings', requestId, items }, new URL(src).origin);
+    });
+    vrPushChain = vrPushChain.then(run, run);   // berurutan: perubahan cepat tidak saling menimpa
+    return vrPushChain;
+  }
+
+  function vrRejectedText(push) {
+    return push.ok + ' opsi terkirim, ' + push.failed.length + ' ditolak headset (' +
+      push.failed.slice(0, 3).map(f => f.key).join(', ') + '). Versi aplikasi VR mungkin belum cocok.';
+  }
+
+  // ---- Profil pasien di headset: profile.begin sekali per pemilihan pasien (reset semua pengaturan), profile.end saat ganti pasien / keluar ----
+  // ref = hash satu arah yang tidak memuat nama maupun ID pasien. Aplikasi lama tanpa fitur "profile" diabaikan.
+  let vrProfileFor = '', vrProfileOff = false, vrPresetShown = null, vrProfileResumed = false;
+  // Muat ulang halaman (login yang sama) tidak mengirim profile.begin lagi: pasien + perangkat dicatat di sessionStorage
+  const VR_PROFILE_KEY = 'pv.vrProfileFor';
+  function vrProfileStored() {
+    try { return JSON.parse(sessionStorage.getItem(VR_PROFILE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function vrProfileRestore() {
+    const rec = vrProfileStored();
+    if (rec && typeof rec.id === 'string' && rec.id && rec.device === (vrDeviceId || rec.device)) vrProfileFor = rec.id;
+  }
+  const vrProfilePushed = new Set();
+  function vrRef(id) {
+    let a = 0x811c9dc5, b = 0x9e3779b9;
+    const text = 'pv|' + id;
+    for (let i = 0; i < text.length; i++) {
+      a = Math.imul(a ^ text.charCodeAt(i), 16777619) >>> 0;
+      b = (Math.imul(b ^ text.charCodeAt(i), 2246822519) >>> 0) ^ (a >>> 7);
+    }
+    return 'p' + a.toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0');
+  }
+  // -> { sent: false } atau { sent: true, ok, error }; berurutan dengan pushVrItems, jeda 600 ms (batas laju bingkai: 500 ms)
+  function vrProfileCommand(action, ref) {
+    const frame = $('pvDashboard');
+    const src = frame.getAttribute('src');
+    if (!vrHeadsetOnline || !src || src === 'about:blank' || !frame.contentWindow) return Promise.resolve({ sent: false });
+    const run = () => new Promise(resolve => {
+      const requestId = 'p' + (++vrPushSeq);
+      const timer = setTimeout(() => { vrPushWaiters.delete(requestId); resolve({ sent: true, ok: false, error: 'timeout' }); }, 10000);
+      vrPushWaiters.set(requestId, result => {
+        clearTimeout(timer);
+        vrPushWaiters.delete(requestId);
+        resolve({ sent: true, ok: result.ok === true, error: result.error });
+      });
+      frame.contentWindow.postMessage({ source: 'phobiaverse-site', kind: 'profile', requestId, action, ref }, new URL(src).origin);
+    }).then(r => new Promise(done => setTimeout(() => done(r), 600)));
+    vrPushChain = vrPushChain.then(run, run);
+    return vrPushChain;
+  }
+  async function vrProfileBegin() {
+    if (vrProfileOff || !currentId || !vrHeadsetOnline) return;
+    const id = String(currentId);
+    if (vrProfileFor === id) return;
+    const rec = vrProfileStored();
+    if (!vrProfileFor && rec && rec.id === id && rec.device && rec.device === vrDeviceId) {
+      // halaman dimuat ulang, pasien dan headset sama: profil masih aktif di headset, jangan reset pengaturan
+      vrProfileFor = id; vrProfileResumed = true;
+      return;
+    }
+    if (!vrProfileFor && rec && rec.id && rec.id !== id) vrProfileFor = rec.id;   // pasien lain tersisa di headset
+    if (vrProfileFor) await vrProfileEnd();
+    vrProfileFor = id;
+    vrProfileResumed = false;
+    vrProfilePushed.clear();
+    const r = await vrProfileCommand('begin', vrRef(id));
+    if (r.sent && !r.ok && r.error === 'unknown_type') vrProfileOff = true;
+    if (!r.sent || !r.ok) { if (vrProfileFor === id) vrProfileFor = ''; }
+    else if (vrProfileFor === id && vrDeviceId) {
+      try { sessionStorage.setItem(VR_PROFILE_KEY, JSON.stringify({ id, device: vrDeviceId })); } catch (e) {}
+    }
+  }
+  function vrProfileEnd() {
+    try { sessionStorage.removeItem(VR_PROFILE_KEY); } catch (e) {}
+    if (!vrProfileFor) return Promise.resolve();
+    vrProfileFor = '';
+    vrProfileResumed = false;
+    vrProfilePushed.clear();
+    return vrProfileCommand('end');
+  }
+  // setelah begin (headset sudah direset): kirim preset tersimpan untuk skenario/level yang sedang tampil, sekali per profil
+  async function vrPushSavedPreset() {
+    if (!vrProfileFor || vrProfileResumed || !vrPresetShown || !vrPresetShown.saved || vrProfilePushed.has(vrPresetShown.key)) return;
+    vrProfilePushed.add(vrPresetShown.key);
+    await pushVrItems([...$('vrSettingFields').querySelectorAll('select[data-group]')].map(vrControlItem));
+  }
+  async function vrProfileSync() { await vrProfileBegin(); await vrPushSavedPreset(); }
+
+  // perubahan satu opsi langsung diterapkan di headset
+  async function liveApplyVrSetting(control) {
+    const labelText = control.parentElement && control.parentElement.firstChild ? control.parentElement.firstChild.textContent : control.dataset.key;
+    const push = await pushVrItems([vrControlItem(control)]);
+    if (!document.body.contains(control)) return;   // form sudah diganti (skenario/level lain)
+    $('vrPresetStatus').textContent = !push.sent
+      ? 'Belum dikirim ke headset: dashboard VR belum terhubung.'
+      : push.failed.length ? 'Headset menolak "' + labelText + '". Versi aplikasi VR mungkin belum cocok.'
+      : 'Diterapkan di headset: ' + labelText + ' = ' + control.value + '. Klik Simpan preset untuk menyimpan.';
+  }
+
+  // Kunci perangkat headset (didapat sekali lewat pairing otomatis). SEMENTARA di localStorage per perangkat;
+  // seharusnya dipindah ke tabel di server per terapis agar ikut ke browser/PC lain.
+  let vrDeviceId = '';
+  const vrKeyName = id => 'pv.headsetKey.' + id;
+  function vrStoredKey(id) {
+    try { return id ? localStorage.getItem(vrKeyName(id)) : null; } catch (e) { return null; }
+  }
+  function sendVrPair(deviceId) {
+    const frame = $('pvDashboard');
+    const src = frame.getAttribute('src');
+    const id = deviceId || vrDeviceId;
+    if (!id || !src || src === 'about:blank' || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({ source: 'phobiaverse-site', kind: 'pair', key: vrStoredKey(id) || null, deviceId: id }, new URL(src).origin);
+  }
+  function handleVrPairing(data) {   // dari bingkai: needs_pair / paired
+    if (!data || typeof data.deviceId !== 'string' || !/^[A-Za-z0-9_-]{4,64}$/.test(data.deviceId)) return null;
+    vrDeviceId = data.deviceId;
+    if (data.state !== 'needs_pair') return null;
+    if (data.reason === 'bad_key') {
+      const known = !!vrStoredKey(data.deviceId);
+      try { localStorage.removeItem(vrKeyName(data.deviceId)); } catch (e) {}
+      return known ? 'Headset terpasang ulang, pasangkan lagi.' : null;
+    }
+    if (data.reason === 'no_key') sendVrPair(data.deviceId);
+    return null;
+  }
+
   function setVrConnectionStatus(data) {
     const connected = data && data.connected === true;
+    vrHeadsetOnline = connected;
+    if (connected && currentId) vrProfileSync();
     $('headsetConnectionStatus').textContent = connected ? 'Terhubung' : 'Terputus';
     $('headsetDevice').textContent = connected && typeof data.device === 'string' ? data.device : '—';
     $('headsetApp').textContent = connected && typeof data.app === 'string' ? data.app : '—';
@@ -2307,9 +2543,150 @@ section {
     }
     $('liveStatus').classList.toggle('is-connected', connected);
     $('liveStatus').textContent = connected ? 'VR terhubung' : 'VR terputus';
-    $('pvDashboardStatus').textContent = connected
-      ? 'Headset terhubung. Kontrol sesi tersedia di dashboard VR.'
-      : 'Dashboard terbuka, tetapi headset belum terhubung. Periksa Quest dan kode pairing.';
+    checkVrCompat(data);
+    const mapped = data && typeof data.state === 'string' ? ({ compat: 'incompatible', panic: 'emergency' })[data.state] || data.state : '';
+    if (mapped && VR_STATES[mapped]) setVrState(mapped);
+    else if (vrState !== 'incompatible' && vrState !== 'emergency') setVrState(connected ? 'connected' : 'needs_pair');
+  }
+
+  // ---- Deteksi otomatis headset + status ----
+  const VR_PORTS = [6767, 6768, 6769, 6770];
+  const VR_STATES = {
+    no_link: ['VR belum terhubung', 'Headset belum terdeteksi.',
+      'Tidak ada jawaban di localhost. Jalankan "boom" di PC ini, lalu sambungkan Quest dengan kabel atau jalankan tautan nirkabel. Gunakan Chrome, Edge, atau Firefox; Safari memblokir akses ke localhost. Saat browser meminta izin akses jaringan lokal, pilih Izinkan (sekali saja).'],
+    app_down: ['Aplikasi VR mati', 'Tautan ke PC ada, tetapi aplikasi PhobiaVerse di headset belum berjalan.',
+      'Server lokal menjawab, tetapi headset belum terhubung. Buka aplikasi PhobiaVerse di Quest dan pastikan tautan kabel atau nirkabel aktif.'],
+    needs_pair: ['Memasangkan headset', 'Headset belum dipasangkan dengan browser ini. Pertama kali: sambungkan kabel sekali atau masukkan kode 6 digit (mode servis di headset) di kotak dashboard.',
+      'Pertama kali: sambungkan kabel USB sekali (dipasangkan otomatis), atau masukkan kode 6 digit yang tampil di mode servis headset (kedua grip + X + A selama 3 detik). Setelah itu dashboard terhubung otomatis.'],
+    connected: ['VR terhubung', 'Headset terhubung. Kontrol sesi tersedia di dashboard VR.',
+      'Semua normal. Opsi diterapkan langsung ke headset.'],
+    level_running: ['Level berjalan', 'Headset terhubung dan level sedang berjalan.',
+      'Pasien sedang berada di dalam level. Perubahan opsi langsung diterapkan.'],
+    emergency: ['DARURAT', 'Darurat dari headset. Periksa pasien sekarang.',
+      'Pasien atau terapis menekan tombol darurat. Sesi dihentikan di headset.'],
+    incompatible: ['Versi tidak cocok', 'Versi aplikasi VR terlalu lama untuk dashboard ini.',
+      'Perbarui aplikasi PhobiaVerse di headset (protokol minimal ' + MIN_APP_PROTOCOL + ').']
+  };
+  let vrState = '';
+  let vrFoundPort = 0;
+  let vrProbeTimer = 0;
+  let vrProbing = false;
+
+  function setVrState(state) {
+    vrState = state;
+    const t = VR_STATES[state];
+    $('liveStatus').textContent = t[0];
+    $('liveStatus').classList.toggle('is-connected', state === 'connected' || state === 'level_running');
+    $('pvDashboardStatus').textContent = t[1];
+    $('pvWhyText').textContent = t[2];
+    if (state === 'no_link' || state === 'app_down') $('headsetConnectionStatus').textContent = 'Terputus';
+  }
+
+  function checkVrCompat(data) {
+    if (!data || typeof data !== 'object') return;
+    const protocol = Number(data.protocol);
+    if ((data.protocol !== undefined && Number.isFinite(protocol) && protocol < MIN_APP_PROTOCOL) || Number(data.minSite) > SITE_VERSION) {
+      setVrState('incompatible');
+      return;
+    }
+    if (vrState === 'incompatible') vrState = '';
+    if (typeof data.build === 'string' || typeof data.build === 'number') $('headsetVersion').textContent = String(data.build);
+    if (typeof data.catalogHash === 'string') {
+      loadVrFeatureCatalog().then(catalog => {
+        if (typeof catalog.catalogHash === 'string') {
+          $('pvCompatNote').classList.toggle('hidden', catalog.catalogHash === data.catalogHash);
+        }
+      }).catch(() => {});
+    }
+  }
+
+  async function probeVrPort(port) {
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 1500);
+      const r = await fetch('http://localhost:' + port + '/info', { mode: 'cors', cache: 'no-store', signal: ctl.signal });
+      clearTimeout(timer);
+      if (!r.ok) return null;
+      const info = await r.json();
+      return info && info.app === 'PhobiaVerse' ? info : null;
+    } catch (e) { return null; }
+  }
+
+  async function probeVrHeadset() {
+    vrProbeTimer = 0;
+    if (vrProbing || document.hidden || $('tdash').classList.contains('hidden')) { scheduleVrProbe(); return; }
+    vrProbing = true;
+    try {
+      let found = 0, info = null;
+      if (vrFoundPort) {
+        info = await probeVrPort(vrFoundPort);
+        if (info) found = vrFoundPort;
+      }
+      for (let i = 0; !found && i < VR_PORTS.length; i++) {
+        info = await probeVrPort(VR_PORTS[i]);
+        if (info) found = VR_PORTS[i];
+      }
+      if (found) {
+        if (typeof info.deviceId === 'string' && /^[A-Za-z0-9_-]{4,64}$/.test(info.deviceId)) vrDeviceId = info.deviceId;
+        const p = Number(info.protocol);
+        if (info.protocol !== undefined && Number.isFinite(p) && p < MIN_APP_PROTOCOL) { setVrState('incompatible'); }
+        else if (found !== vrFoundPort || $('pvDashboard').getAttribute('src') === 'about:blank') {
+          if (!vrManualStop) { vrFoundPort = found; loadVrDashboard(found); }
+        }
+        if (typeof info.catalogHash === 'string') checkVrCompat(info);
+      } else if (vrFoundPort || $('pvDashboard').getAttribute('src') !== 'about:blank') {
+        vrFoundPort = 0;
+        resetVrFrame();
+        setVrState('no_link');
+      } else if (vrState !== 'no_link') setVrState('no_link');
+    } finally { vrProbing = false; scheduleVrProbe(); }
+  }
+
+  function scheduleVrProbe() {
+    clearTimeout(vrProbeTimer);
+    vrProbeTimer = setTimeout(probeVrHeadset, vrFoundPort ? 15000 : 3000);
+  }
+
+  let vrManualStop = false;
+  let vrAudio = null;
+  let vrLastBeep = 0;
+  function vrBeep() {
+    const now = Date.now();
+    if (now - vrLastBeep < 10000) return;   // satu insiden = satu rangkaian bunyi (panic.pressed lalu emergency.started)
+    vrLastBeep = now;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      vrAudio = vrAudio || new AC();
+      if (vrAudio.state === 'suspended') vrAudio.resume();
+      for (let i = 0; i < 3; i++) {
+        const o = vrAudio.createOscillator(), g = vrAudio.createGain();
+        o.type = 'square'; o.frequency.value = 880;
+        g.gain.value = 0.08;
+        o.connect(g); g.connect(vrAudio.destination);
+        o.start(vrAudio.currentTime + i * 0.3); o.stop(vrAudio.currentTime + i * 0.3 + 0.18);
+      }
+    } catch (e) { /* diam: browser belum mengizinkan audio */ }
+  }
+
+  function showVrEmergency(data) {
+    const parts = [];
+    if (data.phobia) parts.push(String(data.phobia));
+    if (data.level !== undefined && data.level !== null) parts.push('level ' + data.level);
+    if (data.via) parts.push('via ' + data.via);
+    const text = 'DARURAT dari headset' + (parts.length ? ': ' + parts.join(', ') : '');
+    $('vrEmergencyText').textContent = text;
+    $('vrEmergencyBanner').classList.remove('hidden');
+    $('vrEmergencyBanner').style.display = 'flex';
+    $('headsetLastEvent').textContent = text;
+    setVrState('emergency');
+    vrBeep();
+  }
+
+  function hideVrEmergency() {
+    $('vrEmergencyBanner').classList.add('hidden');
+    $('vrEmergencyBanner').style.display = '';
+    if (vrState === 'emergency') setVrState(vrHeadsetOnline ? 'connected' : 'needs_pair');
   }
 
   function updateVrStatusEvent(data) {
@@ -2321,8 +2698,15 @@ section {
       $('headsetBattery').textContent = battery !== null && battery >= 0 && battery <= 1
         ? Math.round(battery * 100) + '%' : '—';
       $('headsetLastEvent').textContent = 'Status headset diperbarui';
+    } else if (data.type === 'emergency.started' || data.type === 'panic.pressed') {
+      showVrEmergency(data);
+    } else if (data.type === 'emergency.cleared') {
+      hideVrEmergency();
+      $('headsetLastEvent').textContent = data.type;
     } else if (typeof data.type === 'string') {
       $('headsetLastEvent').textContent = data.type;
+      if (data.type === 'level.started' && vrState === 'connected') setVrState('level_running');
+      else if (data.type === 'level.stopped' && vrState === 'level_running') setVrState('connected');
     }
   }
 
@@ -2392,6 +2776,7 @@ section {
       ' diisi untuk pasien terpilih. Periksa formulir, pastikan persetujuan pasien, lalu simpan sesi secara manual.';
   }
 
+  const vrSeenEvents = new Set();
   function handleVrMessage(event) {
     const frame = $('pvDashboard');
     if (!frame || event.source !== frame.contentWindow || !VR_FRAME_ORIGIN.test(event.origin)) return;
@@ -2399,33 +2784,62 @@ section {
     if (!message || message.source !== 'phobiaverse' || !message.data || typeof message.data !== 'object') return;
 
     if (message.kind === 'connection') {
+      const stale = handleVrPairing(message.data);
       setVrConnectionStatus(message.data);
+      if (stale) $('pvDashboardStatus').textContent = stale;
+    } else if (message.kind === 'paired') {
+      const d = message.data;
+      if (d && typeof d.deviceId === 'string' && typeof d.key === 'string' && /^[A-Za-z0-9_-]{4,64}$/.test(d.deviceId) && /^[A-Z2-7]{16,64}$/.test(d.key)) {
+        vrDeviceId = d.deviceId;
+        try { localStorage.setItem(vrKeyName(d.deviceId), d.key); } catch (e) {}
+      }
     } else if (message.kind === 'event') {
-      updateVrStatusEvent(message.data);
+      // log.since memutar ulang kejadian lama (replay:true) setelah tersambung lagi: jangan memicu banner, bunyi, atau status
+      if (message.replay === true) return;
+      const d = message.data;
+      const evId = typeof d.id === 'string' && d.id && d.seq !== '' && d.seq !== undefined ? d.id : '';
+      if (evId) {
+        if (vrSeenEvents.has(evId)) return;
+        vrSeenEvents.add(evId);
+        if (vrSeenEvents.size > 500) vrSeenEvents.delete(vrSeenEvents.values().next().value);
+      }
+      updateVrStatusEvent(d);
     } else if (message.kind === 'session' && !message.replay) {
       importVrSession(message.data);
+    } else if (message.kind === 'settingsResult' || message.kind === 'profileResult') {
+      const waiter = vrPushWaiters.get(message.data.requestId);
+      if (waiter) waiter(message.data);
     }
   }
 
-  function loadVrDashboard() {
+  function resetVrFrame() {
+    $('pvDashboard').src = 'about:blank';
+    $('pvDashboard').classList.add('hidden');
+    $('btnDisconnectVR').disabled = true;
+    vrHeadsetOnline = false;
+    vrProfileFor = ''; vrProfilePushed.clear();
+    vrFrameOrigin = '';
+  }
+
+  function loadVrDashboard(port) {
     const frame = $('pvDashboard');
-    const port = $('pvDashboardPort').value;
+    vrFrameOrigin = 'http://localhost:' + port;
     const url = new URL('http://localhost:' + port + '/');
     url.searchParams.set('embed', window.location.origin);
     frame.classList.remove('hidden');
+    vrHeadsetOnline = false;   // bingkai baru belum dipasangkan
+    vrProfileFor = ''; vrProfilePushed.clear();
     frame.src = url.toString();
     $('btnDisconnectVR').disabled = false;
-    $('liveStatus').classList.remove('is-connected');
-    $('liveStatus').textContent = 'Memuat dashboard VR';
     $('headsetConnectionStatus').textContent = 'Menunggu headset';
-    $('pvDashboardStatus').textContent = 'Memuat dashboard lokal di port ' + port + '...';
+    setVrState('needs_pair');
   }
 
   function disconnectVrDashboard() {
     if (!confirm('Putuskan koneksi dashboard VR? Pastikan sesi aktif sudah dihentikan atau pasien sudah keluar dengan aman.')) return;
-    $('pvDashboard').src = 'about:blank';
-    $('pvDashboard').classList.add('hidden');
-    $('btnDisconnectVR').disabled = true;
+    vrManualStop = true;
+    vrFoundPort = 0;
+    vrProfileEnd().then(resetVrFrame, resetVrFrame);   // profile.end sebelum bingkai ditutup (lalu reset)
     $('headsetConnectionStatus').textContent = 'Belum terhubung';
     $('headsetDevice').textContent = '—';
     $('headsetApp').textContent = '—';
@@ -2435,7 +2849,7 @@ section {
     $('headsetLastEvent').textContent = '—';
     $('liveStatus').classList.remove('is-connected');
     $('liveStatus').textContent = 'VR belum terhubung';
-    $('pvDashboardStatus').textContent = 'Dashboard VR diputuskan.';
+    $('pvDashboardStatus').textContent = 'Dashboard VR diputuskan. Muat ulang halaman untuk menyambung lagi.';
   }
 
   // ---- Autentikasi terapis ----
@@ -2494,11 +2908,12 @@ section {
   $('liveScenario').onchange = () => loadVrPreset($('liveScenario').value);
   $('liveLevel').onchange = () => loadVrPreset($('liveScenario').value);
   $('btnSaveVrPreset').onclick = saveVrPreset;
-  $('btnConnectVR').onclick = loadVrDashboard;
+  $('btnDismissEmergency').onclick = hideVrEmergency;
   $('btnDisconnectVR').onclick = disconnectVrDashboard;
   $('pvDashboard').addEventListener('load', () => {
     if ($('pvDashboard').getAttribute('src') === 'about:blank') return;
-    $('pvDashboardStatus').textContent = 'Dashboard VR dimuat. Masukkan kode pairing 6 digit dari headset.';
+    sendVrPair();
+    if (vrState === 'needs_pair' || !vrState) setVrState('needs_pair');
   });
   window.addEventListener('message', handleVrMessage);
   $('therapyStage').onchange = () => {
@@ -2530,6 +2945,7 @@ section {
     btn.disabled = true;
     try {
       await api('therapist_delete_patient.php', { patient_id: currentId });
+      vrProfileEnd();
       currentId = null;
       currentPatientData = null;
       $('tPatient').classList.add('hidden');
@@ -2553,6 +2969,7 @@ section {
     const name = sessionStorage.getItem('name') || '';
     $('tWho').textContent = name;
     show('tdash');
+    if (!vrProbeTimer && !vrProbing) { setVrState('no_link'); probeVrHeadset(); }
     await search();
   }
 
@@ -2834,6 +3251,7 @@ section {
       renderPatient(r);
       await loadVrPreset($('liveScenario').value);
     } catch (e) {
+      vrProfileEnd();
       currentId = null;
       currentPatientData = null;
       $('tPatient').classList.add('hidden');

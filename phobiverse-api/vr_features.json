@@ -1,4 +1,5 @@
 {
+  "catalogHash": "58d9e4eb56894bb01766592723f839004b400328",
   "phobias": [
     {
       "id": "thalassophobia",
@@ -535,6 +536,47 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "deskScan",
+                  "label": "Show desk scan",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walk",
+                  "label": "Movement",
+                  "values": [
+                    "Seated",
+                    "Walk in room"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Seated"
+                },
+                {
+                  "key": "holeFollow",
+                  "label": "Hole when walking",
+                  "values": [
+                    "Stays in place",
+                    "Opens ahead of me"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Stays in place"
+                },
+                {
+                  "key": "roomScan",
+                  "label": "Room setup",
+                  "values": [
+                    "Auto (saved room, else quick room)",
+                    "Ask me to scan",
+                    "Quick room only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Auto (saved room, else quick room)"
                 }
               ]
             }
@@ -943,8 +985,8 @@
                     "Curious",
                     "Friendly"
                   ],
-                  "default": 1,
-                  "defaultValue": "Curious"
+                  "default": 2,
+                  "defaultValue": "Friendly"
                 },
                 {
                   "key": "temperament",
@@ -1030,6 +1072,49 @@
                   ],
                   "default": 1,
                   "defaultValue": "On"
+                },
+                {
+                  "key": "snakePlace",
+                  "label": "Snake place",
+                  "values": [
+                    "On the desk",
+                    "Virtual table",
+                    "Floor beside desk",
+                    "Floor (more intense)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "On the desk"
+                },
+                {
+                  "key": "deskScan",
+                  "label": "Show desk scan",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walk",
+                  "label": "Movement",
+                  "values": [
+                    "Seated",
+                    "Walk in room"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Seated"
+                },
+                {
+                  "key": "roomScan",
+                  "label": "Room setup",
+                  "values": [
+                    "Auto (saved room, else quick room)",
+                    "Ask me to scan",
+                    "Quick room only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Auto (saved room, else quick room)"
                 }
               ]
             }
@@ -1412,6 +1497,17 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "flightHeight",
+                  "label": "Flight height",
+                  "values": [
+                    "Low",
+                    "Normal",
+                    "High"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
                 }
               ]
             },
@@ -1666,6 +1762,48 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "flightHeight",
+                  "label": "Flight height",
+                  "values": [
+                    "Low",
+                    "Normal",
+                    "High"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "deskScan",
+                  "label": "Show desk scan",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walk",
+                  "label": "Movement",
+                  "values": [
+                    "Seated",
+                    "Walk in room"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Seated"
+                },
+                {
+                  "key": "roomScan",
+                  "label": "Room setup",
+                  "values": [
+                    "Auto (saved room, else quick room)",
+                    "Ask me to scan",
+                    "Quick room only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Auto (saved room, else quick room)"
                 }
               ]
             }
@@ -1728,7 +1866,9 @@
                   "values": [
                     "3 m",
                     "1.5 m",
-                    "0.8 m"
+                    "0.8 m",
+                    "2 m",
+                    "1.1 m"
                   ],
                   "default": 0,
                   "defaultValue": "3 m"
@@ -1789,6 +1929,32 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "style",
+                  "label": "Bridge design",
+                  "values": [
+                    "Steel suspension",
+                    "Wood plank rope bridge",
+                    "Steel grate (see-through)",
+                    "Glass deck (see-through)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Steel suspension"
+                },
+                {
+                  "key": "below",
+                  "label": "Below the bridge",
+                  "values": [
+                    "Valley",
+                    "Canyon floor with a river",
+                    "Forest canopy",
+                    "Small town",
+                    "Sea and surf",
+                    "Fog only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Valley"
                 }
               ]
             },
@@ -1989,12 +2155,12 @@
                   "key": "approach",
                   "label": "Closest to edge",
                   "values": [
-                    "Back (3 m)",
-                    "Near (1.5 m)",
+                    "Back (about 2.5 m from the glass)",
+                    "Near (about 1 m from the glass)",
                     "At the edge (0.5 m or on the glass)"
                   ],
                   "default": 0,
-                  "defaultValue": "Back (3 m)"
+                  "defaultValue": "Back (about 2.5 m from the glass)"
                 },
                 {
                   "key": "moving",
@@ -2290,6 +2456,47 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "deskScan",
+                  "label": "Show desk scan",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walk",
+                  "label": "Movement",
+                  "values": [
+                    "Seated",
+                    "Walk in room"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Seated"
+                },
+                {
+                  "key": "holeFollow",
+                  "label": "Hole when walking",
+                  "values": [
+                    "Stays in place",
+                    "Opens ahead of me"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Stays in place"
+                },
+                {
+                  "key": "roomScan",
+                  "label": "Room setup",
+                  "values": [
+                    "Auto (saved room, else quick room)",
+                    "Ask me to scan",
+                    "Quick room only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Auto (saved room, else quick room)"
                 }
               ]
             }
@@ -2313,35 +2520,67 @@
               "title": "Level settings",
               "options": [
                 {
-                  "key": "distance",
-                  "label": "Distance to cart",
+                  "key": "place",
+                  "label": "Where the instruments are",
                   "values": [
-                    "3 m",
-                    "2 m",
-                    "1.2 m",
-                    "0.6 m"
-                  ],
-                  "default": 1,
-                  "defaultValue": "2 m"
-                },
-                {
-                  "key": "items",
-                  "label": "Items on the cart",
-                  "values": [
-                    "Bandages only",
-                    "+ Sealed syringe",
-                    "+ Empty tubes",
-                    "+ Blood-stained gauze"
+                    "On the table in front of me (0.5 m)",
+                    "Table beside me",
+                    "Cart across the room (2 m)",
+                    "Far cart (3 m)"
                   ],
                   "default": 0,
-                  "defaultValue": "Bandages only"
+                  "defaultValue": "On the table in front of me (0.5 m)"
                 },
                 {
-                  "key": "sounds",
-                  "label": "Clinic sounds",
+                  "key": "instruments",
+                  "label": "Instruments",
+                  "values": [
+                    "No sharps",
+                    "+ Sealed needle packs",
+                    "+ Needles out of the pack"
+                  ],
+                  "default": 0,
+                  "defaultValue": "No sharps"
+                },
+                {
+                  "key": "gloves",
+                  "label": "Gloves box",
                   "values": [
                     "Off",
                     "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "hand",
+                  "label": "Dominant hand",
+                  "values": [
+                    "Right",
+                    "Left"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Right"
+                },
+                {
+                  "key": "bubbles",
+                  "label": "Item bubbles",
+                  "values": [
+                    "Off",
+                    "Name only",
+                    "Name + facts"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Name + facts"
+                },
+                {
+                  "key": "sounds",
+                  "label": "Clinic sound",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Normal",
+                    "Loud"
                   ],
                   "default": 0,
                   "defaultValue": "Off"
@@ -2357,36 +2596,6 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
-                }
-              ]
-            },
-            {
-              "group": "Boom.Hemophobia.L1.Window",
-              "title": "Window view",
-              "options": [
-                {
-                  "key": "windowWeather",
-                  "label": "Window weather",
-                  "values": [
-                    "Clear",
-                    "Overcast",
-                    "Rain",
-                    "Snow"
-                  ],
-                  "default": 0,
-                  "defaultValue": "Clear"
-                },
-                {
-                  "key": "windowSeason",
-                  "label": "Window season",
-                  "values": [
-                    "Spring",
-                    "Summer",
-                    "Autumn",
-                    "Winter"
-                  ],
-                  "default": 1,
-                  "defaultValue": "Summer"
                 }
               ]
             }
@@ -2529,6 +2738,59 @@
                   ],
                   "default": 0,
                   "defaultValue": "Off"
+                },
+                {
+                  "key": "highlight",
+                  "label": "Highlight the next item",
+                  "values": [
+                    "Off",
+                    "Gentle glow",
+                    "Glow + arrow"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Gentle glow"
+                },
+                {
+                  "key": "voice",
+                  "label": "Spoken help",
+                  "values": [
+                    "Off",
+                    "Subtitles",
+                    "Voice (if recorded)"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Subtitles"
+                },
+                {
+                  "key": "autoShow",
+                  "label": "Show me after 2 slips",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "patientSkip",
+                  "label": "Patient may skip steps",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "bubbles",
+                  "label": "Item bubbles",
+                  "values": [
+                    "Off",
+                    "Name only",
+                    "Name + facts"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Name only"
                 },
                 {
                   "key": "hand",
@@ -2760,15 +3022,160 @@
               "title": "Level settings",
               "options": [
                 {
-                  "key": "mode",
-                  "label": "Activity",
+                  "key": "station",
+                  "label": "Station",
                   "values": [
-                    "Instruments",
-                    "Arm blood draw",
-                    "Both"
+                    "Instrument tray (follow the ladder)",
+                    "Trainer finger on my desk",
+                    "Trainer arm on my desk",
+                    "My finger",
+                    "My arm"
                   ],
                   "default": 0,
-                  "defaultValue": "Instruments"
+                  "defaultValue": "Instrument tray (follow the ladder)"
+                },
+                {
+                  "key": "rung",
+                  "label": "Exposure ladder",
+                  "values": [
+                    "0  Instruments only",
+                    "1  + Sealed sample tubes",
+                    "2  + One drop on gauze",
+                    "3  Trainer finger pad",
+                    "4  My fingertip (therapist)",
+                    "5  My arm (therapist)"
+                  ],
+                  "default": 0,
+                  "defaultValue": "0  Instruments only"
+                },
+                {
+                  "key": "blood",
+                  "label": "Blood",
+                  "values": [
+                    "None",
+                    "Colour only",
+                    "Realistic"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Realistic"
+                },
+                {
+                  "key": "bleed",
+                  "label": "Bleeding",
+                  "values": [
+                    "Minimal",
+                    "Small",
+                    "Moderate"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Minimal"
+                },
+                {
+                  "key": "colour",
+                  "label": "Blood colour",
+                  "values": [
+                    "Dark",
+                    "Fresh"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Dark"
+                },
+                {
+                  "key": "drape",
+                  "label": "Sterile drape",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
+                },
+                {
+                  "key": "clinicLight",
+                  "label": "Clinic light",
+                  "values": [
+                    "Off",
+                    "Soft",
+                    "Bright"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Soft"
+                },
+                {
+                  "key": "examMode",
+                  "label": "Mode",
+                  "values": [
+                    "Watch a demo",
+                    "Practice",
+                    "Exam"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Practice"
+                },
+                {
+                  "key": "hints",
+                  "label": "Hints",
+                  "values": [
+                    "Off",
+                    "On request",
+                    "Always"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Always"
+                },
+                {
+                  "key": "highlight",
+                  "label": "Highlight the next item",
+                  "values": [
+                    "Off",
+                    "Gentle glow",
+                    "Glow + arrow"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Gentle glow"
+                },
+                {
+                  "key": "voice",
+                  "label": "Spoken help",
+                  "values": [
+                    "Off",
+                    "Subtitles",
+                    "Voice (if recorded)"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Subtitles"
+                },
+                {
+                  "key": "bubbles",
+                  "label": "Item bubbles",
+                  "values": [
+                    "Off",
+                    "Name only",
+                    "Name + facts"
+                  ],
+                  "default": 2,
+                  "defaultValue": "Name + facts"
+                },
+                {
+                  "key": "cover",
+                  "label": "Cover the station",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "tension",
+                  "label": "Applied-tension prompts",
+                  "values": [
+                    "Off",
+                    "Every 3 min",
+                    "Every 5 min"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
                 },
                 {
                   "key": "instruments",
@@ -2778,8 +3185,8 @@
                     "+ Tubes and bag",
                     "All"
                   ],
-                  "default": 2,
-                  "defaultValue": "All"
+                  "default": 0,
+                  "defaultValue": "No sharps"
                 },
                 {
                   "key": "arm",
@@ -2844,16 +3251,6 @@
                   "defaultValue": "On"
                 },
                 {
-                  "key": "iv",
-                  "label": "IV blood bag",
-                  "values": [
-                    "Off",
-                    "On"
-                  ],
-                  "default": 0,
-                  "defaultValue": "Off"
-                },
-                {
                   "key": "occlude",
                   "label": "Real hands cover held items",
                   "values": [
@@ -2874,16 +3271,6 @@
                   "defaultValue": "On"
                 },
                 {
-                  "key": "colour",
-                  "label": "Blood colour",
-                  "values": [
-                    "Dark",
-                    "Fresh"
-                  ],
-                  "default": 0,
-                  "defaultValue": "Dark"
-                },
-                {
                   "key": "sounds",
                   "label": "Sounds",
                   "values": [
@@ -2894,6 +3281,47 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "iv",
+                  "label": "IV blood bag (extra)",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "deskScan",
+                  "label": "Show desk scan",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walk",
+                  "label": "Movement",
+                  "values": [
+                    "Seated",
+                    "Walk in room"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Seated"
+                },
+                {
+                  "key": "roomScan",
+                  "label": "Room setup",
+                  "values": [
+                    "Auto (saved room, else quick room)",
+                    "Ask me to scan",
+                    "Quick room only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Auto (saved room, else quick room)"
                 }
               ]
             },
@@ -3521,10 +3949,12 @@
                   "values": [
                     "Concrete",
                     "Metal",
-                    "Wood"
+                    "Wood",
+                    "Plaster",
+                    "Brick"
                   ],
-                  "default": 0,
-                  "defaultValue": "Concrete"
+                  "default": 3,
+                  "defaultValue": "Plaster"
                 },
                 {
                   "key": "dim",
@@ -3547,6 +3977,48 @@
                   ],
                   "default": 2,
                   "defaultValue": "Normal"
+                },
+                {
+                  "key": "bright",
+                  "label": "Wall brightness",
+                  "values": [
+                    "Normal",
+                    "Darker",
+                    "Brighter"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Normal"
+                },
+                {
+                  "key": "deskScan",
+                  "label": "Show desk scan",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Off"
+                },
+                {
+                  "key": "walk",
+                  "label": "Movement",
+                  "values": [
+                    "Seated",
+                    "Walk in room"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Seated"
+                },
+                {
+                  "key": "roomScan",
+                  "label": "Room setup",
+                  "values": [
+                    "Auto (saved room, else quick room)",
+                    "Ask me to scan",
+                    "Quick room only"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Auto (saved room, else quick room)"
                 }
               ]
             }
@@ -3656,6 +4128,16 @@
           ],
           "default": 1,
           "defaultValue": "On"
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "values": [
+            "Fit to seated head",
+            "Real floor"
+          ],
+          "default": 0,
+          "defaultValue": "Fit to seated head"
         }
       ]
     },
@@ -3663,6 +4145,16 @@
       "group": "Boom.Guided",
       "title": "Guided mode",
       "options": [
+        {
+          "key": "transition",
+          "label": "Viewpoint moves",
+          "values": [
+            "Fade",
+            "Glide (short, level)"
+          ],
+          "default": 0,
+          "defaultValue": "Fade"
+        },
         {
           "key": "announce",
           "label": "Announce moves",
@@ -3675,7 +4167,7 @@
         },
         {
           "key": "patientControls",
-          "label": "Patient's level panels",
+          "label": "Service panels while guided",
           "values": [
             "Shown",
             "Hidden"
@@ -3692,6 +4184,42 @@
           ],
           "default": 0,
           "defaultValue": "Off"
+        }
+      ]
+    },
+    {
+      "group": "Boom.Safety",
+      "title": "Safety",
+      "options": [
+        {
+          "key": "panicMode",
+          "label": "Patient STOP",
+          "values": [
+            "Return to room",
+            "Calm room + notify therapist"
+          ],
+          "default": 1,
+          "defaultValue": "Calm room + notify therapist"
+        },
+        {
+          "key": "panicLock",
+          "label": "Keep calm room until therapist clears",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 0,
+          "defaultValue": "Off"
+        },
+        {
+          "key": "resetOnEnd",
+          "label": "Reset level settings after a level",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "default": 1,
+          "defaultValue": "On"
         }
       ]
     }
