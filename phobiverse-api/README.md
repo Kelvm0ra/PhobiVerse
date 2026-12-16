@@ -60,6 +60,7 @@ Jalankan aplikasi dashboard VR pada komputer yang sama, lalu hubungkan dari tab 
 | [`vr_features.json`](./vr_features.json) | Katalog fitur serta pengaturan skenario VR |
 | [`phobiverse_6_phobias.sql`](./phobiverse_6_phobias.sql) | Seed skenario, level, dan progres awal untuk enam fobia |
 | [`therapist_dashboard.sql`](./therapist_dashboard.sql) | Tabel dashboard terapis dan pilihan fobia pasien |
+| [`tools_sync_catalog.py`](./tools_sync_catalog.py) | Alat developer offline: membuat ulang `vr_features.json` dari `Boom/Docs/vr_features.generated.json` dengan judul grup situs ini; `--check` hanya memeriksa. Jangan di-host/diakses via web |
 | `therapist_*.php` | Endpoint API untuk fitur terapis |
 | `*.sql` | Seed dan perubahan skema fitur |
 

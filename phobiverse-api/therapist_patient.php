@@ -40,17 +40,18 @@ if ($consent) {
         ? json_decode($consent['screening_answers'], true) : null;
 }
 
-$progress = [];
 $sessions = [];
-if ($canViewVr) {
-    $pr = $pdo->prepare("
-    SELECT sc.code AS scenario, pp.level, pp.status, pp.mastered_at
-    FROM patient_progress pp JOIN scenarios sc ON sc.id = pp.scenario_id
-    WHERE pp.patient_id = ? ORDER BY sc.id, pp.level
+// Level unlock state is set by the therapist, so it is always returned to a linked therapist.
+// Session data below stays behind the patient's sharing consent.
+$pr = $pdo->prepare("
+SELECT sc.code AS scenario, pp.level, pp.status, pp.mastered_at
+FROM patient_progress pp JOIN scenarios sc ON sc.id = pp.scenario_id
+WHERE pp.patient_id = ? ORDER BY sc.id, pp.level
 ");
-    $pr->execute([$pid]);
-    $progress = $pr->fetchAll();
+$pr->execute([$pid]);
+$progress = $pr->fetchAll();
 
+if ($canViewVr) {
     $ss = $pdo->prepare("
     SELECT s.id AS session_id, sc.code AS scenario, sl.level, s.therapy_stage,
            s.started_at, s.ended_by, s.peak_arousal, s.recovery_seconds,

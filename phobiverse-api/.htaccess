@@ -1,0 +1,24 @@
+# Jangan layani file internal lewat web (skema/seed SQL, arsip, dokumentasi, alat developer).
+<FilesMatch "\.(sql|zip|py)$|^README\.md$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Pengecualian: dashboard menyediakan tautan unduhan Boom Helper.
+<Files "boom-helper.zip">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</Files>
+
+# Jangan tampilkan daftar direktori.
+Options -Indexes

@@ -1,4 +1,8 @@
 <?php
+// Jangan bocorkan error PHP (path, kredensial) ke klien; catat ke log server.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 // Allow only the known PhobiVerse Vercel deployments to call this API.
 $allowedOrigins = [
     'https://phobiversemora.vercel.app',
@@ -17,6 +21,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 }
 
 header('Content-Type: application/json; charset=utf-8');
+
+// Semua exception/error yang tidak tertangani menjadi JSON 500 generik.
+// (Header CORS di atas sudah terkirim, jadi klien tetap bisa membaca responsnya.)
+set_exception_handler(function (Throwable $e): void {
+    error_log('[phobiverse-api] ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode(['error' => 'kesalahan server']);
+    exit;
+});
 
 $pdo = new PDO(
     'mysql:host=127.0.0.1;dbname=phobiverse;charset=utf8mb4',

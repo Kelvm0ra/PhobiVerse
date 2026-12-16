@@ -95,10 +95,12 @@ if ($row) {
     if (!is_array($stored) || json_last_error() !== JSON_ERROR_NONE) {
         respond(500, ['error' => 'preset tersimpan tidak valid']);
     }
+    // Toleran: kunci/nilai tersimpan yang sudah tidak dikenal (katalog berubah) dilewati,
+    // dan pengaturan itu kembali ke nilai default.
     foreach ($stored as $key => $value) {
         if (!isset($definitions[$key]) || !is_string($value) ||
             !in_array($value, $definitions[$key]['values'], true)) {
-            respond(500, ['error' => 'nilai preset tersimpan tidak valid']);
+            continue;
         }
         $settings[$key] = $value;
     }
@@ -114,8 +116,8 @@ if ($method === 'GET') {
 }
 
 $submitted = $in['settings'] ?? null;
-if (!is_array($submitted) || count($submitted) !== count($definitions)) {
-    respond(400, ['error' => 'semua pengaturan level wajib dikirim']);
+if (!is_array($submitted) || !$submitted) {
+    respond(400, ['error' => 'pengaturan level wajib dikirim']);
 }
 
 foreach ($submitted as $key => $value) {
@@ -126,9 +128,10 @@ foreach ($submitted as $key => $value) {
         respond(400, ['error' => 'nilai pengaturan tidak valid untuk ' . $key]);
     }
 }
+// Pengaturan yang tidak dikirim (mis. opsi baru di katalog) diisi nilai default.
 foreach ($definitions as $key => $definition) {
     if (!array_key_exists($key, $submitted)) {
-        respond(400, ['error' => 'pengaturan wajib tidak dikirim: ' . $key]);
+        $submitted[$key] = $definition['default'];
     }
 }
 
