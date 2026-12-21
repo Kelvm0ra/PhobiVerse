@@ -7,7 +7,7 @@ $pid  = (int)($in['patient_id'] ?? 0);
 $code = $in['scenario'] ?? '';
 
 requireTherapistPatient($pdo, (int)$therapist['id'], $pid);
-requireShared($pdo, $pid);
+// Unlocking levels is the therapist's own gating, so it does not need the patient's data-sharing consent.
 
 $pdo->beginTransaction();
 

@@ -5,16 +5,20 @@ $in = input();
 $username = trim($in['username'] ?? '');
 $pin      = (string)($in['pin'] ?? '');
 
+$buckets = loginGuard($pdo, 'pl', $username);
+captchaGuard($pdo, $in, loginNeedsCaptcha($pdo, $buckets), $buckets[1]);
+
 $stmt = $pdo->prepare('SELECT id, full_name, pin_hash FROM patients WHERE username = ?');
 $stmt->execute([$username]);
 $p = $stmt->fetch();
 
-if (!$p || !password_verify($pin, $p['pin_hash'])) {
+if (!password_verify($pin, $p['pin_hash'] ?? password_hash('dummy', PASSWORD_DEFAULT)) || !$p) {
+    foreach ($buckets as $b) throttleHit($pdo, $b);
     respond(401, ['error' => 'username atau PIN salah']);
 }
 
-$token = bin2hex(random_bytes(32));
-$pdo->prepare('UPDATE patients SET api_token = ? WHERE id = ?')->execute([$token, $p['id']]);
+throttleClear($pdo, $buckets[0]);
+$token = issueToken($pdo, 'patients', (int)$p['id'], 24 * 7);
 
 // Ambil progres per skenario
 $prog = $pdo->prepare("

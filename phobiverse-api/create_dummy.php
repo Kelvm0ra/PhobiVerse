@@ -1,4 +1,9 @@
 <?php
+// Skrip seed satu kali: hanya boleh dijalankan dari CLI (php create_dummy.php).
+if (php_sapi_name() !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 require 'config.php';
 
 $pdo->beginTransaction();

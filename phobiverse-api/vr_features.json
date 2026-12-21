@@ -1,5 +1,5 @@
 {
-  "catalogHash": "58d9e4eb56894bb01766592723f839004b400328",
+  "catalogHash": "c1969ebe33fd00576e201316032b57cb140d9b2d",
   "phobias": [
     {
       "id": "thalassophobia",
@@ -1086,6 +1086,18 @@
                   "defaultValue": "On the desk"
                 },
                 {
+                  "key": "deskSetup",
+                  "label": "Desk setup",
+                  "values": [
+                    "Automatic (no questions)",
+                    "Ask the patient",
+                    "Point at the desk",
+                    "Touch the desk corners"
+                  ],
+                  "default": 0,
+                  "defaultValue": "Automatic (no questions)"
+                },
+                {
                   "key": "deskScan",
                   "label": "Show desk scan",
                   "values": [
@@ -1172,8 +1184,8 @@
                     "Snail",
                     "Mite"
                   ],
-                  "default": 26,
-                  "defaultValue": "Cockroach"
+                  "default": 0,
+                  "defaultValue": "Ant"
                 },
                 {
                   "key": "presentation",
@@ -1409,8 +1421,8 @@
                     "Snail",
                     "Mite"
                   ],
-                  "default": 26,
-                  "defaultValue": "Cockroach"
+                  "default": 0,
+                  "defaultValue": "Ant"
                 },
                 {
                   "key": "count",
@@ -1677,8 +1689,8 @@
                     "Snail",
                     "Mite"
                   ],
-                  "default": 26,
-                  "defaultValue": "Cockroach"
+                  "default": 0,
+                  "defaultValue": "Ant"
                 },
                 {
                   "key": "count",
@@ -1955,6 +1967,16 @@
                   ],
                   "default": 0,
                   "defaultValue": "Valley"
+                },
+                {
+                  "key": "finish",
+                  "label": "Finish circle",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
                 }
               ]
             },
@@ -2089,7 +2111,8 @@
                     "Glass floor",
                     "Wind & sway",
                     "Open edge (skywalk)",
-                    "Lift ride"
+                    "Lift ride",
+                    "Glass bridge crossing"
                   ],
                   "default": 0,
                   "defaultValue": "General"
@@ -2146,7 +2169,8 @@
                     "Indoor lounge behind tall glass",
                     "Outdoor terrace (1.2 m glass railing)",
                     "Glass-floor box over the edge",
-                    "Open glass skywalk on the ledge"
+                    "Open glass skywalk on the ledge",
+                    "Glass skybridge to a twin tower (30 m, finish circle)"
                   ],
                   "default": 0,
                   "defaultValue": "Indoor lounge behind tall glass"
@@ -2226,6 +2250,27 @@
                   ],
                   "default": 0,
                   "defaultValue": "Off"
+                },
+                {
+                  "key": "crack",
+                  "label": "Glass bridge: cracking",
+                  "values": [
+                    "Off",
+                    "Subtle (after 10 s standing still)",
+                    "Dramatic (after 6 s standing still)"
+                  ],
+                  "default": 1,
+                  "defaultValue": "Subtle (after 10 s standing still)"
+                },
+                {
+                  "key": "finish",
+                  "label": "Crossing: finish circle",
+                  "values": [
+                    "Off",
+                    "On"
+                  ],
+                  "default": 1,
+                  "defaultValue": "On"
                 }
               ]
             },
@@ -2346,6 +2391,18 @@
                   ],
                   "default": 0,
                   "defaultValue": "Off"
+                },
+                {
+                  "key": "guests",
+                  "label": "Background people",
+                  "values": [
+                    "Off",
+                    "A few",
+                    "Some",
+                    "Many"
+                  ],
+                  "default": 1,
+                  "defaultValue": "A few"
                 }
               ]
             }
@@ -4099,15 +4156,15 @@
           "defaultValue": "3.5 m/s"
         },
         {
-          "key": "steer3",
+          "key": "steer4",
           "label": "Look to steer",
           "values": [
             "Off",
             "While moving",
             "Always"
           ],
-          "default": 2,
-          "defaultValue": "Always"
+          "default": 0,
+          "defaultValue": "Off"
         },
         {
           "key": "handWalk2",
@@ -4118,6 +4175,17 @@
           ],
           "default": 0,
           "defaultValue": "Off"
+        },
+        {
+          "key": "headFollow",
+          "label": "Head follow",
+          "values": [
+            "Off",
+            "Hands only",
+            "Always"
+          ],
+          "default": 1,
+          "defaultValue": "Hands only"
         },
         {
           "key": "moveVignette2",

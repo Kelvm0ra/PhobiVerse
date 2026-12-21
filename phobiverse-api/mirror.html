@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cermin headset - PhobiVerse</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #0e1116; color: #e4e7ec; font: 14px system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; gap: 10px; align-items: center; padding: 6px 10px; background: #1b2029; }
+  header span { flex: 1; }
+  header button { font: inherit; color: #e4e7ec; background: #2f5f93; border: 1px solid #2f5f93; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  #note { padding: 8px 12px; background: #8a6420; color: #fff; }
+  #note.hidden { display: none; }
+  iframe { flex: 1; width: 100%; border: 0; background: #12151b; }
+</style>
+</head>
+<body>
+<header>
+  <span id="status">Menghubungkan ke headset...</span>
+  <button id="btnFull" type="button">Layar penuh</button>
+</header>
+<div id="note" class="hidden" role="alert"></div>
+<iframe id="frame" title="Cermin headset PhobiaVerse" allow="fullscreen; local-network-access; local-network; loopback-network"></iframe>
+<script>
+'use strict';
+// Jendela cermin: bingkai konsol headset memenuhi jendela, memakai kunci perangkat yang sama dengan dashboard (localStorage asal ini).
+// Catatan sesi dan kontrol terapi tetap di jendela utama; jendela ini hanya menampilkan cermin dan tombol aman.
+(function () {
+  const $ = id => document.getElementById(id);
+  const PORTS = [6767, 6768, 6769, 6770];
+  const ID_RE = /^[A-Za-z0-9_-]{4,64}$/, KEY_RE = /^[A-Z2-7]{16,64}$/;
+  const q = new URLSearchParams(location.search);
+  const port = Number(q.get('port'));
+  let deviceId = q.get('device') || '';
+  if (!PORTS.includes(port)) { $('status').textContent = 'Port headset tidak valid. Buka jendela ini dari tombol di dashboard.'; $('btnFull').disabled = true; return; }
+  if (deviceId && !ID_RE.test(deviceId)) deviceId = '';
+
+  const frame = $('frame');
+  const frameOrigin = 'http://localhost:' + port;
+  const keyName = id => 'pv.headsetKey.' + id;
+  const storedKey = id => { try { return id ? localStorage.getItem(keyName(id)) : null; } catch (e) { return null; } };
+  const note = text => { $('note').textContent = text || ''; $('note').classList.toggle('hidden', !text); };
+  const post = msg => { if (frame.contentWindow) frame.contentWindow.postMessage(Object.assign({ source: 'phobiaverse-site' }, msg), frameOrigin); };
+
+  const url = new URL(frameOrigin + '/');
+  url.searchParams.set('embed', location.origin);
+  url.searchParams.set('big', '1');
+  frame.src = url.toString();
+
+  window.addEventListener('message', ev => {
+    if (ev.source !== frame.contentWindow || ev.origin !== frameOrigin) return;
+    const m = ev.data;
+    if (!m || m.source !== 'phobiaverse' || !m.data || typeof m.data !== 'object') return;
+    const d = m.data;
+    if (m.kind === 'paired') {
+      if (typeof d.deviceId === 'string' && typeof d.key === 'string' && ID_RE.test(d.deviceId) && KEY_RE.test(d.key)) {
+        deviceId = d.deviceId;
+        try { localStorage.setItem(keyName(d.deviceId), d.key); } catch (e) { /* penyimpanan dimatikan */ }
+      }
+      return;
+    }
+    if (m.kind !== 'connection') return;
+    if (typeof d.deviceId === 'string' && ID_RE.test(d.deviceId)) deviceId = d.deviceId;
+    if (d.connected) { $('status').textContent = 'Terhubung: ' + (typeof d.device === 'string' ? d.device : 'headset'); note(''); return; }
+    if (d.code === 4003) {
+      $('status').textContent = 'Ditolak: terlalu banyak terapis';
+      note('Terlalu banyak terapis yang terhubung ke headset (maksimal 4). Tutup tampilan terapis lain, lalu muat ulang jendela ini.');
+    } else if (d.state === 'needs_pair') {
+      if (d.reason === 'no_key') post({ kind: 'pair', key: storedKey(d.deviceId || deviceId) || null, deviceId: d.deviceId || deviceId || undefined });
+      else if (d.reason === 'bad_key') { try { localStorage.removeItem(keyName(d.deviceId || deviceId)); } catch (e) { /* abaikan */ } }
+      else if (d.reason === 'claim_refused' || d.reason === 'not_loopback') {
+        $('status').textContent = 'Belum dipasangkan';
+        note('Headset belum dipasangkan dengan browser ini. Pasangkan dulu di jendela utama (kabel USB sekali), atau ketik kode 6 digit di kotak bawah.');
+      }
+    } else if (d.connected === false) {
+      $('status').textContent = 'Terputus. Mencoba lagi...';
+    }
+  });
+
+  $('btnFull').onclick = () => {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    post({ kind: 'fullscreen', on: true, frame: true });
+    frame.requestFullscreen().catch(() => post({ kind: 'fullscreen', on: false }));
+  };
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) post({ kind: 'fullscreen', on: false }); });
+})();
+</script>
+</body>
+</html>

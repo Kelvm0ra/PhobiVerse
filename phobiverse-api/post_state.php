@@ -9,6 +9,20 @@ $states    = $in['states'] ?? [];
 if (!is_array($states) || count($states) === 0) {
     respond(400, ['error' => 'states kosong']);
 }
+if (count($states) > 500) {
+    respond(413, ['error' => 'terlalu banyak states (maksimal 500 per permintaan)']);
+}
+
+// Validasi semua entri sebelum menulis apa pun; field opsional boleh kosong/null.
+$numericFields = ['t_offset_ms', 'level', 'trigger_distance', 'trigger_visibility', 'exposure_seconds', 'arousal'];
+foreach ($states as $s) {
+    if (!is_array($s)) respond(400, ['error' => 'format state tidak valid']);
+    foreach ($numericFields as $f) {
+        if (isset($s[$f]) && (!is_numeric($s[$f]) || !is_finite((float)$s[$f]))) {
+            respond(400, ['error' => 'field state harus berupa angka: ' . $f]);
+        }
+    }
+}
 
 $cek = $pdo->prepare('SELECT ended_at FROM sessions WHERE id = ? AND patient_id = ?');
 $cek->execute([$sessionId, $patient['id']]);
