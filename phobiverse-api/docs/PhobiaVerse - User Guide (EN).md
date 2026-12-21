@@ -9,6 +9,7 @@ For therapists and patients. Related: [[PhobiaVerse]], [[PhobiaVerse - Running t
 # Part 1 — For the therapist
 
 ## Where to get the app
+- **Download link (private):** https://github.com/Nyxlist/PhobiaVerseAPK/releases/latest . It is a private GitHub repository: ask the owner to add your GitHub account first, then sign in to download `Boom-Setup.zip`.
 - **Windows installer:** `Boom-Setup.zip` in the shared folder `\\B201-Telematics\Shared\Boom` (about 400 MB). Extract it, double-click **Install.cmd**, and follow the window. It needs no administrator rights and nothing else installed.
 - The window checks the headset first: plug in the Quest, put it on and choose **Allow USB debugging**. It shows "Quest 3 is connected and readable" (and enough free space) before **Install on PC and headset** turns on. Without a headset you can still choose **Install on PC only** and do the headset later.
 - It installs Boom Helper and adb on the PC (starts with Windows, entries in the Start menu and in Windows "Installed apps") and the app on the headset. Remove it from the PC with **Uninstall Boom** in the Start menu.

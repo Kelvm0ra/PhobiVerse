@@ -9,6 +9,7 @@ Untuk terapis dan pasien. Terkait: [[PhobiaVerse]], [[PhobiaVerse - Running the 
 # Bagian 1 — Untuk terapis
 
 ## Di mana mendapatkan aplikasinya
+- **Tautan unduhan (privat):** https://github.com/Nyxlist/PhobiaVerseAPK/releases/latest . Repositori GitHub ini privat: minta pemilik menambahkan akun GitHub Anda dulu, lalu masuk untuk mengunduh `Boom-Setup.zip`.
 - **Installer Windows:** `Boom-Setup.zip` di folder bersama `\\B201-Telematics\Shared\Boom` (sekitar 400 MB). Ekstrak, klik dua kali **Install.cmd**, lalu ikuti jendelanya. Tidak perlu hak administrator dan tidak perlu memasang apa pun lebih dulu.
 - Jendela itu memeriksa headset lebih dulu: colok Quest, pakai headset, lalu pilih **Izinkan debugging USB**. Muncul "Quest 3 is connected and readable" (dan ruang kosong cukup) sebelum tombol **Install on PC and headset** aktif. Tanpa headset tetap bisa memilih **Install on PC only** dan memasang ke headset nanti.
 - Yang dipasang: Boom Helper dan adb di PC (jalan otomatis bersama Windows, ada di menu Start dan di "Installed apps" Windows) serta aplikasi di headset. Hapus dari PC lewat **Uninstall Boom** di menu Start.
