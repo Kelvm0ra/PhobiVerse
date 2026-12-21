@@ -10,6 +10,12 @@ if ($username === '' || $fullName === '' || !preg_match('/^\d{4,6}$/', $pin)) {
     respond(400, ['error' => 'username, full_name, dan pin (4-6 digit) wajib diisi']);
 }
 
+// Pendaftaran pasien terbuka: batasi 10 per IP per jam.
+$ipBucket = hash('sha256', 'pr:ip:' . clientIp());
+throttleGuard($pdo, $ipBucket, 10, 3600);
+captchaGuard($pdo, $in, true, $ipBucket);
+throttleHit($pdo, $ipBucket);
+
 $cek = $pdo->prepare('SELECT id FROM patients WHERE username = ?');
 $cek->execute([$username]);
 if ($cek->fetch()) respond(409, ['error' => 'username sudah dipakai']);

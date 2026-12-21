@@ -8,6 +8,22 @@ For therapists and patients. Related: [[PhobiaVerse]], [[PhobiaVerse - Running t
 
 # Part 1 — For the therapist
 
+## 0. First-time setup of a headset (once per headset)
+1. Use **Chrome or Edge** on the PC, signed in to the therapist website. If login asks for "I am not a robot", tick it. You can also sign in with your Google/Gmail account.
+2. Plug the Quest 3 into the PC with a USB cable and put the headset on.
+3. Open **Live VR → Headset saya → Setup headset lewat USB**. Choose the `Boom.apk` file (leave it empty if your clinic's site downloads it for you, or if the app is already on the headset). Tick the wireless option only if you were told to.
+4. Press **Mulai**, choose the Quest in the browser window, then in the headset choose **Allow USB debugging** (tick "Always allow").
+5. Wait for "Selesai" (installing takes a few minutes; do not unplug). The headset now appears in **Headset saya**, linked to your account. You can unplug the cable.
+- If it says USB is busy: close other programs that use the headset (adb, the Boom Helper) and try again. The first time on Linux the PC may need a USB rule for the Quest.
+- A headset set up once does not need the cable again for pairing; the key is kept in your account and works from any PC you sign in on.
+
+### Controlling the headset without a cable (relay or clinic bridge)
+- **Relay (from anywhere):** the headset and your browser both connect *out* to a relay server, so the headset can be on a different network. Your IT person runs the relay and sets its address once (`link_server`); the USB setup writes it to the headset. No router changes are needed.
+- **Clinic bridge (nothing leaves the building):** run the relay on the therapist PC in bridge mode. The headset connects over the clinic Wi-Fi to that PC (a private address such as `192.168.x.x`). Only that PC can control it, and the PC's firewall must allow port 8100.
+- If the headset does not appear after setup: check it is switched on and worn once (the app starts a connection only while running), then press **Hubungkan ke VR**.
+- When you set **Bridge design** to Steel grate or Glass deck at a height of 30 m or 60 m, the site asks you to confirm first; press Cancel to keep the previous choice.
+- On the headset, the snake controls panel (Stop, Back) has a **Return to desk** button too (also key R), which sends a snake on the patient's hand down to the desk.
+
 ## 1. Before the session (5 minutes)
 1. Charge the Quest 3 and make sure the headset has the PhobiaVerse (Boom) app installed.
 2. Clear a seat for the patient, with about 2 × 2 m free around them. Level 3 (mixed reality) also needs a normal, lit room and a desk.

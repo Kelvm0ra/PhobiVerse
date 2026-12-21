@@ -8,6 +8,22 @@ Untuk terapis dan pasien. Terkait: [[PhobiaVerse]], [[PhobiaVerse - Running the 
 
 # Bagian 1 — Untuk terapis
 
+## 0. Setup pertama sebuah headset (sekali per headset)
+1. Pakai **Chrome atau Edge** di PC, sudah masuk ke website terapis. Bila muncul verifikasi "bukan robot", centang. Anda juga bisa masuk dengan akun Google/Gmail.
+2. Colok Quest 3 ke PC dengan kabel USB lalu pakai headset-nya.
+3. Buka **Live VR → Headset saya → Setup headset lewat USB**. Pilih berkas `Boom.apk` (kosongkan bila situs klinik Anda mengunduhnya sendiri, atau aplikasi sudah ada di headset). Centang opsi nirkabel hanya bila diminta.
+4. Tekan **Mulai**, pilih Quest di jendela browser, lalu di headset pilih **Izinkan debugging USB** (centang "Selalu izinkan").
+5. Tunggu sampai "Selesai" (memasang aplikasi butuh beberapa menit; jangan dicabut). Headset kini muncul di **Headset saya**, terhubung ke akun Anda. Kabel boleh dicabut.
+- Bila muncul "USB sibuk": tutup program lain yang memakai headset (adb, Boom Helper) lalu coba lagi. Pertama kali di Linux, PC mungkin perlu aturan USB untuk Quest.
+- Headset yang sudah disetup tidak butuh kabel lagi untuk pairing; kuncinya tersimpan di akun Anda dan berlaku di PC mana pun tempat Anda masuk.
+
+### Mengendalikan headset tanpa kabel (relay atau bridge klinik)
+- **Relay (dari mana saja):** headset dan browser Anda sama-sama terhubung *keluar* ke server relay, jadi headset boleh berada di jaringan lain. Staf IT menjalankan relay dan mengisi alamatnya sekali (`link_server`); setup USB menuliskannya ke headset. Tidak perlu mengubah router.
+- **Bridge klinik (tidak ada data keluar gedung):** jalankan relay di PC terapis dalam mode bridge. Headset terhubung lewat Wi-Fi klinik ke PC itu (alamat privat seperti `192.168.x.x`). Hanya PC itu yang bisa mengendalikannya, dan firewall PC harus mengizinkan port 8100.
+- Bila headset tidak muncul setelah setup: pastikan headset menyala dan pernah dipakai (aplikasi hanya membuka sambungan saat berjalan), lalu tekan **Hubungkan ke VR**.
+- Bila **Bridge design** diatur ke Steel grate atau Glass deck pada ketinggian 30 m atau 60 m, situs meminta konfirmasi dulu; tekan Cancel untuk mempertahankan pilihan sebelumnya.
+- Di headset, panel kontrol ular (Stop, Back) juga punya tombol **Return to desk** (atau tombol R), yang mengirim ular di tangan pasien turun ke meja.
+
 ## 1. Sebelum sesi (5 menit)
 1. Isi baterai Quest 3 dan pastikan aplikasi PhobiaVerse (Boom) sudah terpasang di headset.
 2. Siapkan kursi untuk pasien dengan ruang bebas sekitar 2 × 2 m. Level 3 (mixed reality) juga membutuhkan ruangan biasa yang terang dan sebuah meja.

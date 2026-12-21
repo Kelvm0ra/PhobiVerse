@@ -1,0 +1,16 @@
+{
+  "name": "phobiverse-webadb",
+  "private": true,
+  "description": "Builds ../../webadb.bundle.js (WebUSB ADB setup for the Quest). Run: npm install && npm run build",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2022 --outfile=../../webadb.bundle.js"
+  },
+  "dependencies": {
+    "@yume-chan/adb": "^2.6.4",
+    "@yume-chan/adb-credential-web": "^2.1.0",
+    "@yume-chan/adb-daemon-webusb": "^2.3.2",
+    "@yume-chan/android-bin": "^2.1.0",
+    "@yume-chan/stream-extra": "^2.6.1",
+    "esbuild": "^0.28.2"
+  }
+}
