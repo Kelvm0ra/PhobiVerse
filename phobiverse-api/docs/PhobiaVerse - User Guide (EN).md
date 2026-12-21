@@ -8,6 +8,13 @@ For therapists and patients. Related: [[PhobiaVerse]], [[PhobiaVerse - Running t
 
 # Part 1 — For the therapist
 
+## Where to get the app
+- **Windows installer:** `Boom-Setup.zip` in the shared folder `\\B201-Telematics\Shared\Boom` (about 400 MB). Extract it, double-click **Install.cmd**, and follow the window. It needs no administrator rights and nothing else installed.
+- The window checks the headset first: plug in the Quest, put it on and choose **Allow USB debugging**. It shows "Quest 3 is connected and readable" (and enough free space) before **Install on PC and headset** turns on. Without a headset you can still choose **Install on PC only** and do the headset later.
+- It installs Boom Helper and adb on the PC (starts with Windows, entries in the Start menu and in Windows "Installed apps") and the app on the headset. Remove it from the PC with **Uninstall Boom** in the Start menu.
+- **Updating:** run the newer `Boom-Setup.zip` the same way. Patients and headset pairing stay as they are.
+- **From the website:** if the clinic's site has a download address set (`apk_url`), the USB setup in section 0 can also install the app without a file.
+
 ## 0. First-time setup of a headset (once per headset)
 1. Use **Chrome or Edge** on the PC, signed in to the therapist website. If login asks for "I am not a robot", tick it. You can also sign in with your Google/Gmail account.
 2. Plug the Quest 3 into the PC with a USB cable and put the headset on.
