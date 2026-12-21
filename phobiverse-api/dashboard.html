@@ -1099,9 +1099,28 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-#btnLogout {
+#btnLogout,
+#btnAccount {
   min-height: 40px;
   padding: 8px 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#btnAccount {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#btnAccount svg {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
 }
 
 #auth {
@@ -1645,7 +1664,16 @@ section {
       <button id="tabVrHistoryPanel" class="therapist-tab" type="button" role="tab" aria-controls="vrHistoryPanel" aria-selected="false" tabindex="-1" disabled>Riwayat VR</button>
     </div>
   </nav>
-  <button id="btnLogout" class="ghost hidden">Keluar</button>
+  <div class="header-actions">
+    <button id="btnAccount" type="button" class="ghost hidden">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="7.5" r="4.5"></circle>
+        <path d="M4 21a8 8 0 0 1 16 0Z"></path>
+      </svg>
+      <span>Akun</span>
+    </button>
+    <button id="btnLogout" class="ghost hidden">Keluar</button>
+  </div>
 </header>
 
 <main>
@@ -1792,7 +1820,6 @@ section {
     <div class="card">
       <div class="row" style="align-items:center;justify-content:space-between;">
         <h2 style="margin:0;">Halo, <span id="tWho" style="color: var(--accent);"></span> <span class="muted" style="font-weight:normal;font-size: 0.9rem;">(Terapis)</span></h2>
-        <button id="btnAccount" type="button" class="ghost" style="width:auto;margin-left:auto;margin-right:8px;">Akun</button>
         <button id="btnAddPatient" type="button" class="ghost" aria-label="Tambah pasien" title="Tambah pasien" style="width:44px;height:44px;padding:0;font-size:1.6rem;line-height:1;">+</button>
       </div>
       <input id="tq" placeholder="Cari pasien di daftar..." style="margin-top: 16px;">
@@ -2212,12 +2239,14 @@ section {
     $('auth').classList.toggle('hidden', section !== 'auth');
     $('tdash').classList.toggle('hidden', section !== 'tdash');
     $('therapistTabs').classList.toggle('hidden', section === 'auth');
+    $('btnAccount').classList.toggle('hidden', section === 'auth');
     $('btnLogout').classList.toggle('hidden', section === 'auth');
     if (section === 'auth') {
       vrProfileEnd();
       currentId = null;
       currentPatientData = null;
       $('tPatient').classList.add('hidden');
+      $('accountCard').classList.add('hidden');
     }
     setTherapistTabsEnabled(false);
     $('title').textContent = 'PhobiVerse';
@@ -3797,6 +3826,14 @@ section {
     const card = $('accountCard');
     const opening = card.classList.contains('hidden');
     card.classList.toggle('hidden', !opening);
+    if (opening) {
+      $('patientForm').classList.add('hidden');
+      $('tPatient').classList.add('hidden');
+      setTherapistTabsEnabled(false);
+    } else if (currentId) {
+      $('tPatient').classList.remove('hidden');
+      setTherapistTabsEnabled(true);
+    }
     if (!opening) return;
     msg('', $('accountMsg'));
     const email = sessionStorage.getItem('email');
